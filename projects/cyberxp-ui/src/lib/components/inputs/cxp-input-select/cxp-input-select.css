@@ -1,75 +1,101 @@
 /* ========================================
    Select
-======================================== */
+   ======================================== */
 
 .select {
   position: relative;
   width: 100%;
+
+  font-family: var(--font-family);
+  font-size: var(--font-size-input);
+  font-weight: var(--font-weight-normal);
+  line-height: var(--line-height-compact);
 }
+
 
 /* ========================================
    Control
-======================================== */
+   ======================================== */
 
 .select__control {
   display: flex;
   align-items: center;
+
   width: 100%;
+
   border: 1px solid var(--color-border-primary);
   border-radius: var(--border-radius-input);
+
   background: var(--color-background-primary);
+
   transition:
     border-color 0.15s,
     box-shadow 0.15s;
 }
 
+
 /* ========================================
    Prefix / Suffix
-======================================== */
+   ======================================== */
 
 .select__prefix,
 .select__suffix,
 .select__indicator {
   display: inline-flex;
+
   justify-content: center;
   align-items: center;
+
   flex-shrink: 0;
 }
 
+
 /* ========================================
    Input
-======================================== */
+   ======================================== */
 
 .select__field {
   flex: 1;
+
   width: 100%;
   min-width: 0;
+
   border: 0;
+
   font: inherit;
+
   color: var(--color-text-primary);
   background: transparent;
+
   outline: none;
 }
 
 .select__field::placeholder {
+  font-size: inherit;
+
   color: var(--color-text-secondary);
 }
 
+
 /* ========================================
    Indicator
-======================================== */
+   ======================================== */
 
 .select__indicator {
   border: none;
+
   color: inherit;
   background: transparent;
+
   transition: transform 0.2s ease;
+
   cursor: pointer;
   outline: none;
 }
 
 .select__indicator-svg {
   display: block;
+
   width: 18px;
   height: 18px;
 }
@@ -78,46 +104,68 @@
   transform: rotate(180deg);
 }
 
+
 /* ========================================
    Dropdown
-======================================== */
+   ======================================== */
 
 .select__panel {
   position: absolute;
+
   top: calc(100% + 4px);
   left: 0;
+
   z-index: 1000;
+
   overflow-y: auto;
+
   width: 100%;
   max-height: 280px;
+
   border: 1px solid var(--color-border-primary);
   border-radius: var(--border-radius-input);
+
+  font-family: inherit;
+  font-size: inherit;
+  font-weight: inherit;
+  line-height: inherit;
+
   background: var(--color-background-primary);
+
   box-shadow: 0 8px 20px rgba(0, 0, 0, 0.15);
 }
 
+
 /* ========================================
    List
-======================================== */
+   ======================================== */
 
 .select__list {
   padding: 0.25rem;
   margin: 0;
+
   list-style: none;
 }
 
+
 /* ========================================
    Option
-======================================== */
+   ======================================== */
 
 .select__option {
   display: flex;
+
   justify-content: space-between;
   align-items: center;
+
   border-radius: var(--border-radius-input);
+
+  font-size: inherit;
+
   transition:
     background 0.15s,
     color 0.15s;
+
   cursor: pointer;
   user-select: none;
 }
@@ -131,32 +179,53 @@
 }
 
 .select__option--selected {
-  font-weight: 600;
+  font-weight: var(--font-weight-semibold);
 }
 
 .select__option--disabled {
   opacity: 0.45;
+
   cursor: not-allowed;
 }
 
+
+/* ========================================
+   Empty State
+   ======================================== */
+
 .select__empty {
   padding: 0.75rem 1rem;
+
+  font-size: var(--font-size-description);
+  font-weight: var(--font-weight-normal);
+
   color: var(--color-text-secondary);
 }
 
+
 /* ========================================
-   States
-======================================== */
+   Focus
+   ======================================== */
 
 .select__control:focus-within {
   border-color: var(--color-border-focus);
 }
+
+
+/* ========================================
+   Invalid
+   ======================================== */
 
 .select--invalid .select__control {
   border-color: var(--color-input-error-border);
   color: var(--color-input-error-text);
   background-color: var(--color-input-error-background);
 }
+
+
+/* ========================================
+   Disabled
+   ======================================== */
 
 .select--disabled {
   opacity: 0.55;
@@ -165,13 +234,20 @@
 .select--disabled .select__control {
   border-color: var(--color-input-disabled-border);
   background: var(--color-input-disabled-background);
+
   cursor: not-allowed;
 }
 
 .select--disabled .select__field {
   color: var(--color-input-disabled-text);
+
   cursor: not-allowed;
 }
+
+
+/* ========================================
+   Readonly
+   ======================================== */
 
 .select--readonly .select__field {
   cursor: default;
@@ -181,74 +257,81 @@
   pointer-events: none;
 }
 
+
 /* ========================================
    Sizes
-======================================== */
+   ======================================== */
 
-/* SMALL */
+
+/* Small */
+
+.select--sm {
+  font-size: var(--font-size-xs);
+}
 
 .select--sm .select__control {
   gap: 0.5rem;
-  min-height: 32px; /* padding-inline: .5rem; */
-}
-
-.select--sm .select__field {
-  font-size: 0.875rem;
+  min-height: 32px;
 }
 
 .select--sm .select__option {
   padding: 0.5rem 0.75rem;
 }
 
-/* MEDIUM */
+
+/* Medium */
+
+.select--md {
+  font-size: var(--font-size-input);
+}
 
 .select--md .select__control {
   gap: 0.625rem;
   min-height: 40px;
-  padding-inline: 0.75rem;
-}
 
-.select--md .select__field {
-  font-size: 0.95rem;
+  padding-inline: 0.75rem;
 }
 
 .select--md .select__option {
   padding: 0.625rem 0.875rem;
 }
 
-/* LARGE */
+
+/* Large */
+
+.select--lg {
+  font-size: var(--font-size-md);
+}
 
 .select--lg .select__control {
   gap: 0.75rem;
-  min-height: 48px; /* padding-inline: .875rem; */
-}
-
-.select--lg .select__field {
-  font-size: 1rem;
+  min-height: 48px;
 }
 
 .select--lg .select__option {
   padding: 0.75rem 1rem;
 }
 
-/* XL */
+
+/* Extra Large */
+
+.select--xl {
+  font-size: 1rem;
+}
 
 .select--xl .select__control {
   gap: 0.875rem;
-  min-height: 56px; /* padding-inline: 1rem; */
-}
-
-.select--xl .select__field {
-  font-size: 1.1rem;
+  min-height: 56px;
 }
 
 .select--xl .select__option {
   padding: 0.875rem 1.125rem;
 }
 
+
 /* ========================================
    Scrollbar
-======================================== */
+   ======================================== */
 
 .select__panel::-webkit-scrollbar {
   width: 8px;
@@ -256,6 +339,7 @@
 
 .select__panel::-webkit-scrollbar-thumb {
   border-radius: var(--border-radius-input);
+
   background: var(--color-border-primary);
 }
 

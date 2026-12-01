@@ -1,0 +1,32 @@
+<div class="dropdown">
+
+  <!-- ====================================
+       Dropdown Trigger
+       ==================================== -->
+
+  <div
+    #dropdownTrigger
+    class="dropdown-trigger"
+  >
+
+    <ng-content select="[dropdownTrigger]" />
+
+  </div>
+
+  <!-- ====================================
+       Dropdown Panel
+       ==================================== -->
+
+  <div
+    #dropdownPanel
+    class="dropdown-panel"
+    popover="manual"
+    role="group"
+    [attr.aria-label]="ariaLabel()"
+  >
+
+    <ng-content />
+
+  </div>
+
+</div>

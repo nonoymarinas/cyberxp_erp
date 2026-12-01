@@ -1,0 +1,49 @@
+<article class="application-card">
+
+  <!-- ====================================
+       Application Header
+       ==================================== -->
+
+  <div class="application-card__header">
+
+    <div
+      class="application-card__icon"
+      aria-hidden="true"
+    >
+
+      <cxp-icon-application
+        [applicationCode]="application().applicationCode"
+        size="lg"
+      ></cxp-icon-application>
+
+    </div>
+
+    <h3
+      class="application-card__name"
+      [title]="acronym()"
+    >
+
+      {{ acronym() }}
+
+    </h3>
+
+  </div>
+
+  <!-- ====================================
+       Application Body
+       ==================================== -->
+
+  <div class="application-card__body">
+
+    <p
+      class="application-card__description"
+      [title]="fullDescription()"
+    >
+
+      {{ description() }}
+
+    </p>
+
+  </div>
+
+</article>

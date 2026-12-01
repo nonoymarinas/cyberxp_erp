@@ -1,0 +1,311 @@
+<section
+  class="confirmation-panel"
+  aria-labelledby="creation-confirmation-title"
+>
+
+  <!-- ================================== -->
+  <!-- Confirmation Header                -->
+  <!-- ================================== -->
+
+  <header
+    class="confirmation-header"
+    role="status"
+  >
+
+    <div
+      class="confirmation-icon"
+      aria-hidden="true"
+    >
+
+      <svg
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="1.5"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+      >
+
+        <circle
+          cx="12"
+          cy="12"
+          r="10"
+        />
+
+        <path
+          d="m8 12 3 3 5-6"
+        />
+
+      </svg>
+
+    </div>
+
+    <div class="confirmation-header__content">
+
+      <h2
+        id="creation-confirmation-title"
+        class="confirmation-title"
+      >
+
+        User Created Successfully
+
+      </h2>
+
+      <div class="confirmation-description">
+
+        The new user account has been registered.
+
+      </div>
+
+    </div>
+
+  </header>
+
+
+  <!-- ================================== -->
+  <!-- Created User Information           -->
+  <!-- ================================== -->
+
+  @if (result(); as user) {
+
+    <section class="confirmation-section">
+
+      <h3 class="section-title">
+
+        Account Information
+
+      </h3>
+
+      <dl class="account-information">
+
+        <!-- User ID -->
+
+        <dt class="information-label">
+
+          User ID
+
+        </dt>
+
+        <dd class="information-value">
+
+          {{ user.userId }}
+
+        </dd>
+
+
+        <!-- Username -->
+
+        <dt class="information-label">
+
+          Username
+
+        </dt>
+
+        <dd class="information-value">
+
+          {{ user.username }}
+
+        </dd>
+
+
+        <!-- Display Name -->
+
+        <dt class="information-label">
+
+          Display Name
+
+        </dt>
+
+        <dd class="information-value">
+
+          {{ user.displayName }}
+
+        </dd>
+
+
+        <!-- Email Address -->
+
+        <dt class="information-label">
+
+          Email Address
+
+        </dt>
+
+        <dd class="information-value">
+
+          {{ user.email ?? 'Not set' }}
+
+        </dd>
+
+
+        <!-- Tenant -->
+
+        <dt class="information-label">
+
+          Tenant
+
+        </dt>
+
+        <dd class="information-value">
+
+          {{ tenantName() ?? 'Tenant ID: ' + user.tenantId }}
+
+        </dd>
+
+
+        <!-- Account Status -->
+
+        <dt class="information-label">
+
+          Account Status
+
+        </dt>
+
+        <dd class="information-value">
+
+          <span
+            class="account-status"
+            [class.account-status--positive]="user.isActive"
+          >
+
+            {{ user.isActive ? 'Active' : 'Inactive' }}
+
+          </span>
+
+        </dd>
+
+
+        <!-- Email Verification -->
+
+        <dt class="information-label">
+
+          Email Verification
+
+        </dt>
+
+        <dd class="information-value">
+
+          <span
+            class="account-status"
+            [class.account-status--positive]="user.isEmailVerified"
+          >
+
+            {{ user.isEmailVerified
+              ? 'Verified'
+              : 'Not verified' }}
+
+          </span>
+
+        </dd>
+
+
+        <!-- Created At -->
+
+        <dt class="information-label">
+
+          Created At
+
+        </dt>
+
+        <dd class="information-value">
+
+          {{ user.createdAt | date:'medium' }}
+
+        </dd>
+
+      </dl>
+
+    </section>
+
+
+    <!-- ================================ -->
+    <!-- Next Steps                       -->
+    <!-- ================================ -->
+
+    <section class="confirmation-section">
+
+      <h3 class="section-title">
+
+        Next Steps
+
+      </h3>
+
+      <div class="section-description">
+
+        Configure the user's company membership,
+        application access, roles, credentials
+        and account activation through the
+        appropriate administrative workflows.
+
+      </div>
+
+    </section>
+
+  } @else {
+
+    <!-- ================================ -->
+    <!-- Result Access Unavailable        -->
+    <!-- ================================ -->
+
+    <section class="confirmation-section">
+
+      <div class="section-description">
+
+        {{ message() ??
+          'Creation succeeded. Account details are currently unavailable.' }}
+
+      </div>
+
+    </section>
+
+  }
+
+
+  <!-- ================================== -->
+  <!-- Confirmation Actions               -->
+  <!-- ================================== -->
+
+  <footer class="confirmation-actions">
+
+    <button
+
+      type="button"
+
+      class="confirmation-button"
+
+      (click)="onReturn()"
+
+    >
+
+      {{ canViewUserAccounts()
+        ? 'Return to User Accounts'
+        : 'Return to Home' }}
+
+    </button>
+
+    <button
+
+      type="button"
+
+      class="confirmation-button confirmation-button--primary"
+
+      (click)="onCreateAnother()"
+
+    >
+
+      <span
+        class="button-icon"
+        aria-hidden="true"
+      >
+
+        +
+
+      </span>
+
+      Create Another User
+
+    </button>
+
+  </footer>
+
+</section>

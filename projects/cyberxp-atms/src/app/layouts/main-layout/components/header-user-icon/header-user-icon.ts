@@ -1,33 +1,130 @@
-import { Component } from '@angular/core';
+import {
+  Component,
+  inject,
+  input,
+  output,
+} from '@angular/core';
 
-import { CxpIconAppNav,CxpMenuSidebarItem,CxpIconLogoutNav, CxpModalMenu, CxpIconAtmsApp, CxpIconTnmsApp, CxpIconHrmsApp, CxpButton, CxpIconUserCircle, CxpIconSettingsNav } from 'cyberxp-ui';
-import { RouterLink } from "@angular/router";
+// ========================================
+// CyberXP IAM
+// ========================================
+
+import {
+  AuthenticationState,
+} from 'cyberxp-iam';
+
+// ========================================
+// CyberXP UI Components
+// ========================================
+
+import {
+  CxpMenuSidebarItem,
+  CxpIconLogoutNav,
+  CxpModalMenu,
+  CxpButton,
+  CxpIconUserCircle,
+  CxpIconSettingsNav,
+} from 'cyberxp-ui';
+
+// ========================================
+// Header User Icon
+// ========================================
 
 @Component({
   selector: 'header-user-icon',
+
   standalone: true,
-  imports: [CxpIconAppNav,CxpMenuSidebarItem, CxpIconLogoutNav, CxpModalMenu, CxpIconAtmsApp, CxpIconTnmsApp, CxpIconHrmsApp, CxpButton, CxpIconUserCircle, CxpIconSettingsNav, RouterLink],
+
+  imports: [
+    CxpMenuSidebarItem,
+    CxpIconLogoutNav,
+    CxpModalMenu,
+    CxpButton,
+    CxpIconUserCircle,
+    CxpIconSettingsNav,
+  ],
+
   templateUrl: './header-user-icon.html',
+
   styleUrl: './header-user-icon.css',
 })
 export class HeaderUserIcon {
+
+  // ======================================
+  // Dependencies
+  // ======================================
+
+  private readonly authenticationState =
+    inject(AuthenticationState);
+
+  // ======================================
+  // Inputs
+  // ======================================
+
+  readonly isLoggingOut =
+    input(false);
+
+  // ======================================
+  // Outputs
+  // ======================================
+
+  readonly logoutRequested =
+    output<void>();
+
+  // ======================================
+  // Authenticated User
+  // ======================================
+
+  readonly user =
+    this.authenticationState.user;
+
+  readonly displayName =
+    this.authenticationState.displayName;
+
+  readonly email =
+    this.authenticationState.email;
+
+  readonly isEmailVerified =
+    this.authenticationState.isEmailVerified;
+
+  // ======================================
+  // Menu State
+  // ======================================
+
   isAppMenuOpen = false;
 
-  toggleAppMenu(event: MouseEvent): void {
-    const target = event.target;
+  // ======================================
+  // Toggle Menu
+  // ======================================
 
-    if (!(target instanceof Element)) {
-      return;
-    }
+  toggleAppMenu(): void {
 
-    if (!target.closest('cxp-icon-user-circle')) {
-      return;
-    }
-
-    this.isAppMenuOpen = !this.isAppMenuOpen;
+    this.isAppMenuOpen =
+      !this.isAppMenuOpen;
   }
 
+  // ======================================
+  // Close Menu
+  // ======================================
+
   closeAppMenu(): void {
+
     this.isAppMenuOpen = false;
+  }
+
+  // ======================================
+  // Request Logout
+  // ======================================
+
+  requestLogout(): void {
+
+    if (this.isLoggingOut()) {
+
+      return;
+    }
+
+    this.closeAppMenu();
+
+    this.logoutRequested.emit();
   }
 }

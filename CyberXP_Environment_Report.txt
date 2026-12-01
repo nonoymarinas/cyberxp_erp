@@ -1,0 +1,100 @@
+CYBERXP DEVELOPMENT ENVIRONMENT REPORT
+Inspection date: 2026-12-01 (Asia/Manila)
+
+ANGULAR REPOSITORY
+Path: D:\CYBER XP\cyberxp\cyberxp_erp
+PASS: The sandbox account could read the repository. The workspace policy lists
+the root as writable, and the Windows ACL grants its enabled CodexSandboxUsers
+group Modify rights. No file-write test was performed during the inspection.
+Git: main tracks origin/main, 0 ahead and 0 behind the cached upstream ref.
+The inspection found 50 modified, 3 deleted, and 257 untracked files, with no
+staged changes.
+Toolchain: Node.js 24.18.0, npm 12.0.0, Angular Core and CLI 22.0.6.
+Architecture: ERP, ATMS, HRMS, and ATMS Admin applications. ATMS and HRMS
+organize code into feature, layout, core, and shared areas. cyberxp-ui provides
+shared components, pipes, styles, and themes. cyberxp-iam provides authentication,
+session, authorization, and administration functionality.
+FAILED: The configured cyberxp-styles project directory is missing.
+ATMS Admin is present locally and had zero Git-tracked files.
+PENDING: Angular build and test execution.
+
+.NET API REPOSITORY
+Path: C:\Users\User\source\repos\CyberXP.Platform
+PASS: The sandbox account could read the repository. The workspace policy lists
+the root as writable, and the Windows ACL grants its enabled CodexSandboxUsers
+group Modify rights. No file-write test was performed during the inspection.
+Git: master tracks origin/master, 0 ahead and 0 behind the cached upstream ref.
+The inspection found 4 modified and 58 untracked files, with no staged changes.
+Toolchain: .NET SDK 10.0.401 and ASP.NET Core runtime 10.0.12.
+Architecture: Five net10.0 projects. Domain has no project dependencies.
+Application references Domain. Infrastructure references Application and Domain.
+Api and Tools reference Application and Infrastructure. Infrastructure contains
+IAM and HRMS persistence and references Npgsql and SqlClient.
+No test project was listed in the solution.
+PENDING: .NET build, test execution, and API startup and health verification.
+
+GITHUB CONNECTIVITY
+PASS: Both repositories have GitHub origin remotes and configured upstreams.
+PENDING: Live GitHub reachability, authentication, remote branch state, and
+package registry access. No fetch or push was performed. Ahead/behind counts
+describe locally cached upstream refs.
+
+POSTGRESQL INSTALLATION AND CONNECTIVITY
+PASS: Installed server and CLI version 19.0. Running server reports 19.0.
+Windows service postgresql-x64-19 was Running with Automatic startup.
+pg_isready accepted connections on 127.0.0.1:5432 and [::1]:5432.
+psql: C:\Program Files\PostgreSQL\19\bin\psql.exe
+pg_dump: C:\Program Files\PostgreSQL\19\bin\pg_dump.exe
+pg_isready, pg_ctl, and pg_restore were also present in the bin directory.
+The PostgreSQL tools were absent from the session PATH.
+FAILED: The plain CLI probe had no password available.
+PASS: The API's existing .NET User Secrets entry ConnectionStrings:PostgreSQL
+targets localhost:5432/CyberXP_DB and authenticated successfully using psql.
+This supersedes the initial inspection, which misread the connection string.
+The SQL inspection ran in an explicit read-only transaction and rolled back.
+The API process was not started and pg_dump was not run.
+
+CYBERXP_DB PERMISSIONS
+Current database user: cyberxp_api. Database owner: cyberxp_owner.
+Database privileges: CONNECT and TEMP granted. Database-level CREATE absent.
+Schema USAGE granted: core, hrms, iam, information_schema, pg_catalog, public,
+reference, subscription.
+Schema USAGE unavailable: identity, pg_toast, system.
+Schema CREATE: absent on all 11 listed schemas.
+Relation privileges: The API role owns none of the 122 inspected application
+relations. It has relation-level SELECT on seven (core 3, hrms 1, reference 3)
+and no relation-level INSERT, UPDATE, or DELETE on the inspected relations.
+Routine privileges: EXECUTE on 54 application routines (core 10, iam 34,
+reference 4, subscription 6). Routine behavior and writes through routines
+were not tested. Object counts reflect the catalog at inspection time.
+Role privileges: No memberships were reported. No superuser, role creation,
+database creation, replication, or row-level security bypass privileges.
+
+CODEX SANDBOX AND APPROVAL SETTINGS
+Active mode: workspace-write. Approval policy: never. Network access restricted.
+Both project roots are writable. Managed policy protects .git, .agents, .codex,
+and .aws paths in both repositories as read-only. Git commands that write
+metadata, such as staging, committing, branch switching, and fetching, are
+restricted in this session.
+User configuration: C:\Users\User\.codex\config.toml was readable.
+No AGENTS.md, AGENTS.override.md, or repository-local Codex configuration was
+found in the project trees or checked ancestors during the initial inspection.
+The Desktop is outside this session's writable roots. This report was saved
+in the Angular workspace as a fallback.
+
+REMAINING CONFIGURATION AND VALIDATION
+1. Local database connectivity already works with the existing development
+   user secrets. Ensure the same setting is available to the identity that
+   launches the API, then verify API startup and its database integration.
+2. Optionally add the PostgreSQL bin directory to the development PATH.
+3. If autonomous Git and dependency workflows are required, configure scoped
+   Git metadata write access and network access to GitHub and package registries.
+4. Resolve the missing cyberxp-styles registration and establish which ATMS Admin
+   files should be tracked. Preserve existing work when establishing a baseline.
+5. Consider repository AGENTS.md files for entry points, build and test commands,
+   local configuration, and cross-repository conventions.
+6. Database migrations and administrative tasks would require a separately
+   authorized role. The API role's existing grants were left unchanged.
+
+No passwords, tokens, or connection secrets are included. The inspections did
+not modify source code, database records or objects, permissions, or Git branches.

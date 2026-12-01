@@ -1,0 +1,105 @@
+/* ========================================
+   Current Session View
+   ======================================== */
+
+:host {
+  display: block;
+
+  width: 100%;
+
+  font-family: var(--font-family);
+  font-size: var(--font-size-body);
+  font-weight: var(--font-weight-body);
+  line-height: var(--line-height-normal);
+}
+
+
+/* ========================================
+   Session Information
+   ======================================== */
+
+.session-info {
+  display: flex;
+
+  flex-direction: column;
+
+  gap: 10px;
+
+  width: 100%;
+  max-width: 720px;
+}
+
+
+/* ========================================
+   Session Information Items
+   ======================================== */
+
+.session-info__item {
+  display: grid;
+
+  grid-template-columns: 200px minmax(0, 1fr);
+
+  gap: 10px;
+
+  padding-bottom: .5rem;
+
+  border-bottom: 1px solid var(--color-border-secondary);
+}
+
+
+/* ========================================
+   Session Information Label
+   ======================================== */
+
+.session-info__label {
+  font-size: var(--font-size-label);
+  font-weight: var(--font-weight-label);
+  line-height: var(--line-height-normal);
+
+  color: var(--color-text-secondary);
+}
+
+
+/* ========================================
+   Session Information Value
+   ======================================== */
+
+.session-info__value {
+  font-size: var(--font-size-field-value);
+  font-weight: var(--font-weight-normal);
+  line-height: var(--line-height-normal);
+
+  overflow-wrap: anywhere;
+}
+
+
+/* ========================================
+   Placeholder
+   ======================================== */
+
+.session-info__placeholder {
+  padding: 2rem;
+
+  font-size: var(--font-size-description);
+  font-weight: var(--font-weight-normal);
+  line-height: var(--line-height-normal);
+
+  text-align: center;
+
+  color: var(--color-text-secondary);
+}
+
+
+/* ========================================
+   Responsive Layout
+   ======================================== */
+
+@media (max-width: 768px) {
+
+  .session-info__item {
+    grid-template-columns: 140px minmax(0, 1fr);
+
+    gap: 6px;
+  }
+
+}

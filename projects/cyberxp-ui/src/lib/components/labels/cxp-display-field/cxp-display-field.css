@@ -8,59 +8,83 @@
   min-width: 0;
 }
 
+
 /* ========================================
-   Display field container
+   Display Field Container
    ======================================== */
 
 .display-field {
   display: flex;
   align-items: center;
+
   box-sizing: border-box;
+
   width: 100%;
   min-width: 0;
+
+  font-family: var(--font-family);
+  font-size: var(--font-size-field-value);
+  font-weight: var(--font-weight-normal);
+  line-height: var(--line-height-compact);
+
   border: 1px solid var(--color-border-subtle);
   border-radius: var(--border-radius-label);
+
   color: var(--color-input-text);
   background-color: transparent;
+
   transition:
     background-color 160ms ease,
     border-color 160ms ease;
 }
 
+
 /* ========================================
-   Display value
+   Display Value
    ======================================== */
 
 .display-field__value {
   flex: 1 1 auto;
+
   min-width: 0;
+
   font-family: inherit;
   font-size: inherit;
   font-weight: inherit;
   line-height: inherit;
+
   color: inherit;
+
   overflow-wrap: anywhere;
+
+  cursor: text;
+  user-select: text;
 }
 
+
 /* ========================================
-   Empty value
+   Empty Value
    ======================================== */
 
 .display-field__value:empty::before {
   content: '—';
+
   color: var(--color-input-placeholder);
 }
 
+
 /* ========================================
-   Prefix and suffix
+   Prefix and Suffix
    ======================================== */
 
 .display-field__prefix,
 .display-field__suffix {
   display: inline-flex;
   flex: 0 0 auto;
+
   justify-content: center;
   align-items: center;
+
   color: var(--color-input-icon);
 }
 
@@ -69,53 +93,66 @@
   display: none;
 }
 
+
 /* ========================================
    Sizes
    ======================================== */
 
+
+/* Small */
+
 .display-field--sm {
   gap: 6px;
   min-height: 32px;
-  font-size: 16px;
   padding-inline: 10px;
+
+  font-size: var(--font-size-xs);
 }
+
+
+/* Medium */
 
 .display-field--md {
   gap: 8px;
   min-height: 40px;
-  font-size: 17px;
   padding-inline: 12px;
+
+  font-size: var(--font-size-field-value);
 }
+
+
+/* Large */
 
 .display-field--lg {
   gap: 10px;
   min-height: 48px;
-  font-size: 18px;
   padding-inline: 14px;
+
+  font-size: var(--font-size-md);
 }
+
+
+/* Extra Large */
 
 .display-field--xl {
   gap: 12px;
   min-height: 56px;
-  font-size: 20px;
   padding-inline: 16px;
+
+  font-size: 1rem;
 }
 
-/* ========================================
-   Hover
-   ======================================== */
-/* .display-field:not(.display-field--disabled):hover {
-  background-color: var(--color-input-hover-background);
-  border-color: var(--color-input-hover-border);
-} */
+
 /* ========================================
    Disabled
    ======================================== */
 
 .display-field--disabled {
   border-color: var(--color-input-disabled-border);
+
   color: var(--color-input-disabled-text);
   background-color: var(--color-input-disabled-background);
+
   cursor: not-allowed;
 }
 
@@ -124,26 +161,19 @@
   color: var(--color-input-disabled-icon);
 }
 
+.display-field--disabled .display-field__value {
+  cursor: not-allowed;
+  user-select: none;
+}
+
+
 /* ========================================
    Invalid
    ======================================== */
 
 .display-field--invalid {
   border-color: var(--color-input-error-border);
+
   color: var(--color-input-error-text);
   background-color: var(--color-input-error-background);
-}
-
-/* ========================================
-   Text selection
-   ======================================== */
-
-.display-field__value {
-  cursor: text;
-  user-select: text;
-}
-
-.display-field--disabled .display-field__value {
-  cursor: not-allowed;
-  user-select: none;
 }

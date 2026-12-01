@@ -1,0 +1,551 @@
+<div class="cxp-page user-account-details-page">
+
+  <!-- ========================================
+       PAGE HEADER
+       ======================================== -->
+
+  <header class="page-header">
+
+    <div class="page-navigation">
+
+      <button
+        type="button"
+        class="page-button back-button"
+        (click)="onBack()"
+      >
+
+        <svg
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="1.5"
+          aria-hidden="true"
+        >
+          <path d="M19 12H5"></path>
+          <path d="m12 19-7-7 7-7"></path>
+        </svg>
+
+        Back to User Accounts
+
+      </button>
+
+      <button
+        type="button"
+        class="page-button"
+        [disabled]="!canRefresh()"
+        (click)="onRefresh()"
+      >
+
+        <svg
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="1.5"
+          aria-hidden="true"
+        >
+          <path d="M20 7v5h-5"></path>
+          <path d="M4 17v-5h5"></path>
+          <path
+            d="M6 8a7 7 0 0 1 12-2l2 6M4 12l2 6a7 7 0 0 0 12-2"
+          ></path>
+        </svg>
+
+        Refresh
+
+      </button>
+
+    </div>
+
+    <div class="page-heading">
+
+      <h1 class="page-header__title">
+
+        User Account Details
+
+      </h1>
+
+      <p class="page-header__description">
+
+        View and manage user identity,
+        security and access.
+
+      </p>
+
+    </div>
+
+  </header>
+
+
+  <!-- ========================================
+       INVALID ROUTE
+       ======================================== -->
+
+  @if (routeError(); as message) {
+
+    <section
+      class="page-message page-message--error"
+      role="alert"
+    >
+
+      <h2 class="section-title">
+
+        Invalid User Account Request
+
+      </h2>
+
+      <p>{{ message }}</p>
+
+      <button
+        type="button"
+        class="page-button"
+        (click)="onBack()"
+      >
+
+        Return to User Accounts
+
+      </button>
+
+    </section>
+
+  }
+
+
+  <!-- ========================================
+       INVALID AUTHENTICATION
+       ======================================== -->
+
+  @else if (!hasValidSession()) {
+
+    <section
+      class="page-message"
+      role="status"
+    >
+
+      Authentication is required.
+
+    </section>
+
+  }
+
+
+  <!-- ========================================
+       ADMINISTRATIVE ACCESS LOADING
+       ======================================== -->
+
+  @else if (state.isAdministrativeAccessLoading()) {
+
+    <section
+      class="page-message"
+      role="status"
+    >
+
+      <span
+        class="loading-spinner"
+        aria-hidden="true"
+      ></span>
+
+      Loading administrative access...
+
+    </section>
+
+  }
+
+
+  <!-- ========================================
+       ADMINISTRATIVE ACCESS ERROR
+       ======================================== -->
+
+  @else if (state.administrativeAccessError(); as message) {
+
+    <section
+      class="page-message page-message--error"
+      role="alert"
+    >
+
+      <h2 class="section-title">
+
+        Administrative Access Unavailable
+
+      </h2>
+
+      <p>{{ message }}</p>
+
+      <button
+        type="button"
+        class="page-button"
+        (click)="onRetryAdministrativeAccess()"
+      >
+
+        Retry Administrative Access
+
+      </button>
+
+    </section>
+
+  }
+
+
+  <!-- ========================================
+       ADMINISTRATIVE CONTEXT UNAVAILABLE
+       ======================================== -->
+
+  @else if (!hasAdministrativeContext()) {
+
+    <section
+      class="page-message"
+      role="status"
+    >
+
+      Administrative access is unavailable.
+
+      <button
+        type="button"
+        class="page-button"
+        (click)="onRetryAdministrativeAccess()"
+      >
+
+        Retry Administrative Access
+
+      </button>
+
+    </section>
+
+  }
+
+
+  <!-- ========================================
+       ACCESS DENIED
+       ======================================== -->
+
+  @else if (
+    !hasRequestedTenantPermission() ||
+    isAccessDenied()
+  ) {
+
+    <section
+      class="page-message page-message--error"
+      role="alert"
+    >
+
+      <h2 class="section-title">
+
+        Access Denied
+
+      </h2>
+
+      <p>
+
+        You do not have permission to view
+        this user account within the selected tenant.
+
+      </p>
+
+      <div class="page-message__actions">
+
+        <button
+          type="button"
+          class="page-button"
+          (click)="onBack()"
+        >
+
+          Return to User Accounts
+
+        </button>
+
+        <button
+          type="button"
+          class="page-button"
+          (click)="onRetryAdministrativeAccess()"
+        >
+
+          Recheck Administrative Access
+
+        </button>
+
+      </div>
+
+    </section>
+
+  }
+
+
+  <!-- ========================================
+       USER DETAILS LOADING
+       ======================================== -->
+
+  @else if (state.isLoading() || state.isIdle()) {
+
+    <section
+      class="page-message"
+      role="status"
+    >
+
+      <span
+        class="loading-spinner"
+        aria-hidden="true"
+      ></span>
+
+      Loading user account details...
+
+    </section>
+
+  }
+
+
+  <!-- ========================================
+       USER NOT FOUND
+       ======================================== -->
+
+  @else if (state.isNotFound()) {
+
+    <section
+      class="page-message"
+      role="status"
+    >
+
+      <h2 class="section-title">
+
+        User Account Not Found
+
+      </h2>
+
+      <p>
+
+        The requested user account is not
+        available within the selected tenant.
+
+      </p>
+
+      <button
+        type="button"
+        class="page-button"
+        (click)="onBack()"
+      >
+
+        Return to User Accounts
+
+      </button>
+
+    </section>
+
+  }
+
+
+  <!-- ========================================
+       RETRIEVAL FAILURE
+       ======================================== -->
+
+  @else if (state.isFailed()) {
+
+    <section
+      class="page-message page-message--error"
+      role="alert"
+    >
+
+      <h2 class="section-title">
+
+        Unable to Retrieve User Details
+
+      </h2>
+
+      <p>{{ state.error() }}</p>
+
+      <button
+        type="button"
+        class="page-button"
+        [disabled]="!canRefresh()"
+        (click)="onRefresh()"
+      >
+
+        Retry
+
+      </button>
+
+    </section>
+
+  }
+
+
+  <!-- ========================================
+       USER ACCOUNT DETAILS
+       ======================================== -->
+
+  @else if (details(); as account) {
+
+    <!-- ======================================
+         ACCOUNT HEADER
+         ====================================== -->
+
+    <app-account-header
+      [account]="account"
+      [tenantName]="tenantName()"
+    />
+
+
+    <!-- ======================================
+         ACCOUNT NAVIGATION
+         ====================================== -->
+
+    <nav
+      class="account-tabs"
+      aria-label="User account sections"
+    >
+
+      @for (tab of tabs; track tab.id) {
+
+        <button
+          type="button"
+          class="account-tab"
+          [class.account-tab--active]="
+            activeTab() === tab.id
+          "
+          [attr.aria-pressed]="
+            activeTab() === tab.id
+          "
+          (click)="onTabChange(tab.id)"
+        >
+
+          {{ tab.label }}
+
+        </button>
+
+      }
+
+    </nav>
+
+
+    <!-- ======================================
+         ACCOUNT TAB CONTENT
+         ====================================== -->
+
+    <div class="account-tab-content">
+
+      @switch (activeTab()) {
+
+        <!-- ==================================
+             OVERVIEW
+             ================================== -->
+
+        @case ('OVERVIEW') {
+
+          <app-account-overview
+            [account]="account"
+            [tenantName]="tenantName()"
+          />
+
+        }
+
+
+        <!-- ==================================
+             SECURITY
+             ================================== -->
+
+        @case ('SECURITY') {
+
+          <section class="details-section">
+
+            <h2 class="section-title">
+
+              Security Management
+
+            </h2>
+
+            <p class="section-description">
+
+              Password management, MFA,
+              authentication locks and session
+              management will be implemented here.
+
+            </p>
+
+          </section>
+
+        }
+
+
+        <!-- ==================================
+             MEMBERSHIPS
+             ================================== -->
+
+        @case ('MEMBERSHIPS') {
+
+          <section class="details-section">
+
+            <h2 class="section-title">
+
+              Membership Management
+
+            </h2>
+
+            <p class="section-description">
+
+              Tenant and company membership
+              management will be implemented here.
+
+            </p>
+
+          </section>
+
+        }
+
+
+        <!-- ==================================
+             ACCESS AND ROLES
+             ================================== -->
+
+        @case ('ACCESS_ROLES') {
+
+          <section class="details-section">
+
+            <h2 class="section-title">
+
+              Access & Roles
+
+            </h2>
+
+            <p class="section-description">
+
+              Application access, role assignments
+              and effective permissions will be
+              implemented here.
+
+            </p>
+
+          </section>
+
+        }
+
+
+        <!-- ==================================
+             ACTIVITY
+             ================================== -->
+
+        @case ('ACTIVITY') {
+
+          <section class="details-section">
+
+            <h2 class="section-title">
+
+              Account Activity
+
+            </h2>
+
+            <p class="section-description">
+
+              Authentication history, administrative
+              changes and security events will be
+              implemented here.
+
+            </p>
+
+          </section>
+
+        }
+
+      }
+
+    </div>
+
+  }
+
+</div>

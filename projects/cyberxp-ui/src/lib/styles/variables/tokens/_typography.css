@@ -1,67 +1,300 @@
+/* ======================================== */
+/* CyberXP Typography Tokens                */
+/* ======================================== */
+
 :root {
-   --font-family: "Inter", sans-serif;
 
-   /* Font Sizes */
-   /* Text Size */
+  /* ====================================== */
+  /* Font Family                            */
+  /* ====================================== */
 
-   --text-size-01: 6px;
-   --text-size-02: 8px;
-   --text-size-03: 10px;
-   --text-size-04: 12px;
-   --text-size-05: 14px;
-   --text-size-06: 16px;
-   --text-size-07: 18px;
-   --text-size-08: 20px;
-   --text-size-09: 22px;
-   --text-size-10: 24px;
-   --text-size-11: 26px;
-   --text-size-12: 28px;
-   --text-size-13: 30px;
-   --text-size-14: 32px;
-   --text-size-15: 34px;
-   --text-size-16: 36px;
-   --text-size-17: 38px;
-   --text-size-18: 40px;
-   --text-size-19: 42px;
-   --text-size-20: 44px;
-   --text-size-21: 46px;
-   --text-size-22: 48px;
-   --text-size-23: 50px;
-   --text-size-24: 52px;
-   --text-size-25: 54px;
-   --text-size-26: 56px;
-   --text-size-27: 58px;
-   --text-size-28: 60px;
-   --text-size-29: 62px;
-   --text-size-30: 64px;
-   --text-size-31: 66px;
-   --text-size-32: 68px;
-   --text-size-33: 70px;
-   --text-size-34: 72px;
-   --text-size-35: 74px;
-   --text-size-36: 76px;
-   --text-size-37: 78px;
-   --text-size-38: 80px;
-   --text-size-39: 82px;
-   --text-size-40: 84px;
-   --text-size-41: 86px;
-   --text-size-42: 88px;
-   --text-size-43: 90px;
-   --text-size-44: 92px;
-   --text-size-45: 94px;
-   --text-size-46: 96px;
-   --text-size-47: 98px;
-   --text-size-48: 100px;
+  --font-family: "Inter", sans-serif;
 
-   --text-weight-regular: 400;
-   --text-weight-medium: 500;
-   --text-weight-semibold: 600;
-   --text-weight-bold: 700;
 
-   --color-text-primary: var(--color-text-00);
-   --color-text-secondary: var(--color-text-03);
-   --color-text-tertiary: var(--color-text-05);
-   --color-text-muted: var(--color-text-06);
-   --color-text-disabled: var(--color-text-08);
-   --color-text-inverse: var(--color-text-09);
+  /* ====================================== */
+  /* Primitive Text Sizes                   */
+  /* ====================================== */
+
+  --text-size-01: 6px;
+  --text-size-02: 8px;
+  --text-size-03: 10px;
+  --text-size-04: 12px;
+  --text-size-05: 14px;
+  --text-size-06: 16px;
+  --text-size-07: 18px;
+  --text-size-08: 20px;
+  --text-size-09: 22px;
+  --text-size-10: 24px;
+  --text-size-11: 26px;
+  --text-size-12: 28px;
+  --text-size-13: 30px;
+  --text-size-14: 32px;
+  --text-size-15: 34px;
+  --text-size-16: 36px;
+  --text-size-17: 38px;
+  --text-size-18: 40px;
+  --text-size-19: 42px;
+  --text-size-20: 44px;
+  --text-size-21: 46px;
+  --text-size-22: 48px;
+  --text-size-23: 50px;
+  --text-size-24: 52px;
+  --text-size-25: 54px;
+  --text-size-26: 56px;
+  --text-size-27: 58px;
+  --text-size-28: 60px;
+  --text-size-29: 62px;
+  --text-size-30: 64px;
+  --text-size-31: 66px;
+  --text-size-32: 68px;
+  --text-size-33: 70px;
+  --text-size-34: 72px;
+  --text-size-35: 74px;
+  --text-size-36: 76px;
+  --text-size-37: 78px;
+  --text-size-38: 80px;
+  --text-size-39: 82px;
+  --text-size-40: 84px;
+  --text-size-41: 86px;
+  --text-size-42: 88px;
+  --text-size-43: 90px;
+  --text-size-44: 92px;
+  --text-size-45: 94px;
+  --text-size-46: 96px;
+  --text-size-47: 98px;
+  --text-size-48: 100px;
+
+
+  /* ====================================== */
+  /* Standard Font Sizes                    */
+  /* ====================================== */
+
+  --font-size-2xs: 0.6875rem;  /* 11px */
+  --font-size-xs:  0.75rem;    /* 12px */
+  --font-size-sm:  0.8125rem;  /* 13px */
+  --font-size-md:  0.875rem;   /* 14px */
+  --font-size-lg:  1.125rem;   /* 18px */
+  --font-size-xl:  1.25rem;    /* 20px */
+  --font-size-2xl: 1.5rem;     /* 24px */
+  --font-size-3xl: 1.75rem;    /* 28px */
+
+
+  /* ====================================== */
+  /* Primitive Font Weights                 */
+  /* ====================================== */
+
+  --text-weight-regular: 400;
+  --text-weight-medium: 500;
+  --text-weight-semibold: 600;
+  --text-weight-bold: 700;
+
+
+  /* ====================================== */
+  /* Standard Font Weights                  */
+  /* ====================================== */
+
+  --font-weight-light: 300;
+
+  --font-weight-normal:
+    var(--text-weight-regular);
+
+  --font-weight-medium:
+    var(--text-weight-medium);
+
+  --font-weight-semibold:
+    var(--text-weight-semibold);
+
+  --font-weight-bold:
+    var(--text-weight-bold);
+
+
+  /* ====================================== */
+  /* Line Heights                           */
+  /* ====================================== */
+
+  --line-height-tight: 1.25;
+  --line-height-compact: 1.4;
+  --line-height-normal: 1.5;
+  --line-height-relaxed: 1.65;
+
+
+  /* ====================================== */
+  /* Letter Spacing                         */
+  /* ====================================== */
+
+  --letter-spacing-tight: -0.025em;
+  --letter-spacing-normal: 0;
+  --letter-spacing-wide: 0.025em;
+
+
+  /* ====================================== */
+  /* Semantic Typography - Titles           */
+  /* ====================================== */
+
+  --font-size-page-title:
+    var(--font-size-lg);
+
+  --font-size-section-title:
+    var(--font-size-md);
+
+  --font-size-subsection-title:
+    var(--font-size-sm);
+
+  --font-size-card-title:
+    var(--font-size-xs);
+
+
+  /* ====================================== */
+  /* Semantic Typography - Content          */
+  /* ====================================== */
+
+  --font-size-body:
+    var(--font-size-sm);
+
+  --font-size-description:
+    var(--font-size-xs);
+
+  --font-size-caption:
+    var(--font-size-2xs);
+
+  --font-size-helper:
+    var(--font-size-xs);
+
+
+  /* ====================================== */
+  /* Semantic Typography - Forms            */
+  /* ====================================== */
+
+  --font-size-label:
+    var(--font-size-xs);
+
+  --font-size-input:
+    var(--font-size-sm);
+
+  --font-size-field-value:
+    var(--font-size-sm);
+
+  --font-size-placeholder:
+    var(--font-size-sm);
+
+  --font-size-validation:
+    var(--font-size-xs);
+
+
+  /* ========================================
+   Semantic Typography - Navigation
+   ======================================== */
+
+--font-size-menu: 1rem;
+
+--font-size-submenu: .85rem;
+
+--font-size-menu-section:
+  var(--font-size-2xs);
+
+
+  /* ====================================== */
+  /* Semantic Typography - Tables           */
+  /* ====================================== */
+
+  --font-size-table-header:
+    var(--font-size-xs);
+
+  --font-size-table-body:
+    var(--font-size-xs);
+
+  --font-size-table-footer:
+    var(--font-size-xs);
+
+
+  /* ====================================== */
+  /* Semantic Typography - Controls         */
+  /* ====================================== */
+
+  --font-size-button:
+    var(--font-size-xs);
+
+  --font-size-badge:
+    var(--font-size-2xs);
+
+  --font-size-tooltip:
+    var(--font-size-xs);
+
+
+  /* ====================================== */
+  /* Semantic Typography - Dialogs          */
+  /* ====================================== */
+
+  --font-size-modal-title:
+    var(--font-size-md);
+
+  --font-size-modal-body:
+    var(--font-size-sm);
+
+
+  /* ====================================== */
+  /* Semantic Typography - Dashboard        */
+  /* ====================================== */
+
+  --font-size-metric-label:
+    var(--font-size-xs);
+
+  --font-size-metric-value:
+    var(--font-size-2xl);
+
+
+  /* ====================================== */
+  /* Semantic Font Weights                  */
+  /* ====================================== */
+
+  --font-weight-page-title:
+    var(--font-weight-semibold);
+
+  --font-weight-section-title:
+    var(--font-weight-semibold);
+
+  --font-weight-subsection-title:
+    var(--font-weight-medium);
+
+  --font-weight-card-title:
+    var(--font-weight-medium);
+
+  --font-weight-body:
+    var(--font-weight-normal);
+
+  --font-weight-label:
+    var(--font-weight-normal);
+
+  --font-weight-menu:
+    var(--font-weight-normal);
+
+  --font-weight-button:
+    var(--font-weight-medium);
+
+  --font-weight-table-header:
+    var(--font-weight-semibold);
+
+
+  /* ====================================== */
+  /* Semantic Text Colors                   */
+  /* ====================================== */
+
+  --color-text-primary:
+    var(--color-text-00);
+
+  --color-text-secondary:
+    var(--color-text-03);
+
+  --color-text-tertiary:
+    var(--color-text-05);
+
+  --color-text-muted:
+    var(--color-text-06);
+
+  --color-text-disabled:
+    var(--color-text-08);
+
+  --color-text-inverse:
+    var(--color-text-09);
+
 }

@@ -1,0 +1,666 @@
+<section class="page">
+
+  <!-- ====================================
+       Page Heading
+       ==================================== -->
+
+  <header class="page-heading">
+
+    <cxp-icon-subscriber-summary size="lg" />
+
+    <h1>Subscriber Summary</h1>
+
+  </header>
+
+  @if (canRead()) {
+
+    <!-- ==================================
+         Summary Boxes
+         ================================== -->
+
+    <section
+      class="summary"
+      aria-label="Registration status filters"
+    >
+
+      @for (item of summaryItems(); track item.status) {
+
+        <div
+          class="summary-item"
+          role="button"
+          tabindex="0"
+
+          [class.summary-item--selected]="
+            selectedStatus() === item.status
+          "
+
+          [attr.aria-pressed]="
+            selectedStatus() === item.status
+          "
+
+          (click)="selectStatus(item.status)"
+
+          (keydown.enter)="selectStatus(item.status)"
+
+          (keydown.space)="
+            $event.preventDefault();
+            selectStatus(item.status)
+          "
+        >
+
+          @switch (item.status) {
+
+            @case ('ALL') {
+
+              <cxp-icon-status-all
+                class="status-icon--all"
+                size="md"
+              />
+
+            }
+
+            @case ('COMPLETED') {
+
+              <cxp-icon-status-completed
+                class="status-icon--completed"
+                size="md"
+              />
+
+            }
+
+            @case ('PENDING') {
+
+              <cxp-icon-status-pending
+                class="status-icon--pending"
+                size="md"
+              />
+
+            }
+
+            @case ('EXPIRED') {
+
+              <cxp-icon-status-expired
+                class="status-icon--expired"
+                size="md"
+              />
+
+            }
+
+            @case ('CANCELLED') {
+
+              <cxp-icon-status-cancelled
+                class="status-icon--cancelled"
+                size="md"
+              />
+
+            }
+
+          }
+
+          <span class="summary-label">
+
+            {{ item.label }}
+
+          </span>
+
+          <span class="summary-value">
+
+            {{ loading() || error() ? '—' : item.count }}
+
+          </span>
+
+        </div>
+
+      }
+
+    </section>
+
+    <!-- ==================================
+         Toolbar
+         ================================== -->
+
+    <section class="toolbar">
+
+      <div class="toolbar-search">
+
+        <cxp-input-search
+          size="md"
+          name="subscriberSearch"
+          placeholder="Search subscribers..."
+          [value]="searchText()"
+          (valueChange)="onSearchChange($event)"
+        >
+
+          <cxp-icon-search
+            prefix
+            size="sm"
+          />
+
+          @if (searchText()) {
+
+            <cxp-button
+              suffix
+              class="search-clear"
+              variant="ghost"
+              size="2xs"
+              ariaLabel="Clear search"
+              (clicked)="clearSearch()"
+            >
+
+              <cxp-icon-status-cancelled
+                size="xs"
+              />
+
+            </cxp-button>
+
+          }
+
+        </cxp-input-search>
+
+      </div>
+
+      <div class="toolbar-actions">
+
+        @if (canCreate()) {
+
+          <cxp-button
+            class="button-new-subscriber"
+            variant="primary"
+            size="md"
+            routerLink="/app/subscriptions/new-subscriber"
+          >
+
+            <cxp-icon-plus
+              prefix
+              size="sm"
+            />
+
+            New Subscriber
+
+          </cxp-button>
+
+        }
+
+        <cxp-button
+          class="button-refresh"
+          variant="secondary"
+          size="md"
+          ariaLabel="Refresh"
+          title="Refresh"
+          [disabled]="loading()"
+          (clicked)="refresh()"
+        >
+
+          <cxp-icon-refresh
+            size="sm"
+            [class.refresh-spinning]="loading()"
+          />
+
+        </cxp-button>
+
+      </div>
+
+    </section>
+
+    <!-- ==================================
+         Table Panel
+         ================================== -->
+
+    <section
+      class="table-panel"
+      [attr.aria-busy]="loading()"
+      aria-label="Subscriber registrations"
+    >
+
+      <div class="table-wrapper">
+
+        <table class="registration-table">
+
+          <thead>
+
+            <tr>
+
+              <th scope="col">
+                Registration Reference
+              </th>
+
+              <th scope="col">
+                Subscriber Name
+              </th>
+
+              <th scope="col">
+                Date Registered
+              </th>
+
+              <th scope="col">
+                Status
+              </th>
+
+              <th
+                scope="col"
+                class="column-actions"
+                aria-label="Actions"
+              ></th>
+
+            </tr>
+
+          </thead>
+
+          <tbody>
+
+            <!-- Loading State -->
+
+            @if (loading()) {
+
+              <tr>
+
+                <td
+                  colspan="5"
+                  class="loading-state"
+                >
+
+                  <div
+                    class="loading-content"
+                    role="status"
+                  >
+
+                    <cxp-icon-refresh
+                      size="md"
+                      class="refresh-spinning"
+                    />
+
+                    <span>
+                      Loading subscriber registrations...
+                    </span>
+
+                  </div>
+
+                </td>
+
+              </tr>
+
+            }
+
+            <!-- Error State -->
+
+            @else if (error(); as errorMessage) {
+
+              <tr>
+
+                <td
+                  colspan="5"
+                  class="error-state"
+                >
+
+                  <div class="error-content">
+
+                    <div
+                      class="error-message"
+                      role="alert"
+                    >
+
+                      <cxp-icon-status-cancelled
+                        size="md"
+                        class="status-icon--cancelled"
+                      />
+
+                      <span>
+
+                        {{ errorMessage }}
+
+                      </span>
+
+                    </div>
+
+                    <cxp-button
+                      variant="secondary"
+                      size="sm"
+                      (clicked)="retry()"
+                    >
+
+                      <cxp-icon-refresh
+                        prefix
+                        size="xs"
+                      />
+
+                      Retry
+
+                    </cxp-button>
+
+                  </div>
+
+                </td>
+
+              </tr>
+
+            }
+
+            <!-- Registration Records -->
+
+            @else if (initialized()) {
+
+              @for (
+                item of visibleRegistrations();
+                track item.registrationGuid
+              ) {
+
+                <tr>
+
+                  <td class="registration-reference">
+
+                    {{ item.registrationReferenceCode }}
+
+                  </td>
+
+                  <td>
+
+                    {{ item.subscriberName }}
+
+                  </td>
+
+                  <td class="registration-date">
+
+                    {{
+                      item.createdAt
+                        | date:'MMM dd, yyyy':'+0800'
+                    }}
+
+                  </td>
+
+                  <td>
+
+                    <div class="registration-status">
+
+                      @switch (item.statusCode) {
+
+                        @case ('COMPLETED') {
+
+                          <cxp-icon-status-completed
+                            class="status-icon--completed"
+                            size="xs"
+                          />
+
+                        }
+
+                        @case ('PENDING') {
+
+                          <cxp-icon-status-pending
+                            class="status-icon--pending"
+                            size="xs"
+                          />
+
+                        }
+
+                        @case ('EXPIRED') {
+
+                          <cxp-icon-status-expired
+                            class="status-icon--expired"
+                            size="xs"
+                          />
+
+                        }
+
+                        @case ('CANCELLED') {
+
+                          <cxp-icon-status-cancelled
+                            class="status-icon--cancelled"
+                            size="xs"
+                          />
+
+                        }
+
+                      }
+
+                      <span>
+
+                        {{ getStatusLabel(item.statusCode) }}
+
+                      </span>
+
+                    </div>
+
+                  </td>
+
+                  <!-- ====================
+                       Registration Menu
+                       ==================== -->
+
+                  <td class="column-actions">
+
+                    <app-registration-action-menu
+
+                      [registration]="item"
+
+                      [isOpen]="
+                        openMenuRegistrationGuid() ===
+                        item.registrationGuid
+                      "
+
+                      [canRead]="canRead()"
+
+                      [canEdit]="canEdit()"
+
+                      [canCancel]="canCancel()"
+
+                      (toggleRequested)="
+                        toggleActionMenu(
+                          item.registrationGuid
+                        )
+                      "
+
+                      (closeRequested)="
+                        closeActionMenu(
+                          item.registrationGuid
+                        )
+                      "
+
+                      (actionSelected)="
+                        onRegistrationAction(
+                          $event,
+                          item
+                        )
+                      "
+
+                    />
+
+                  </td>
+
+                </tr>
+
+              } @empty {
+
+                <tr>
+
+                  <td
+                    colspan="5"
+                    class="empty-state"
+                  >
+
+                    No registrations found.
+
+                  </td>
+
+                </tr>
+
+              }
+
+            }
+
+            @else {
+
+              <tr>
+
+                <td
+                  colspan="5"
+                  class="loading-state"
+                >
+
+                  Initializing subscriber summary...
+
+                </td>
+
+              </tr>
+
+            }
+
+          </tbody>
+
+        </table>
+
+      </div>
+
+      <!-- =================================
+           Pagination
+           ================================= -->
+
+      <footer class="pagination">
+
+        <span
+          class="pagination-information"
+          aria-live="polite"
+        >
+
+          @if (loading()) {
+
+            Loading records...
+
+          } @else if (error()) {
+
+            Records unavailable.
+
+          } @else {
+
+            Showing
+
+            {{ firstRecord() }}–{{ lastRecord() }}
+
+            of {{ totalRecords() }} records
+
+          }
+
+        </span>
+
+        <div class="pagination-actions">
+
+          <cxp-button
+            variant="secondary"
+            size="xs"
+            ariaLabel="Previous page"
+            [disabled]="!canPreviousPage()"
+            (clicked)="previousPage()"
+          >
+
+            <cxp-icon-chevron-left size="xs" />
+
+          </cxp-button>
+
+          <span
+            class="pagination-page"
+            aria-label="Current page"
+          >
+
+            {{ currentPage() }}
+
+          </span>
+
+          <cxp-button
+            variant="secondary"
+            size="xs"
+            ariaLabel="Next page"
+            [disabled]="!canNextPage()"
+            (clicked)="nextPage()"
+          >
+
+            <cxp-icon-chevron-right size="xs" />
+
+          </cxp-button>
+
+        </div>
+
+      </footer>
+
+    </section>
+
+    <!-- ==================================
+         Temporary Registration Details
+         ================================== -->
+
+    @if (!loading() && !error()) {
+
+      @if (selectedRegistration(); as registration) {
+
+        <section class="registration-details">
+
+          <div class="details-heading">
+
+            <h2>Registration Details</h2>
+
+            <cxp-button
+              variant="secondary"
+              size="xs"
+              (clicked)="closeRegistration()"
+            >
+
+              Close
+
+            </cxp-button>
+
+          </div>
+
+          <dl>
+
+            <dt>Registration Reference</dt>
+
+            <dd>
+
+              {{ registration.registrationReferenceCode }}
+
+            </dd>
+
+            <dt>Subscriber Name</dt>
+
+            <dd>
+
+              {{ registration.subscriberName }}
+
+            </dd>
+
+            <dt>Date Registered</dt>
+
+            <dd>
+
+              {{
+                registration.createdAt
+                  | date:'MMM dd, yyyy hh:mm a':'+0800'
+              }}
+
+            </dd>
+
+            <dt>Status</dt>
+
+            <dd>
+
+              {{ getStatusLabel(registration.statusCode) }}
+
+            </dd>
+
+          </dl>
+
+        </section>
+
+      }
+
+    }
+
+  } @else {
+
+    <p class="empty-state">
+
+      You do not have permission to view
+      subscriber registrations.
+
+    </p>
+
+  }
+
+</section>

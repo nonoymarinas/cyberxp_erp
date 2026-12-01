@@ -1,22 +1,156 @@
-<div class="header-apps-icon" (click)="toggleAppMenu($event)">
-  <cxp-icon-user-circle class="app-icon" size="sm"></cxp-icon-user-circle>
+<div class="header-apps-icon">
+
+  <!-- ======================================
+       User Menu Trigger
+       ====================================== -->
+
+  <button
+    type="button"
+    class="header-user-trigger"
+    aria-label="My Account"
+    [attr.aria-expanded]="isAppMenuOpen"
+    (click)="toggleAppMenu()"
+  >
+
+    <cxp-icon-user-circle
+      class="app-icon"
+      size="sm"
+    ></cxp-icon-user-circle>
+
+  </button>
+
+  <!-- ======================================
+       User Account Menu
+       ====================================== -->
+
   <cxp-modal-menu
-    title="Your Application"
+    title="My Account"
     [isOpen]="isAppMenuOpen"
     (closeRequested)="closeAppMenu()"
   >
+
     <div class="modal-menu-body">
-      <cxp-menu-sidebar-item route="/app/settings">
-        <cxp-icon-settings-nav start size="xs" fill="outline"></cxp-icon-settings-nav>
-        <span label>Settings</span>
-      </cxp-menu-sidebar-item>
-      <cxp-menu-sidebar-item route="/app/settings">
-        <cxp-icon-logout-nav start size="xs" fill="outline"></cxp-icon-logout-nav>
-        <span label>Logout</span>
-      </cxp-menu-sidebar-item>
+
+      <!-- ==================================
+           Authenticated User Information
+           ================================== -->
+
+      @if (user()) {
+
+        <div class="user-profile">
+
+          <div class="user-profile__icon">
+
+            <cxp-icon-user-circle
+              size="md"
+            ></cxp-icon-user-circle>
+
+          </div>
+
+          <div class="user-profile__details">
+
+            <span class="user-profile__name">
+              {{ displayName() }}
+            </span>
+
+            <span class="user-profile__email">
+              {{ email() }}
+            </span>
+
+            <span
+              class="user-profile__verification"
+              [class.user-profile__verification--verified]="
+                isEmailVerified()
+              "
+            >
+              @if (isEmailVerified()) {
+
+                Verified email
+
+              } @else {
+
+                Email not verified
+
+              }
+            </span>
+
+          </div>
+
+        </div>
+
+      }
+
+      <!-- ==================================
+           Account Navigation
+           ================================== -->
+
+      <div class="user-profile__menu">
+
+        <!-- Settings -->
+
+        <cxp-menu-sidebar-item
+          route="/app/settings"
+        >
+
+          <cxp-icon-settings-nav
+            start
+            size="xs"
+            fill="outline"
+          ></cxp-icon-settings-nav>
+
+          <span label>Settings</span>
+
+        </cxp-menu-sidebar-item>
+
+        <!-- Logout -->
+
+        <cxp-menu-sidebar-item
+          (clicked)="requestLogout()"
+          [disabled]="isLoggingOut()"
+        >
+
+          <cxp-icon-logout-nav
+            start
+            size="xs"
+            fill="outline"
+          ></cxp-icon-logout-nav>
+
+          <span label>
+
+            @if (isLoggingOut()) {
+
+              Signing out...
+
+            } @else {
+
+              Logout
+
+            }
+
+          </span>
+
+        </cxp-menu-sidebar-item>
+
+      </div>
+
     </div>
+
+    <!-- ====================================
+         Menu Footer
+         ==================================== -->
+
     <div cxpAppMenuFooter>
-      <cxp-button (click)="closeAppMenu()" variant="secondary" size="sm">Close</cxp-button>
+
+      <cxp-button
+        (click)="closeAppMenu()"
+        variant="secondary"
+        size="sm"
+      >
+        Close
+      </cxp-button>
+
     </div>
+
   </cxp-modal-menu>
+
 </div>

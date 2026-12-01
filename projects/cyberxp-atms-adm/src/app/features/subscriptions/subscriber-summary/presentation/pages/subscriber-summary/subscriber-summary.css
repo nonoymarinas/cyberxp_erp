@@ -1,0 +1,807 @@
+/* ========================================
+   Host
+   ======================================== */
+
+:host {
+  display: block;
+
+  width: 100%;
+  min-width: 0;
+
+  color: var(--color-app-text);
+}
+
+/* ========================================
+   Page
+   ======================================== */
+
+.page {
+  display: flex;
+  flex-direction: column;
+
+  gap: 0.75rem;
+
+  padding: 1rem;
+
+  width: 100%;
+  min-width: 0;
+
+  box-sizing: border-box;
+}
+
+/* ========================================
+   Page Heading
+   ======================================== */
+
+.page-heading {
+  display: flex;
+  align-items: center;
+
+  gap: var(--space-02);
+
+  width: 100%;
+
+  padding-bottom: var(--space-03);
+
+  border-bottom: 1px solid
+    var(--color-default-border);
+
+  color: var(--color-text-primary);
+
+  box-sizing: border-box;
+}
+
+.page-heading h1 {
+  margin: 0;
+
+  font-size: var(--font-size-xl);
+  font-weight: 500;
+
+  color: var(--color-text-primary);
+}
+
+/* ========================================
+   Summary Container
+   ======================================== */
+
+.summary {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+
+  gap: 0.5rem;
+
+  margin-bottom: 0.75rem;
+}
+
+/* ========================================
+   Summary Item
+   ======================================== */
+
+.summary-item {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  justify-content: center;
+
+  flex: 0 0 auto;
+
+  gap: 0.5rem;
+
+  width: 150px;
+  height: 44px;
+
+  padding: 0 10px;
+
+  border: none;
+
+  border-radius: var(--border-radius-panel);
+
+  background: color-mix(
+    in srgb,
+    var(--color-text-primary) 4%,
+    transparent
+  );
+
+  box-sizing: border-box;
+
+  cursor: pointer;
+  user-select: none;
+
+  white-space: nowrap;
+
+  transition: background-color 120ms ease;
+}
+
+/* ========================================
+   Summary Hover
+   ======================================== */
+
+.summary-item:hover {
+  background: color-mix(
+    in srgb,
+    var(--color-text-primary) 8%,
+    transparent
+  );
+}
+
+/* ========================================
+   Summary Selected
+   ======================================== */
+
+.summary-item--selected,
+.summary-item--selected:hover {
+  background: color-mix(
+    in srgb,
+    var(--color-text-primary) 13%,
+    transparent
+  );
+}
+
+/* ========================================
+   Summary Focus
+   ======================================== */
+
+.summary-item:focus-visible {
+  outline: 1px solid var(--color-accent-border);
+
+  outline-offset: 2px;
+}
+
+/* ========================================
+   Summary Icons
+   ======================================== */
+
+.summary-item > cxp-icon-status-all,
+.summary-item > cxp-icon-status-completed,
+.summary-item > cxp-icon-status-pending,
+.summary-item > cxp-icon-status-expired,
+.summary-item > cxp-icon-status-cancelled {
+  flex-shrink: 0;
+}
+
+/* ========================================
+   Summary Label
+   ======================================== */
+
+.summary-label {
+  font-size: var(--font-size-sm);
+  font-weight: var(--font-weight-light);
+
+  color: var(--color-text-primary);
+
+  line-height: 1.2;
+}
+
+/* ========================================
+   Summary Value
+   ======================================== */
+
+.summary-value {
+  font-size: var(--font-size-lg);
+  font-weight: var(--font-weight-light);
+
+  font-variant-numeric: tabular-nums;
+
+  color: var(--color-text-primary);
+
+  line-height: 1.2;
+}
+
+/* ========================================
+   Status Icons
+   ======================================== */
+
+.status-icon--all {
+  color: var(--color-text-secondary);
+}
+
+.status-icon--completed {
+  color: var(--color-badge-border-success);
+}
+
+.status-icon--pending {
+  color: var(
+    --color-badge-border-warning,
+    var(--color-text-secondary)
+  );
+}
+
+.status-icon--expired {
+  color: var(--color-text-secondary);
+}
+
+.status-icon--cancelled {
+  color: var(
+    --color-badge-border-danger,
+    var(--color-text-secondary)
+  );
+}
+
+/* ========================================
+   Toolbar
+   ======================================== */
+
+.toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+
+  gap: 0.5rem;
+
+  width: 100%;
+}
+
+/* ========================================
+   Toolbar Search
+   ======================================== */
+
+.toolbar-search {
+  width: 360px;
+
+  max-width: 100%;
+  min-width: 0;
+}
+
+.toolbar-search cxp-input-search {
+  display: block;
+
+  width: 100%;
+
+  --cxp-search-height: 36px;
+
+  --cxp-search-border-color:
+    var(--color-default-border);
+
+  --cxp-search-focus-shadow: none;
+
+  --color-input-focus-border:
+    var(--color-accent-border);
+}
+
+/* ========================================
+   Clear Search
+   ======================================== */
+
+.search-clear {
+  --cxp-button-width: 24px;
+
+  color: var(--color-input-icon);
+}
+
+/* ========================================
+   Toolbar Actions
+   ======================================== */
+
+.toolbar-actions {
+  display: flex;
+  align-items: center;
+
+  gap: 0.5rem;
+
+  margin-left: auto;
+}
+
+.toolbar-actions cxp-button {
+  flex-shrink: 0;
+}
+
+/* ========================================
+   New Subscriber Button
+   ======================================== */
+
+.button-new-subscriber {
+  --cxp-button-width: auto;
+}
+
+/* ========================================
+   Refresh Button
+   ======================================== */
+
+.button-refresh {
+  --cxp-button-width: 36px;
+}
+
+/* ========================================
+   Unified Table Panel
+   ======================================== */
+
+.table-panel {
+  display: flex;
+  flex-direction: column;
+
+  gap: 0;
+
+  width: 100%;
+  min-width: 0;
+
+  margin: 0;
+  padding: 0;
+
+  border: 1px solid
+    var(
+      --color-table-border,
+      var(--color-default-border)
+    );
+
+  border-radius: var(--border-radius-panel);
+
+  background: transparent;
+
+  box-sizing: border-box;
+}
+
+/* ========================================
+   Table Wrapper
+   ======================================== */
+
+.table-wrapper {
+  display: block;
+
+  width: 100%;
+  min-width: 0;
+
+  margin: 0;
+  padding: 0;
+
+  border: none;
+
+  overflow-x: auto;
+
+  box-sizing: border-box;
+}
+
+/* ========================================
+   Registration Table
+   ======================================== */
+
+.registration-table {
+  width: 100%;
+
+  margin: 0;
+  padding: 0;
+
+  border: none;
+
+  border-collapse: collapse;
+  border-spacing: 0;
+
+  text-align: left;
+
+  font-size: var(--font-size-sm);
+
+  color: var(--color-text-primary);
+}
+
+/* ========================================
+   Table Header
+   ======================================== */
+
+.registration-table thead {
+  margin: 0;
+  padding: 0;
+
+  background: color-mix(
+    in srgb,
+    var(--color-text-primary) 6%,
+    transparent
+  );
+}
+
+.registration-table thead tr {
+  margin: 0;
+  padding: 0;
+
+  background: transparent;
+}
+
+/* ========================================
+   Table Header Cells
+   ======================================== */
+
+.registration-table th {
+  padding: 4px 12px;
+
+  font-size: var(--font-size-md);
+  font-weight: 500;
+
+  text-align: left;
+  vertical-align: middle;
+
+  white-space: nowrap;
+
+  background: transparent;
+
+  border: none;
+
+  border-bottom: 1px solid
+    var(
+      --color-table-header-border,
+      var(--color-default-border)
+    );
+}
+
+/* ========================================
+   Table Body Cells
+   ======================================== */
+
+.registration-table td {
+  padding: 0.5rem 0.75rem;
+
+  font-size: var(--font-size-sm);
+  font-weight: var(--font-weight-light);
+
+  vertical-align: middle;
+
+  border: none;
+}
+
+/* ========================================
+   Table Records
+   ======================================== */
+
+.registration-table tbody tr {
+  background: transparent;
+
+  border: none;
+}
+
+/* ========================================
+   Record Separators
+   ======================================== */
+
+.registration-table tbody tr:not(:last-child) td {
+  border-bottom: 1px solid
+    var(
+      --color-table-cell-border,
+      var(--color-default-border)
+    );
+}
+
+/* ========================================
+   Table Row Hover
+   ======================================== */
+
+.registration-table tbody tr:hover {
+  background: color-mix(
+    in srgb,
+    var(--color-text-primary) 4%,
+    transparent
+  );
+}
+
+/* ========================================
+   Registration Reference
+   ======================================== */
+
+.registration-reference {
+  white-space: nowrap;
+
+  font-variant-numeric: tabular-nums;
+}
+
+/* ========================================
+   Registration Date
+   ======================================== */
+
+.registration-date {
+  white-space: nowrap;
+
+  font-variant-numeric: tabular-nums;
+}
+
+/* ========================================
+   Registration Status
+   ======================================== */
+
+.registration-status {
+  display: flex;
+  align-items: center;
+
+  gap: var(--space-01);
+
+  white-space: nowrap;
+}
+
+/* ========================================
+   Column Actions
+   ======================================== */
+
+.registration-table .column-actions {
+  width: 1%;
+
+  text-align: right;
+
+  white-space: nowrap;
+}
+
+/* ========================================
+   Empty State
+   ======================================== */
+
+.registration-table td.empty-state,
+.empty-state {
+  padding: 2rem 1rem;
+
+  text-align: center;
+
+  font-size: var(--font-size-sm);
+  font-weight: var(--font-weight-light);
+
+  color: var(--color-text-secondary);
+}
+
+/* ========================================
+   Loading State
+   ======================================== */
+
+.registration-table td.loading-state {
+  height: 180px;
+
+  padding: 1rem;
+
+  text-align: center;
+  vertical-align: middle;
+
+  font-size: var(--font-size-sm);
+  font-weight: var(--font-weight-light);
+
+  color: var(--color-text-secondary);
+
+  box-sizing: border-box;
+}
+
+.loading-content {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+
+  gap: 0.75rem;
+}
+
+/* ========================================
+   Error State
+   ======================================== */
+
+.registration-table td.error-state {
+  height: 180px;
+
+  padding: 1rem;
+
+  text-align: center;
+  vertical-align: middle;
+
+  box-sizing: border-box;
+}
+
+.error-content {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+
+  gap: 1rem;
+}
+
+.error-message {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  gap: 0.5rem;
+
+  font-size: var(--font-size-sm);
+  font-weight: var(--font-weight-light);
+
+  color: var(--color-text-primary);
+}
+
+.error-message cxp-icon-status-cancelled {
+  flex-shrink: 0;
+}
+
+/* ========================================
+   State Row Hover
+   ======================================== */
+
+.registration-table tbody tr:has(
+  .loading-state,
+  .error-state,
+  .empty-state
+):hover {
+  background: transparent;
+}
+
+/* ========================================
+   Refresh Animation
+   ======================================== */
+
+.refresh-spinning {
+  display: inline-flex;
+
+  animation:
+    subscriber-summary-spin
+    900ms linear infinite;
+}
+
+@keyframes subscriber-summary-spin {
+  from {
+    transform: rotate(0deg);
+  }
+
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* ========================================
+   Pagination
+   ======================================== */
+
+.pagination {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+
+  gap: 0.5rem;
+
+  width: 100%;
+
+  margin: 0;
+  padding: 8px 12px;
+
+  border: none;
+
+  border-top: 1px solid
+    var(
+      --color-pagination-border,
+      var(--color-default-border)
+    );
+
+  background: transparent;
+
+  box-sizing: border-box;
+}
+
+/* ========================================
+   Pagination Information
+   ======================================== */
+
+.pagination-information {
+  font-size: var(--font-size-caption);
+  font-weight: var(--font-weight-light);
+
+  color: var(--color-text-secondary);
+}
+
+/* ========================================
+   Pagination Actions
+   ======================================== */
+
+.pagination-actions {
+  display: flex;
+  align-items: center;
+
+  gap: var(--space-01);
+
+  margin-left: auto;
+}
+
+/* ========================================
+   Pagination Page
+   ======================================== */
+
+.pagination-page {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  min-width: 28px;
+  min-height: 24px;
+
+  font-size: var(--font-size-sm);
+
+  font-variant-numeric: tabular-nums;
+
+  border: 1px solid
+    var(--color-default-border);
+
+  border-radius: var(--border-radius-panel);
+}
+
+/* ========================================
+   Registration Details
+   ======================================== */
+
+.registration-details {
+  padding: 0.75rem;
+
+  border: 1px solid
+    var(--color-default-border);
+
+  border-radius: var(--border-radius-panel);
+}
+
+/* ========================================
+   Details Heading
+   ======================================== */
+
+.details-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+
+  gap: 0.5rem;
+}
+
+.details-heading h2 {
+  margin: 0;
+
+  font-size: var(--font-size-xl);
+  font-weight: 500;
+}
+
+/* ========================================
+   Details Content
+   ======================================== */
+
+.registration-details dl {
+  display: grid;
+
+  grid-template-columns:
+    minmax(0, 1fr)
+    minmax(0, 2fr);
+
+  gap: 0.5rem;
+
+  font-size: var(--font-size-sm);
+}
+
+.registration-details dt {
+  color: var(--color-text-secondary);
+}
+
+.registration-details dd {
+  margin: 0;
+
+  overflow-wrap: anywhere;
+}
+
+/* ========================================
+   Responsive Layout
+   ======================================== */
+
+@media (max-width: 600px) {
+  .toolbar-search {
+    width: 100%;
+  }
+
+  .toolbar-actions {
+    margin-left: auto;
+  }
+
+  .registration-details dl {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .registration-details dd {
+    margin-bottom: 0.5rem;
+  }
+}
+
+/* ========================================
+   Reduced Motion
+   ======================================== */
+
+@media (prefers-reduced-motion: reduce) {
+  .summary-item {
+    transition: none;
+  }
+
+  .refresh-spinning {
+    animation: none;
+  }
+}

@@ -1,0 +1,322 @@
+/* ========================================
+   CyberXP — Subscription Owner
+   ======================================== */
+
+:host {
+  display: block;
+
+  width: 100%;
+  min-width: 0;
+
+  color: var(--color-app-text);
+}
+
+/* ========================================
+   Panel
+   ======================================== */
+
+.panel {
+  display: flex;
+  flex-direction: column;
+
+  gap: var(--space-04);
+
+  width: 100%;
+  min-width: 0;
+
+  box-sizing: border-box;
+}
+
+/* ========================================
+   Panel Heading
+   ======================================== */
+
+.panel-heading {
+  display: flex;
+  align-items: center;
+}
+
+.panel-heading h2 {
+  margin: 0;
+
+  font-size: var(--font-size-xl);
+  font-weight: var(--font-weight-normal);
+
+  color: var(--color-text-primary);
+}
+
+/* ========================================
+   Owner Form
+   Same Design as Subscriber Information
+   ======================================== */
+
+.owner-form {
+  display: flex;
+  flex-direction: column;
+
+  gap: var(--space-03);
+
+  width: 100%;
+  min-width: 0;
+
+  box-sizing: border-box;
+}
+
+/* ========================================
+   Form Fields
+   ======================================== */
+
+.field {
+  display: flex;
+  flex-direction: column;
+
+  gap: var(--space-02);
+
+  width: 100%;
+  min-width: 0;
+}
+
+/* ========================================
+   Field Labels
+   ======================================== */
+
+.field cxp-label-field {
+  opacity: 0.85;
+}
+
+/* ========================================
+   CyberXP Input Controls
+   ======================================== */
+
+cxp-input-text,
+cxp-input-select {
+  display: block;
+
+  width: 100%;
+  min-width: 0;
+}
+
+/* ========================================
+   Account Activation Information
+   Same Design as Subscriber Review
+   ======================================== */
+
+.activation-information {
+  display: flex;
+  flex-direction: column;
+
+  gap: var(--space-04);
+  padding: var(--space-04);
+
+  width: 100%;
+  min-width: 0;
+
+  box-sizing: border-box;
+
+  border: 1px solid color-mix(
+    in srgb,
+    var(--color-default-border) 40%,
+    transparent
+  );
+
+  border-radius: var(--border-radius-panel);
+}
+
+/* ========================================
+   Section Heading
+   ======================================== */
+
+.section-heading {
+  display: flex;
+  align-items: center;
+
+  gap: var(--space-02);
+}
+
+.section-heading h3 {
+  margin: 0;
+
+  font-size: var(--font-size-lg);
+  font-weight: var(--font-weight-normal);
+
+  color: var(--color-text-primary);
+}
+
+/* ========================================
+   Section Icon
+   ======================================== */
+
+.section-heading cxp-icon-my-account {
+  display: inline-flex;
+
+  flex-shrink: 0;
+
+  color: var(--color-accent-icon);
+}
+
+/* ========================================
+   Summary Fields
+   ======================================== */
+
+.summary-fields {
+  display: flex;
+  flex-direction: column;
+
+  gap: var(--space-02);
+
+  margin: 0;
+  padding: 0;
+
+  min-width: 0;
+}
+
+/* ========================================
+   Summary Rows
+   ======================================== */
+
+.summary-row {
+  display: grid;
+
+  grid-template-columns:
+    140px
+    minmax(0, 1fr);
+
+  align-items: baseline;
+
+  gap: var(--space-02);
+
+  min-width: 0;
+}
+
+/* ========================================
+   Field Descriptions
+   ======================================== */
+
+.summary-row dt {
+  margin: 0;
+
+  font-size: var(--font-size-sm);
+  font-weight: var(--font-weight-light);
+
+  color: var(--color-text-secondary);
+
+  opacity: 0.85;
+
+  overflow-wrap: anywhere;
+}
+
+/* ========================================
+   Field Values
+   ======================================== */
+
+.summary-row dd {
+  display: flex;
+  align-items: baseline;
+
+  gap: var(--space-02);
+
+  margin: 0;
+
+  min-width: 0;
+
+  overflow-wrap: anywhere;
+}
+
+/* ========================================
+   Colon Separator
+   ======================================== */
+
+.summary-row dd::before {
+  content: ':';
+
+  flex-shrink: 0;
+
+  font-size: var(--font-size-sm);
+  font-weight: var(--font-weight-light);
+
+  color: var(--color-text-secondary);
+
+  opacity: 0.65;
+}
+
+/* ========================================
+   CyberXP Display Values
+   ======================================== */
+
+.summary-row cxp-display-value {
+  min-width: 0;
+
+  opacity: 0.85;
+}
+
+/* ========================================
+   Account Activation Items
+   ======================================== */
+
+.activation-items {
+  display: flex;
+  flex-direction: column;
+
+  gap: var(--space-02);
+
+  margin: 0;
+  padding: 0;
+
+  list-style: none;
+}
+
+/* ========================================
+   Activation Statement
+   ======================================== */
+
+.activation-items li {
+  display: flex;
+  align-items: baseline;
+
+  gap: var(--space-02);
+
+  font-size: var(--font-size-sm);
+  font-weight: var(--font-weight-light);
+
+  color: var(--color-text-secondary);
+
+  opacity: 0.85;
+
+  line-height: 1.5;
+}
+
+/* ========================================
+   Activation Asterisk
+   ======================================== */
+
+.activation-items li::before {
+  content: '*';
+
+  flex-shrink: 0;
+}
+
+/* ========================================
+   Activation Statement Text
+   ======================================== */
+
+.activation-items li span {
+  flex: 1;
+
+  min-width: 0;
+
+  overflow-wrap: anywhere;
+}
+
+/* ========================================
+   Responsive Layout
+   ======================================== */
+
+@media (max-width: 480px) {
+
+  .summary-row {
+    grid-template-columns:
+      110px
+      minmax(0, 1fr);
+  }
+
+}

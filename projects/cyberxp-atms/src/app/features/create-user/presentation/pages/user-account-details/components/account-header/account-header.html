@@ -1,0 +1,191 @@
+<section
+  class="account-header"
+  aria-label="User account identity"
+>
+
+  <!-- ========================================
+       ACCOUNT IDENTITY
+       ======================================== -->
+
+  <div class="account-header__identity">
+
+    <!-- ======================================
+         ACCOUNT AVATAR
+         ====================================== -->
+
+    <div
+      class="account-avatar"
+      aria-hidden="true"
+    >
+
+      {{ userInitials() }}
+
+    </div>
+
+
+    <!-- ======================================
+         ACCOUNT INFORMATION
+         ====================================== -->
+
+    <div class="account-identity">
+
+      <h2 class="account-display-name">
+
+        {{ account().displayName }}
+
+      </h2>
+
+      <div class="account-username">
+
+        {{ account().username }}
+
+      </div>
+
+
+      <!-- ====================================
+           ACCOUNT CONTEXT
+           ==================================== -->
+
+      <div class="account-context">
+
+        <span
+          class="status-badge"
+          [class.status-badge--active]="account().isActive"
+        >
+
+          <span
+            class="status-dot"
+            aria-hidden="true"
+          ></span>
+
+          {{ accountStatus() }}
+
+        </span>
+
+        <span class="account-context__item">
+
+          {{ tenantDisplayName() }}
+
+        </span>
+
+        <span class="account-context__item">
+
+          User ID: {{ account().userId }}
+
+        </span>
+
+      </div>
+
+    </div>
+
+  </div>
+
+
+  <!-- ========================================
+       ACCOUNT STATUS SUMMARY
+       ======================================== -->
+
+  <div class="account-status-summary">
+
+    <!-- ======================================
+         TENANT MEMBERSHIP
+         ====================================== -->
+
+    <div class="account-status-item">
+
+      <span class="account-status-label">
+
+        Tenant Membership
+
+      </span>
+
+      <span
+        class="account-status-value"
+        [class.account-status-value--active]="
+          account().isTenantMembershipActive
+        "
+      >
+
+        {{ membershipStatus() }}
+
+      </span>
+
+    </div>
+
+
+    <!-- ======================================
+         PASSWORD STATUS
+         ====================================== -->
+
+    <div class="account-status-item">
+
+      <span class="account-status-label">
+
+        Password
+
+      </span>
+
+      <span class="account-status-value">
+
+        {{ account().hasPassword
+            ? 'Initialized'
+            : 'Not initialized' }}
+
+      </span>
+
+    </div>
+
+
+    <!-- ======================================
+         MULTI-FACTOR AUTHENTICATION
+         ====================================== -->
+
+    <div class="account-status-item">
+
+      <span class="account-status-label">
+
+        MFA
+
+      </span>
+
+      <span class="account-status-value">
+
+        {{ account().twoFactorEnabled
+            ? 'Enabled'
+            : 'Disabled' }}
+
+      </span>
+
+    </div>
+
+
+    <!-- ======================================
+         AUTHENTICATION LOCK
+         ====================================== -->
+
+    <div class="account-status-item">
+
+      <span class="account-status-label">
+
+        Authentication Lock
+
+      </span>
+
+      <span
+        class="account-status-value"
+        [class.account-status-value--warning]="
+          account().isLocked
+        "
+      >
+
+        {{ account().isLocked
+            ? 'Locked'
+            : 'Unlocked' }}
+
+      </span>
+
+    </div>
+
+  </div>
+
+</section>

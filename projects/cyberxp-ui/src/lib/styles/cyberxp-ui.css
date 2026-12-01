@@ -1,9 +1,18 @@
+/* ========================================
+   Design Tokens
+   ======================================== */
+
 @import './variables/tokens/_borders.css';
 @import './variables/tokens/_reset.css';
 @import './variables/tokens/_spacing.css';
 @import './variables/tokens/_typography.css';
 @import './variables/tokens/_width.css';
 @import './variables/tokens/_misc.css';
+
+
+/* ========================================
+   Color Palettes
+   ======================================== */
 
 @import './variables/colors/_grey-dark.css';
 @import './variables/colors/_blue-dark.css';
@@ -13,18 +22,37 @@
 @import './variables/colors/_green-dark.css';
 @import './variables/colors/_green-neon.css';
 
+
+/* ========================================
+   Themes
+   ======================================== */
+
 @import './variables/themes/_dark.css';
 @import './variables/themes/_light.css';
 @import './variables/themes/_blue.css';
 @import './variables/themes/_red.css';
 @import './variables/themes/_green.css';
 
+
+/* ========================================
+   Shared Element Classes
+   ======================================== */
+
 @import './classes/elements/_input.css';
-@import './classes/elements/_icon.css';
-@import './classes/elements/_button.css';
 @import './classes/elements/_label.css';
 @import './classes/elements/_layout.css';
+
+
+/* ========================================
+   Visual Effects
+   ======================================== */
+
 @import './classes/effects/_neon.css';
+
+
+/* ========================================
+   Browser Autofill
+   ======================================== */
 
 input:-webkit-autofill,
 textarea:-webkit-autofill,

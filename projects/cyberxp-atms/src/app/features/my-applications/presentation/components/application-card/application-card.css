@@ -1,0 +1,168 @@
+/* ========================================
+   Host
+   ======================================== */
+
+:host {
+  display: block;
+
+  width: max-content;
+
+  min-width: min(135px, 100%);
+  max-width: min(180px, 100%);
+
+  height: 90px;
+
+  box-sizing: border-box;
+}
+
+
+/* ========================================
+   Application Card
+   ======================================== */
+
+.application-card {
+  display: flex;
+  flex-direction: column;
+
+  width: 100%;
+  height: 100%;
+
+  gap: .125rem;
+  padding: 1rem;
+
+  font-family: var(--font-family);
+  font-size: var(--font-size-body);
+  font-weight: var(--font-weight-body);
+  line-height: var(--line-height-compact);
+
+  color: var(--color-card-text);
+  background-color: var(--color-card-background);
+
+  border: 1px solid transparent;
+  border-radius: var(--border-radius-card);
+
+  box-sizing: border-box;
+
+  overflow: hidden;
+
+  transition: border-color 150ms ease;
+}
+
+
+/* ========================================
+   Application Card Hover
+   ======================================== */
+
+.application-card:hover {
+  border-color: var(--color-card-hover-border);
+}
+
+
+/* ========================================
+   Application Header
+   ======================================== */
+
+.application-card__header {
+  display: flex;
+
+  align-items: center;
+
+  flex-shrink: 0;
+
+  min-width: 0;
+
+  gap: .5rem;
+}
+
+
+/* ========================================
+   Application Icon
+   ======================================== */
+
+.application-card__icon {
+  display: flex;
+
+  flex-shrink: 0;
+
+  align-items: center;
+  justify-content: center;
+
+  width: 32px;
+  height: 32px;
+
+  color: var(--color-card-icon);
+}
+
+
+/* ========================================
+   Application Acronym
+   ======================================== */
+
+.application-card__name {
+  min-width: 0;
+
+  margin: 0;
+
+  font-size: var(--font-size-card-title);
+  font-weight: var(--font-weight-card-title);
+  line-height: var(--line-height-tight);
+
+  color: var(--color-card-title);
+
+  white-space: nowrap;
+
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+
+/* ========================================
+   Application Body
+   ======================================== */
+
+.application-card__body {
+  flex: 1;
+
+  min-width: 0;
+  min-height: 0;
+
+  padding-top: .125rem;
+
+  border-top:
+    1px solid var(--color-divider-primary);
+
+  overflow: hidden;
+}
+
+
+/* ========================================
+   Application Description
+   ======================================== */
+
+.application-card__description {
+  margin: 0;
+
+  font-size: var(--font-size-caption);
+  font-weight: var(--font-weight-normal);
+  line-height: var(--line-height-tight);
+
+  color: var(--color-card-text);
+
+  white-space: nowrap;
+
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+
+/* ========================================
+   Reduced Motion
+   ======================================== */
+
+@media (prefers-reduced-motion: reduce) {
+
+  .application-card {
+    transition: none;
+  }
+
+}

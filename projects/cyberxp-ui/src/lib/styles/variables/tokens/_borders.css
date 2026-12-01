@@ -14,6 +14,8 @@
   --border-radius-button: var(--border-radius-default);
   --border-radius-input: var(--border-radius-default);
   --border-radius-label: var(--border-radius-default);
+--border-radius-step: var(--border-radius-default);
+--border-radius-stepper: var(--border-radius-default);
 
   /* Structural Radius */
   --border-radius-header: var(--border-radius-structural);
@@ -21,6 +23,7 @@
   --border-radius-card: var(--border-radius-structural);
   --border-radius-panel: var(--border-radius-structural);
   --border-radius-modal: var(--border-radius-structural);
+
 
   /* HTML Element Radius */
   --border-radius-a: 0px;

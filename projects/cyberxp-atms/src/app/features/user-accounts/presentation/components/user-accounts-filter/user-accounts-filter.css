@@ -1,0 +1,189 @@
+/* ========================================
+   Host
+   ======================================== */
+
+:host {
+  display: block;
+
+  width: 100%;
+  min-width: 0;
+
+  font-family: var(--font-family);
+  font-size: var(--font-size-body);
+  font-weight: var(--font-weight-body);
+  line-height: var(--line-height-normal);
+}
+
+
+/* ========================================
+   Filter Layout
+   ======================================== */
+
+.user-accounts-filter {
+  display: grid;
+
+  grid-template-columns:
+    minmax(180px, 1fr)
+    minmax(150px, .7fr)
+    minmax(240px, 1.5fr)
+    auto;
+
+  align-items: start;
+
+  gap: .75rem;
+
+  width: 100%;
+}
+
+
+/* ========================================
+   Filter Field
+   ======================================== */
+
+.filter-field {
+  display: flex;
+  flex-direction: column;
+
+  gap: .375rem;
+
+  min-width: 0;
+}
+
+
+/* ========================================
+   Field Label
+   ======================================== */
+
+.filter-field__label {
+  font-size: var(--font-size-label);
+  font-weight: var(--font-weight-label);
+
+  line-height: 1.25rem;
+
+  color: var(--color-text-secondary);
+}
+
+
+/* ========================================
+   Input Controls
+   ======================================== */
+
+cxp-input-select,
+cxp-input-search {
+  display: block;
+
+  width: 100%;
+  min-width: 0;
+}
+
+
+/* ========================================
+   Validation Error
+   ======================================== */
+
+.filter-field__error {
+  font-size: var(--font-size-validation);
+  font-weight: var(--font-weight-normal);
+  line-height: var(--line-height-compact);
+
+  color: var(--color-input-error-text);
+}
+
+
+/* ========================================
+   Filter Actions
+   ======================================== */
+
+.filter-actions {
+  display: flex;
+
+  align-items: center;
+
+  gap: .5rem;
+
+  padding-top: 1.625rem;
+}
+
+
+/* ========================================
+   Filter Button
+   ======================================== */
+
+.filter-button {
+  display: inline-flex;
+
+  align-items: center;
+  justify-content: center;
+
+  min-height: 40px;
+
+  padding: .5rem .875rem;
+
+  box-sizing: border-box;
+
+  border: 1px solid var(--color-border-primary);
+  border-radius: 0;
+
+  background: var(--color-background-primary);
+  color: var(--color-text-primary);
+
+  font-family: inherit;
+  font-size: var(--font-size-button);
+  font-weight: var(--font-weight-button);
+  line-height: var(--line-height-compact);
+
+  white-space: nowrap;
+
+  cursor: pointer;
+}
+
+.filter-button:hover:not(:disabled) {
+  background: var(--color-background-secondary);
+}
+
+.filter-button:focus-visible {
+  outline: 2px solid var(--color-border-focus);
+
+  outline-offset: 2px;
+}
+
+.filter-button:disabled {
+  opacity: .5;
+
+  cursor: not-allowed;
+}
+
+
+/* ========================================
+   Tablet Layout
+   ======================================== */
+
+@media (max-width: 1200px) {
+
+  .user-accounts-filter {
+    grid-template-columns:
+      repeat(2, minmax(0, 1fr));
+  }
+
+}
+
+
+/* ========================================
+   Mobile Layout
+   ======================================== */
+
+@media (max-width: 600px) {
+
+  .user-accounts-filter {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .filter-actions {
+    padding-top: 0;
+  }
+
+  .filter-button {
+    flex: 1;
+  }
+
+}

@@ -1,4 +1,3 @@
-
 import {
   ChangeDetectionStrategy,
   Component,
@@ -6,8 +5,7 @@ import {
   booleanAttribute,
   inject,
   signal,
-  Optional,
-  SkipSelf,
+  output,
 } from '@angular/core';
 
 import {
@@ -21,6 +19,7 @@ import {
 
 @Component({
   selector: 'cxp-menu-sidebar-item',
+
   standalone: true,
 
   imports: [
@@ -29,6 +28,7 @@ import {
   ],
 
   templateUrl: './cxp-menu-sidebar-item.html',
+
   styleUrl: './cxp-menu-sidebar-item.css',
 
   changeDetection: ChangeDetectionStrategy.OnPush,
@@ -65,8 +65,15 @@ export class CxpMenuSidebarItem {
 
   @Input({ transform: booleanAttribute })
   set expanded(value: boolean) {
+
     this.isExpanded.set(value);
   }
+
+  // ========================================
+  // Action Outputs
+  // ========================================
+
+  readonly clicked = output<void>();
 
   // ========================================
   // Parent Menu
@@ -80,24 +87,52 @@ export class CxpMenuSidebarItem {
     },
   );
 
-  readonly isNested = this.parentMenu !== null;
+  readonly isNested =
+    this.parentMenu !== null;
 
   // ========================================
   // State
   // ========================================
 
-  readonly isExpanded = signal(false);
+  readonly isExpanded =
+    signal(false);
+
+  // ========================================
+  // Menu Mode
+  // ========================================
+
+  get isNavigation(): boolean {
+
+    return (
+      !this.group &&
+      this.route.trim().length > 0
+    );
+  }
+
+  get isAction(): boolean {
+
+    return (
+      !this.group &&
+      !this.isNavigation
+    );
+  }
 
   // ========================================
   // Toggle Group
   // ========================================
 
   toggleGroup(): void {
-    if (!this.group || this.disabled) {
+
+    if (
+      !this.group ||
+      this.disabled
+    ) {
       return;
     }
 
-    this.isExpanded.update(value => !value);
+    this.isExpanded.update(
+      value => !value
+    );
   }
 
   // ========================================
@@ -105,16 +140,53 @@ export class CxpMenuSidebarItem {
   // ========================================
 
   handleClick(event: MouseEvent): void {
+
+    // ====================================
+    // Disabled Menu Item
+    // ====================================
+
     if (this.disabled) {
+
       event.preventDefault();
+
       event.stopPropagation();
+
       return;
     }
 
+    // ====================================
+    // Expandable Group
+    // ====================================
+
     if (this.group) {
+
       event.preventDefault();
+
       this.toggleGroup();
+
+      return;
     }
+
+    // ====================================
+    // Action Menu Item
+    // ====================================
+
+    if (this.isAction) {
+
+      event.preventDefault();
+
+      event.stopPropagation();
+
+      this.clicked.emit();
+
+      return;
+    }
+
+    // ====================================
+    // Navigation Menu Item
+    // ====================================
+
+    // RouterLink handles navigation.
   }
 
   // ========================================
@@ -122,16 +194,55 @@ export class CxpMenuSidebarItem {
   // ========================================
 
   handleKeydown(event: KeyboardEvent): void {
-    if (!this.group || this.disabled) {
+
+    if (this.disabled) {
+
+      return;
+    }
+
+    // Navigation items use native
+    // anchor keyboard behavior.
+
+    if (this.isNavigation) {
+
       return;
     }
 
     if (
-      event.key === 'Enter' ||
-      event.key === ' '
+      event.key !== 'Enter' &&
+      event.key !== ' '
     ) {
-      event.preventDefault();
+
+      return;
+    }
+
+    event.preventDefault();
+
+    event.stopPropagation();
+
+    if (event.repeat) {
+
+      return;
+    }
+
+    // ====================================
+    // Expandable Group
+    // ====================================
+
+    if (this.group) {
+
       this.toggleGroup();
+
+      return;
+    }
+
+    // ====================================
+    // Action Menu Item
+    // ====================================
+
+    if (this.isAction) {
+
+      this.clicked.emit();
     }
   }
 }

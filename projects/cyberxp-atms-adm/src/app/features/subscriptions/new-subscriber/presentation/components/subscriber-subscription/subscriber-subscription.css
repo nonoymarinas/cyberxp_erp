@@ -1,0 +1,292 @@
+/* ========================================
+   CyberXP — Select Subscription Plan
+   ======================================== */
+
+:host {
+  display: block;
+
+  width: 100%;
+  min-width: 0;
+
+  color: var(--color-app-text);
+}
+
+/* ========================================
+   Panel
+   ======================================== */
+
+.panel {
+  display: flex;
+  flex-direction: column;
+
+  gap: var(--space-04);
+
+  width: 100%;
+  min-width: 0;
+
+  box-sizing: border-box;
+}
+
+/* ========================================
+   Panel Heading
+   ======================================== */
+
+.panel-heading {
+  display: flex;
+  align-items: center;
+}
+
+.panel-heading h2 {
+  margin: 0;
+
+  font-size: var(--font-size-xl);
+  font-weight: var(--font-weight-normal);
+
+  color: var(--color-text-primary);
+}
+
+/* ========================================
+   Subscription Form
+   Same Design as Subscriber Information
+   ======================================== */
+
+.subscription-form {
+  display: flex;
+  flex-direction: column;
+
+  gap: var(--space-03);
+
+  width: 100%;
+  min-width: 0;
+
+  box-sizing: border-box;
+}
+
+/* ========================================
+   Form Fields
+   ======================================== */
+
+.field {
+  display: flex;
+  flex-direction: column;
+
+  gap: var(--space-02);
+
+  width: 100%;
+  min-width: 0;
+}
+
+/* ========================================
+   Field Labels
+   ======================================== */
+
+.field cxp-label-field {
+  opacity: 0.85;
+}
+
+/* ========================================
+   CyberXP Input Controls
+   ======================================== */
+
+cxp-input-select {
+  display: block;
+
+  width: 100%;
+  min-width: 0;
+}
+
+/* ========================================
+   Subscription Summary
+   Same Design as Subscriber Review
+   ======================================== */
+
+.plan-summary {
+  display: flex;
+  flex-direction: column;
+
+  gap: var(--space-05);
+  padding: var(--space-04);
+
+  width: 100%;
+  min-width: 0;
+
+  box-sizing: border-box;
+
+  border: 1px solid color-mix(
+    in srgb,
+    var(--color-default-border) 40%,
+    transparent
+  );
+
+  border-radius: var(--border-radius-panel);
+}
+
+/* ========================================
+   Summary Sections
+   ======================================== */
+
+.summary-section {
+  display: flex;
+  flex-direction: column;
+
+  gap: var(--space-03);
+
+  min-width: 0;
+}
+
+/* ========================================
+   Section Heading
+   ======================================== */
+
+.section-heading {
+  display: flex;
+  align-items: center;
+
+  gap: var(--space-02);
+}
+
+.section-heading h3 {
+  margin: 0;
+
+  font-size: var(--font-size-lg);
+  font-weight: var(--font-weight-normal);
+
+  color: var(--color-text-primary);
+}
+
+/* ========================================
+   Section Icons
+   ======================================== */
+
+.section-heading cxp-icon-subscription-plans,
+.section-heading cxp-icon-menu-records {
+  display: inline-flex;
+
+  flex-shrink: 0;
+
+  color: var(--color-accent-icon);
+}
+
+/* ========================================
+   Summary Fields
+   ======================================== */
+
+.summary-fields {
+  display: flex;
+  flex-direction: column;
+
+  gap: var(--space-02);
+
+  margin: 0;
+  padding: 0;
+
+  min-width: 0;
+}
+
+/* ========================================
+   Summary Rows
+   ======================================== */
+
+.summary-row {
+  display: grid;
+
+  grid-template-columns:
+    140px
+    minmax(0, 1fr);
+
+  align-items: baseline;
+
+  gap: var(--space-02);
+
+  min-width: 0;
+}
+
+/* ========================================
+   Field Descriptions
+   ======================================== */
+
+.summary-row dt {
+  margin: 0;
+
+  font-size: var(--font-size-sm);
+  font-weight: var(--font-weight-light);
+
+  color: var(--color-text-secondary);
+
+  opacity: 0.85;
+
+  overflow-wrap: anywhere;
+}
+
+/* ========================================
+   Field Values
+   ======================================== */
+
+.summary-row dd {
+  display: flex;
+  align-items: baseline;
+
+  gap: var(--space-02);
+
+  margin: 0;
+
+  min-width: 0;
+
+  overflow-wrap: anywhere;
+}
+
+/* ========================================
+   Colon Separator
+   ======================================== */
+
+.summary-row dd::before {
+  content: ':';
+
+  flex-shrink: 0;
+
+  font-size: var(--font-size-sm);
+  font-weight: var(--font-weight-light);
+
+  color: var(--color-text-secondary);
+
+  opacity: 0.65;
+}
+
+/* ========================================
+   CyberXP Display Values
+   ======================================== */
+
+.summary-row cxp-display-value {
+  min-width: 0;
+
+  opacity: 0.85;
+}
+
+/* ========================================
+   Messages
+   ======================================== */
+
+.plan-message {
+  margin: 0;
+
+  font-size: var(--font-size-sm);
+  font-weight: var(--font-weight-light);
+
+  color: var(--color-text-secondary);
+
+  opacity: 0.85;
+}
+
+/* ========================================
+   Responsive Layout
+   ======================================== */
+
+@media (max-width: 480px) {
+
+  .summary-row {
+    grid-template-columns:
+      110px
+      minmax(0, 1fr);
+  }
+
+}

@@ -1,0 +1,97 @@
+<section class="panel">
+
+  <!-- ================================== -->
+  <!-- Panel Heading                      -->
+  <!-- ================================== -->
+
+  <header class="panel-heading">
+
+    <h2>Subscriber Information</h2>
+
+  </header>
+
+  <!-- ================================== -->
+  <!-- Subscriber Form                    -->
+  <!-- ================================== -->
+
+  <section
+    class="subscriber-form"
+    aria-label="Subscriber information"
+  >
+
+    <!-- ================================ -->
+    <!-- Subscriber Type                  -->
+    <!-- ================================ -->
+
+    <div class="field">
+
+      <cxp-label-field
+        text="Subscriber Type"
+        size="md"
+        required
+      />
+
+      <cxp-input-select
+
+        name="subscriberType"
+
+        size="sm"
+
+        placeholder="Select Subscriber Type"
+
+        [required]="true"
+
+        [options]="subscriberTypeOptions()"
+
+        [value]="
+          state.subscriber().subscriberTypeCode
+          || null
+        "
+
+        (valueChange)="updateType($event)"
+
+      />
+
+    </div>
+
+    <!-- ================================ -->
+    <!-- Subscriber Name                  -->
+    <!-- ================================ -->
+
+    <div class="field">
+
+      <cxp-label-field
+        text="Subscriber Name"
+        size="md"
+        required
+      />
+
+      <cxp-input-text
+
+        name="subscriberName"
+
+        type="text"
+
+        size="sm"
+
+        [required]="true"
+
+        [placeholder]="namePlaceholder()"
+
+        [value]="
+          state.subscriber().subscriberName
+        "
+
+        [invalid]="
+          state.subscriber().subscriberName.length > 200
+        "
+
+        (valueChange)="updateName($event)"
+
+      />
+
+    </div>
+
+  </section>
+
+</section>

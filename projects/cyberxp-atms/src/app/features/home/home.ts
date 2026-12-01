@@ -1,29 +1,20 @@
-import { Component } from '@angular/core';
-import { Router } from '@angular/router';
 import {
-  CxpIconUserCircle,
-  CxpIconAppNav,
-  CxpIconHrmsApp,
-  CxpIconUserNav,
-  CxpIconHomeNav,
-  CxpIconAppStatic,
-  CxpIconTnmsApp,
-  CxpIconAtmsApp,
-} from 'cyberxp-ui';
+  Component,
+} from '@angular/core';
+
+// ========================================
+// Home Page
+// ========================================
 
 @Component({
   selector: 'app-home',
+
+  standalone: true,
+
   templateUrl: './home.html',
+
   styleUrl: './home.css',
-  imports: [
-    CxpIconUserCircle,
-    CxpIconAppNav,
-    CxpIconHrmsApp,
-    CxpIconUserNav,
-    CxpIconHomeNav,
-    CxpIconAppStatic,
-    CxpIconTnmsApp,
-    CxpIconAtmsApp,
-  ],
 })
-export class HomePage {}
+export class HomePage {
+
+}

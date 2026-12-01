@@ -1,0 +1,524 @@
+<div class="page">
+
+    <!-- ==================================
+         Page Header
+    =================================== -->
+
+    <header class="page-header">
+
+        <div class="breadcrumb">
+
+            <span>Subscriptions</span>
+
+            <span class="breadcrumb-divider">
+                /
+            </span>
+
+            <span class="breadcrumb-current">
+                Subscribers
+            </span>
+
+        </div>
+
+        <h1>Subscribers</h1>
+
+    </header>
+
+    @if (canRead()) {
+
+        <!-- ==============================
+             Summary
+        =============================== -->
+
+        <section class="summary">
+
+            <div class="summary-item">
+
+                <span class="summary-label">
+                    Total Subscribers
+                </span>
+
+                <span class="summary-value">
+                    {{ state.data() ? state.summary().total : '—' }}
+                </span>
+
+            </div>
+
+            <div class="summary-item">
+
+                <span class="summary-label">
+                    Active
+                </span>
+
+                <span class="summary-value">
+                    {{ state.data() ? state.summary().active : '—' }}
+                </span>
+
+            </div>
+
+            <div class="summary-item">
+
+                <span class="summary-label">
+                    Pending
+                </span>
+
+                <span class="summary-value">
+                    {{ state.data() ? state.summary().pending : '—' }}
+                </span>
+
+            </div>
+
+            <div class="summary-item">
+
+                <span class="summary-label">
+                    Suspended
+                </span>
+
+                <span class="summary-value">
+                    {{ state.data() ? state.summary().suspended : '—' }}
+                </span>
+
+            </div>
+
+        </section>
+
+        <!-- ==============================
+             Toolbar
+        =============================== -->
+
+        <div class="toolbar">
+
+            <div class="search">
+
+                <input
+                    type="search"
+                    class="form-control"
+                    placeholder="Search subscribers"
+                    aria-label="Search subscribers"
+                    maxlength="200"
+                    [value]="searchText()"
+                    (input)="onSearchChange(
+                        $any($event.target).value
+                    )"
+                />
+
+            </div>
+
+            <div class="filters">
+
+                <select
+                    class="form-control status-filter"
+                    aria-label="Subscriber status"
+                    [value]="state.status()"
+                    (change)="onStatusChange(
+                        $any($event.target).value
+                    )"
+                >
+
+                    @for (
+                        option of statusOptions;
+                        track option.value
+                    ) {
+
+                        <option [value]="option.value">
+
+                            {{ option.label }}
+
+                        </option>
+
+                    }
+
+                </select>
+
+                <cxp-button
+                    size="sm"
+                    variant="secondary"
+                    (click)="resetFilters()"
+                >
+                    Reset
+                </cxp-button>
+
+                <cxp-button
+                    size="sm"
+                    variant="secondary"
+                    [disabled]="state.isLoading()"
+                    (click)="refresh()"
+                >
+                    Refresh
+                </cxp-button>
+
+                @if (canCreate()) {
+
+                    <cxp-button
+                        size="sm"
+                        variant="primary"
+                        routerLink="/app/subscriptions/new-subscriber"
+                    >
+                        New Subscriber
+                    </cxp-button>
+
+                }
+
+            </div>
+
+        </div>
+
+        <!-- ==============================
+             Error Message
+        =============================== -->
+
+        @if (state.error(); as error) {
+
+            <div
+                class="error-message"
+                role="alert"
+            >
+
+                <span>{{ error }}</span>
+
+                <cxp-button
+                    size="sm"
+                    variant="secondary"
+                    (click)="refresh()"
+                >
+                    Retry
+                </cxp-button>
+
+            </div>
+
+        }
+
+        <!-- ==============================
+             Subscribers Panel
+        =============================== -->
+
+        <section
+            class="panel"
+            [attr.aria-busy]="state.isLoading()"
+        >
+
+            <div class="table-wrap">
+
+                <table class="subscribers-table">
+
+                    <thead>
+
+                        <tr>
+
+                            <th>Reference</th>
+
+                            <th>Subscriber Name</th>
+
+                            <th>Type</th>
+
+                            <th>Status</th>
+
+                            <th>Subscription Plan</th>
+
+                            <th>Tenants</th>
+
+                            <th>Companies</th>
+
+                            <th>Date Created</th>
+
+                        </tr>
+
+                    </thead>
+
+                    <tbody>
+
+                        @if (state.isLoading()) {
+
+                            <tr>
+
+                                <td
+                                    colspan="8"
+                                    class="empty-state"
+                                >
+                                    Loading subscribers...
+                                </td>
+
+                            </tr>
+
+                        } @else if (state.error()) {
+
+                            <tr>
+
+                                <td
+                                    colspan="8"
+                                    class="empty-state"
+                                >
+                                    Subscriber records unavailable.
+                                </td>
+
+                            </tr>
+
+                        } @else {
+
+                            @for (
+                                item of state.items();
+                                track item.subscriberGuid
+                            ) {
+
+                                <tr>
+
+                                    <!-- Reference -->
+
+                                    <td class="reference">
+
+                                        {{ item.subscriberCode }}
+
+                                    </td>
+
+                                    <!-- Subscriber -->
+
+                                    <td>
+
+                                        <div class="cell-stack">
+
+                                            <span class="primary-text">
+
+                                                {{ item.subscriberName }}
+
+                                            </span>
+
+                                            @if (
+                                                item.legalName &&
+                                                item.legalName !== item.subscriberName
+                                            ) {
+
+                                                <span class="secondary-text">
+
+                                                    {{ item.legalName }}
+
+                                                </span>
+
+                                            }
+
+                                        </div>
+
+                                    </td>
+
+                                    <!-- Type -->
+
+                                    <td>
+
+                                        {{ item.typeName }}
+
+                                    </td>
+
+                                    <!-- Status -->
+
+                                    <td>
+
+                                        <span
+                                            class="status"
+                                            [class.status-active]="
+                                                item.statusCode === 'ACTIVE'
+                                            "
+                                            [class.status-pending]="
+                                                item.statusCode === 'PENDING'
+                                            "
+                                            [class.status-suspended]="
+                                                item.statusCode === 'SUSPENDED'
+                                            "
+                                        >
+
+                                            {{ item.statusName }}
+
+                                        </span>
+
+                                    </td>
+
+                                    <!-- Subscription -->
+
+                                    <td>
+
+                                        <div class="cell-stack">
+
+                                            <span>
+
+                                                {{ item.planName ?? 'No Subscription' }}
+
+                                            </span>
+
+                                            @if (item.subscriptionStatus) {
+
+                                                <span
+                                                    class="secondary-text"
+                                                    [class.subscription-invalid]="
+                                                        !item.isSubscriptionValid
+                                                    "
+                                                >
+
+                                                    {{ item.subscriptionStatus }}
+
+                                                    @if (!item.isSubscriptionValid) {
+
+                                                        · Invalid coverage
+
+                                                    }
+
+                                                </span>
+
+                                            }
+
+                                        </div>
+
+                                    </td>
+
+                                    <!-- Tenants -->
+
+                                    <td class="numeric">
+
+                                        {{ item.tenantCount }}
+
+                                    </td>
+
+                                    <!-- Companies -->
+
+                                    <td class="numeric">
+
+                                        {{ item.companyCount }}
+
+                                    </td>
+
+                                    <!-- Created At -->
+
+                                    <td class="date-cell">
+
+                                        {{ item.createdAt | date:'MMM d, y' }}
+
+                                    </td>
+
+                                </tr>
+
+                            } @empty {
+
+                                <tr>
+
+                                    <td
+                                        colspan="8"
+                                        class="empty-state"
+                                    >
+                                        No subscribers found.
+                                    </td>
+
+                                </tr>
+
+                            }
+
+                        }
+
+                    </tbody>
+
+                </table>
+
+            </div>
+
+            <!-- ==========================
+                 Pagination
+            =========================== -->
+
+            <footer class="panel-footer">
+
+                <div class="page-caption">
+
+                    @if (state.data()) {
+
+                        Showing
+                        {{ state.firstRecord() }}–{{ state.lastRecord() }}
+                        of
+                        {{ state.totalRecords() }}
+                        records
+
+                    } @else {
+
+                        —
+
+                    }
+
+                </div>
+
+                <div class="actions">
+
+                    <label
+                        class="page-caption"
+                        for="subscriber-page-size"
+                    >
+                        Rows
+                    </label>
+
+                    <select
+                        id="subscriber-page-size"
+                        class="form-control page-size"
+                        [value]="state.pageSize()"
+                        (change)="onPageSizeChange(
+                            $any($event.target).value
+                        )"
+                    >
+
+                        @for (
+                            size of pageSizeOptions;
+                            track size
+                        ) {
+
+                            <option [value]="size">
+
+                                {{ size }}
+
+                            </option>
+
+                        }
+
+                    </select>
+
+                    <cxp-button
+                        size="sm"
+                        variant="secondary"
+                        [disabled]="!state.hasPreviousPage()"
+                        (click)="previousPage()"
+                    >
+                        Previous
+                    </cxp-button>
+
+                    <span class="page-caption">
+
+                        Page
+                        {{ state.totalPages() === 0
+                            ? 0
+                            : state.pageNumber() }}
+                        of
+                        {{ state.totalPages() }}
+
+                    </span>
+
+                    <cxp-button
+                        size="sm"
+                        variant="secondary"
+                        [disabled]="!state.hasNextPage()"
+                        (click)="nextPage()"
+                    >
+                        Next
+                    </cxp-button>
+
+                </div>
+
+            </footer>
+
+        </section>
+
+    } @else {
+
+        <div
+            class="error-message"
+            role="alert"
+        >
+
+            You do not have permission to view subscribers.
+
+        </div>
+
+    }
+
+</div>

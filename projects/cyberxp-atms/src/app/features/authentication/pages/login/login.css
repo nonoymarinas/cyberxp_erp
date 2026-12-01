@@ -1,143 +1,659 @@
+/* ======================================== */
+/* Login Container                          */
+/* ======================================== */
 
 .login-box {
+
+  /* Login uses a dedicated dark appearance. */
+
+  --login-text-primary: #e5e5e5;
+  --login-text-secondary: #b5b5b5;
+  --login-text-tertiary: #a3a3a3;
+
+  --login-text-link: #f5f5f5;
+
+  --login-input-background: #0d0d0d;
+  --login-input-border: #444444;
+  --login-input-focus: #a3a3a3;
+
   display: grid;
+
   margin: 10vh auto 0 auto;
-  grid-template-rows: max-content max-content max-content max-content max-content auto;
+
+  grid-template-rows:
+    max-content
+    max-content;
+
   max-width: 400px;
+
   width: 100%;
+
+  box-sizing: border-box;
+
   background: none;
-  border: var(--width-line-02) solid var(--color-border-dark-default);
+
+  color: var(--login-text-primary);
+
+  color-scheme: dark;
+
+  border:
+    var(--width-line-02, 1px)
+    solid
+    var(--color-border-dark-default, #777777);
+
   padding: 2rem;
+
 }
-.button-login{
-  display: block;
- --cxp-button-width:100%;
-}
-.button-label-signin{
-font-weight: 600;
-}
-.login-box__logo__box {
+
+
+/* ======================================== */
+/* Login Form                               */
+/* ======================================== */
+
+.login-form {
+
   display: flex;
-  justify-content: center;
-  align-items: center;
-  padding-bottom: 2.5rem;
-  max-height: max-content;
+
+  flex-direction: column;
+
+  width: 100%;
+
+  min-width: 0;
+
 }
+
+
+/* ======================================== */
+/* Login Button                             */
+/* ======================================== */
+
+.button-login {
+
+  display: block;
+
+  --cxp-button-width: 100%;
+
+}
+
+
+.button-label-signin {
+
+  font-weight: 600;
+
+}
+
+
+/* ======================================== */
+/* CyberXP Logo                             */
+/* ======================================== */
+
+.login-box__logo__box {
+
+  display: flex;
+
+  justify-content: center;
+
+  align-items: center;
+
+  padding-bottom: 2.5rem;
+
+  max-height: max-content;
+
+}
+
+
+/* ======================================== */
+/* Email Address                            */
+/* ======================================== */
 
 .login-box__username__box {
+
   display: flex;
+
   flex-direction: column;
+
   width: 100%;
+
   padding-bottom: 1.5rem;
+
   max-height: max-content;
+
 }
+
+
+/* ======================================== */
+/* Password                                 */
+/* ======================================== */
 
 .login-box__password__box {
+
   display: flex;
+
   flex-direction: column;
+
   width: 100%;
+
   padding-bottom: 1.5rem;
+
   max-height: max-content;
+
 }
+
+
+/* ======================================== */
+/* Authentication Error                     */
+/* ======================================== */
+
+.login-box__error__box {
+
+  display: flex;
+
+  align-items: center;
+
+  width: 100%;
+
+  box-sizing: border-box;
+
+  padding: 0.75rem 1rem;
+
+  margin-bottom: 0.5rem;
+
+  border: 1px solid
+    var(--color-border-danger, #ef4444);
+
+  border-radius: 4px;
+
+  background:
+    var(
+      --color-background-danger-subtle,
+      rgba(239, 68, 68, 0.08)
+    );
+
+}
+
+
+.login-error-message {
+
+  margin: 0;
+
+  font-family: var(--font-family, inherit);
+
+  font-size: var(--font-size-md, 1rem);
+
+  font-weight: 400;
+
+  color: #f87171;
+
+  line-height: 1.5;
+
+  overflow-wrap: anywhere;
+
+}
+
+
+/* ======================================== */
+/* Button Container                         */
+/* ======================================== */
 
 .login-box__button__box {
+
   width: 100%;
+
   padding: 1rem 0;
+
 }
+
+
+/* ======================================== */
+/* Account and Password Recovery            */
+/* ======================================== */
 
 .login-box__create-forget__box {
+
   display: grid;
+
   grid-template-columns: 1fr 1fr;
+
+  gap: 0.5rem;
+
   width: 100%;
+
   padding: 1rem 0;
+
 }
 
-.label-username {
-  font-family: var(--font-family);
-  font-size: var(--font-size-md);
-  color: var(--color-text-04);
-  padding-bottom: .2rem;
-  padding-left: .1rem;
+
+/* ======================================== */
+/* Input Labels                             */
+/* ======================================== */
+
+.label-username,
+.label-password,
+.label-mfa-code {
+
+  font-family: var(--font-family, inherit);
+
+  font-size: var(--font-size-md, 1rem);
+
+  color: var(--login-text-primary);
+
+  padding-bottom: 0.2rem;
+
+  padding-left: 0.1rem;
+
   letter-spacing: 1px;
-  /* display: none; */
+
 }
 
-.label-password {
-  font-family: var(--font-family);
-  font-size: var(--font-size-md);
-  color: var(--color-text-04);
-  padding-bottom: .2rem;
-  letter-spacing: 1px;
-  padding-left: .1rem;
-  /* display: none; */
+
+/* ======================================== */
+/* Account Links                            */
+/* ======================================== */
+
+.forget-password-label,
+.create-account-label {
+
+  font-family: var(--font-family, inherit);
+
+  color: var(--login-text-secondary);
+
+  text-decoration: none;
+
 }
+
 
 .forget-password-label {
-  font-family: var(--font-family);
-  color: var(--color-text-03);
+
   justify-self: self-end;
+
 }
 
-.create-account-label {
-  font-family: var(--font-family);
-  color: var(--color-text-03);
-}
 
-.forget-password-label:hover {
-  color: var(--color-text-link);
-}
-
+.forget-password-label:hover,
 .create-account-label:hover {
-  color: var(--color-text-link);
+
+  color: var(--login-text-link);
+
 }
+
+
+/* ======================================== */
+/* Terms and Privacy                        */
+/* ======================================== */
 
 .agreement-notes-label {
-  font-size: var(--text-size-05);
-  font-family: var(--font-family);
-  color: var(--color-text-05);
-  letter-spacing: .5px;
-  font-weight: 100;
+
+  font-size: var(--text-size-05, 0.875rem);
+
+  font-family: var(--font-family, inherit);
+
+  color: var(--login-text-tertiary);
+
+  letter-spacing: 0.5px;
+
+  font-weight: 400;
+
+  line-height: 1.6;
+
   text-align: justify;
+
   margin: 1rem 0;
+
 }
+
 
 .privacy-policy-a,
 .terms-of-service-a {
-  text-decoration:underline ;
+
+  color: inherit;
+
+  text-decoration: underline;
+
+  text-underline-offset: 2px;
+
 }
-.privacy-policy-a:hover {
-  color: var(--color-text-link);
-}
+
+
+.privacy-policy-a:hover,
 .terms-of-service-a:hover {
-  color: var(--color-text-link);
+
+  color: var(--login-text-link);
+
 }
+
+
+/* ======================================== */
+/* MFA Heading                              */
+/* ======================================== */
+
+.login-box__mfa-heading {
+
+  display: flex;
+
+  flex-direction: column;
+
+  align-items: center;
+
+  gap: 0.75rem;
+
+  padding-bottom: 2rem;
+
+  text-align: center;
+
+}
+
+
+.mfa-title {
+
+  margin: 0;
+
+  font-family: var(--font-family, inherit);
+
+  font-size: 1.25rem;
+
+  font-weight: 600;
+
+  line-height: 1.4;
+
+  color: var(--login-text-primary);
+
+}
+
+
+.mfa-description {
+
+  margin: 0;
+
+  font-family: var(--font-family, inherit);
+
+  font-size: 0.875rem;
+
+  font-weight: 400;
+
+  line-height: 1.6;
+
+  color: var(--login-text-secondary);
+
+}
+
+
+/* ======================================== */
+/* MFA Verification Code                    */
+/* ======================================== */
+
+.login-box__mfa-code__box {
+
+  display: flex;
+
+  flex-direction: column;
+
+  width: 100%;
+
+  padding-bottom: 1.5rem;
+
+}
+
+
+.mfa-code-input {
+
+  display: block;
+
+  width: 100%;
+
+  min-width: 0;
+
+  min-height: 48px;
+
+  padding: 0.75rem;
+
+  box-sizing: border-box;
+
+  border: 1px solid
+    var(--login-input-border);
+
+  border-radius: 0;
+
+  background:
+    var(--login-input-background);
+
+  color:
+    var(--login-text-primary);
+
+  font-family: var(--font-family, inherit);
+
+  font-size: 1.5rem;
+
+  font-weight: 500;
+
+  font-variant-numeric: tabular-nums;
+
+  letter-spacing: 0.5rem;
+
+  text-indent: 0.5rem;
+
+  text-align: center;
+
+  outline: none;
+
+}
+
+
+.mfa-code-input::placeholder {
+
+  color: var(--login-text-tertiary);
+
+  opacity: 1;
+
+}
+
+
+.mfa-code-input:focus {
+
+  border-color: var(--login-input-focus);
+
+  outline: 1px solid
+    var(--login-input-focus);
+
+}
+
+
+.mfa-code-input[aria-invalid="true"] {
+
+  border-color:
+    var(--color-border-danger, #ef4444);
+
+}
+
+
+.mfa-code-input:read-only {
+
+  opacity: 0.65;
+
+}
+
+
+/* ======================================== */
+/* Back to Sign In                          */
+/* ======================================== */
+
+.login-box__mfa-back__box {
+
+  display: flex;
+
+  align-items: center;
+
+  justify-content: center;
+
+  padding: 1rem 0;
+
+}
+
+
+.mfa-back-button {
+
+  padding: 0.5rem;
+
+  border: none;
+
+  background: transparent;
+
+  color: var(--login-text-secondary);
+
+  font-family: var(--font-family, inherit);
+
+  font-size: 0.875rem;
+
+  font-weight: 400;
+
+  cursor: pointer;
+
+}
+
+
+.mfa-back-button:hover:not(:disabled) {
+
+  color: var(--login-text-link);
+
+  text-decoration: underline;
+
+}
+
+
+.mfa-back-button:disabled {
+
+  opacity: 0.5;
+
+  cursor: not-allowed;
+
+}
+
+
+/* ======================================== */
+/* Keyboard Focus                           */
+/* ======================================== */
+
+.mfa-back-button:focus-visible,
+.create-account-label:focus-visible,
+.forget-password-label:focus-visible,
+.privacy-policy-a:focus-visible,
+.terms-of-service-a:focus-visible {
+
+  outline: 1px solid
+    var(--login-input-focus);
+
+  outline-offset: 4px;
+
+}
+
+
+/* ======================================== */
+/* Loading Spinner                          */
+/* ======================================== */
 
 .loader-spinner {
+
+  display: inline-block;
+
   width: 25px;
+
   height: 25px;
+
+  box-sizing: border-box;
+
   border-radius: 999px;
-  border: 4px solid rgba(255, 255, 255, 0.25);
-  border-top-color: black;
+
+  border: 4px solid currentColor;
+
+  border-right-color: transparent;
+
   animation: spin-fast 0.8s linear infinite;
+
 }
 
+
+/* ======================================== */
+/* Loading Animation                        */
+/* ======================================== */
+
 @keyframes spin-fast {
+
   from {
+
     transform: rotate(0deg);
+
   }
 
   to {
+
     transform: rotate(360deg);
+
   }
+
 }
 
 
-@media (max-width: 768px) {
-  .login-box {
-    margin: 0;
-    padding: 2rem;
-    max-width: 100%;
-    /* height: 100vh; */
-    border: none;
+/* ======================================== */
+/* Reduced Motion                           */
+/* ======================================== */
+
+@media (prefers-reduced-motion: reduce) {
+
+  .loader-spinner {
+
+    animation: none;
+
   }
+
+}
+
+
+/* ======================================== */
+/* Responsive Layout                        */
+/* ======================================== */
+
+@media (max-width: 768px) {
+
+  .login-box {
+
+    margin: 0;
+
+    padding: 2rem;
+
+    max-width: 100%;
+
+    border: none;
+
+  }
+
+}
+
+
+@media (max-width: 360px) {
+
+  .login-box {
+
+    padding: 1.25rem;
+
+  }
+
+  .login-box__create-forget__box {
+
+    grid-template-columns: 1fr;
+
+  }
+
+  .forget-password-label {
+
+    justify-self: start;
+
+  }
+
+  .mfa-code-input {
+
+    letter-spacing: 0.375rem;
+
+    text-indent: 0.375rem;
+
+  }
+
 }

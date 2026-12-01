@@ -1,0 +1,588 @@
+/* ========================================
+   Host
+   ======================================== */
+
+:host {
+  display: block;
+
+  width: 100%;
+  min-width: 0;
+
+  font-family: var(--font-family);
+  font-size: var(--font-size-body);
+  font-weight: var(--font-weight-body);
+  line-height: var(--line-height-normal);
+}
+
+
+/* ========================================
+   Table Wrapper
+   ======================================== */
+
+.user-accounts-table {
+  width: 100%;
+  min-width: 0;
+
+  box-sizing: border-box;
+
+  background: var(--color-background-primary);
+
+  border: 1px solid var(--color-border-primary);
+  border-radius: 0;
+}
+
+
+/* ========================================
+   Table Header
+   ======================================== */
+
+.table-header {
+  display: flex;
+
+  align-items: center;
+  justify-content: space-between;
+
+  gap: 1rem;
+
+  padding: .875rem 1rem;
+
+  border-bottom:
+    1px solid var(--color-border-primary);
+}
+
+.table-header__title {
+  font-size: var(--font-size-section-title);
+  font-weight: var(--font-weight-section-title);
+  line-height: var(--line-height-tight);
+
+  color: var(--color-text-primary);
+}
+
+.table-header__count {
+  font-size: var(--font-size-table-footer);
+  font-weight: var(--font-weight-normal);
+  line-height: var(--line-height-compact);
+
+  color: var(--color-text-secondary);
+}
+
+
+/* ========================================
+   Table Container
+   ======================================== */
+
+.table-container {
+  width: 100%;
+
+  overflow-x: auto;
+}
+
+
+/* ========================================
+   Accounts Table
+   ======================================== */
+
+.accounts-table {
+  width: 100%;
+  min-width: 1100px;
+
+  border-collapse: collapse;
+
+  text-align: left;
+
+  font-size: var(--font-size-table-body);
+  font-weight: var(--font-weight-normal);
+  line-height: var(--line-height-compact);
+}
+
+
+/* ========================================
+   Column Headers
+   ======================================== */
+
+.accounts-table thead {
+  background: var(--color-background-secondary);
+}
+
+.accounts-table th {
+  padding: .75rem;
+
+  font-size: var(--font-size-table-header);
+  font-weight: var(--font-weight-table-header);
+  line-height: var(--line-height-compact);
+
+  color: var(--color-text-secondary);
+
+  border-bottom:
+    1px solid var(--color-border-primary);
+
+  white-space: nowrap;
+}
+
+
+/* ========================================
+   Table Cells
+   ======================================== */
+
+.accounts-table td {
+  padding: .75rem;
+
+  vertical-align: middle;
+
+  color: var(--color-text-primary);
+
+  border-bottom:
+    1px solid var(--color-border-primary);
+}
+
+.accounts-table tbody tr:last-child td {
+  border-bottom: none;
+}
+
+.accounts-table tbody tr:hover {
+  background: var(--color-background-secondary);
+}
+
+
+/* ========================================
+   Cell Content
+   ======================================== */
+
+.table-cell-stack {
+  display: flex;
+  flex-direction: column;
+
+  align-items: flex-start;
+
+  gap: .25rem;
+}
+
+.table-primary-text {
+  font-size: var(--font-size-table-body);
+  font-weight: var(--font-weight-medium);
+  line-height: var(--line-height-compact);
+
+  color: var(--color-text-primary);
+
+  overflow-wrap: anywhere;
+}
+
+.table-secondary-text {
+  font-size: var(--font-size-caption);
+  font-weight: var(--font-weight-normal);
+  line-height: var(--line-height-compact);
+
+  color: var(--color-text-secondary);
+}
+
+
+/* ========================================
+   Clickable User Identity
+   ======================================== */
+
+.user-identity-button {
+  display: inline-flex;
+  flex-direction: column;
+
+  align-items: flex-start;
+  justify-content: center;
+
+  gap: .25rem;
+
+  min-width: 0;
+  max-width: 100%;
+
+  margin: 0;
+  padding: 0;
+
+  border: 0;
+  border-radius: 0;
+
+  background: transparent;
+
+  font-family: inherit;
+  font-size: inherit;
+  line-height: inherit;
+
+  text-align: left;
+
+  color: var(--color-text-primary);
+
+  cursor: pointer;
+}
+
+.user-identity-name {
+  color: var(
+    --color-text-link,
+    var(--color-text-primary)
+  );
+
+  text-decoration: underline;
+  text-underline-offset: 3px;
+
+  overflow-wrap: anywhere;
+}
+
+.user-identity-username {
+  overflow-wrap: anywhere;
+}
+
+.user-identity-button:hover:not(:disabled)
+.user-identity-name,
+
+.user-identity-button:hover:not(:disabled)
+.user-identity-username {
+  color: var(
+    --color-text-link-hover,
+    var(--color-text-primary)
+  );
+
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.user-identity-button:focus-visible {
+  outline: 2px solid var(--color-border-focus);
+
+  outline-offset: 4px;
+}
+
+.user-identity-button:disabled {
+  opacity: .4;
+
+  cursor: not-allowed;
+}
+
+.user-identity-button:disabled
+.user-identity-name {
+  text-decoration: none;
+}
+
+
+/* ========================================
+   Account Status
+   ======================================== */
+
+.status {
+  display: inline-flex;
+
+  align-items: center;
+
+  gap: .375rem;
+
+  font-size: var(--font-size-table-body);
+  font-weight: var(--font-weight-medium);
+  line-height: var(--line-height-compact);
+
+  white-space: nowrap;
+}
+
+.status::before {
+  content: '';
+
+  display: inline-block;
+
+  flex-shrink: 0;
+
+  width: 6px;
+  height: 6px;
+
+  border-radius: 50%;
+
+  background: currentColor;
+}
+
+.status--positive {
+  color: var(
+    --color-text-success,
+    var(--color-text-primary)
+  );
+}
+
+.status--neutral {
+  color: var(--color-text-secondary);
+}
+
+.status--warning {
+  color: var(
+    --color-text-warning,
+    var(--color-text-secondary)
+  );
+}
+
+.status--danger {
+  color: var(
+    --color-text-danger,
+    var(--color-input-error-text)
+  );
+}
+
+
+/* ========================================
+   Table Actions
+   ======================================== */
+
+.table-actions-column {
+  width: 60px;
+
+  text-align: center;
+}
+
+.table-action-button {
+  display: inline-flex;
+
+  align-items: center;
+  justify-content: center;
+
+  width: 32px;
+  height: 32px;
+
+  padding: 0;
+
+  border: 1px solid transparent;
+  border-radius: 0;
+
+  background: transparent;
+  color: var(--color-text-primary);
+
+  font-size: var(--font-size-xl);
+
+  cursor: pointer;
+}
+
+.table-action-button:hover:not(:disabled) {
+  border-color: var(--color-border-primary);
+
+  background: var(--color-background-primary);
+}
+
+
+/* ========================================
+   Empty and Loading States
+   ======================================== */
+
+.accounts-table .table-message {
+  height: 180px;
+
+  padding: 2rem;
+
+  font-size: var(--font-size-description);
+  font-weight: var(--font-weight-normal);
+  line-height: var(--line-height-normal);
+
+  text-align: center;
+  vertical-align: middle;
+
+  color: var(--color-text-secondary);
+}
+
+.table-loading {
+  display: flex;
+
+  align-items: center;
+  justify-content: center;
+
+  gap: .75rem;
+}
+
+.loading-spinner {
+  width: 16px;
+  height: 16px;
+
+  border: 2px solid var(--color-border-primary);
+  border-top-color: var(--color-text-primary);
+
+  border-radius: 50%;
+
+  animation: table-spin .8s linear infinite;
+}
+
+@keyframes table-spin {
+
+  to {
+    transform: rotate(360deg);
+  }
+
+}
+
+
+/* ========================================
+   Error State
+   ======================================== */
+
+.table-error {
+  margin-bottom: .75rem;
+
+  font-size: var(--font-size-validation);
+  font-weight: var(--font-weight-normal);
+  line-height: var(--line-height-normal);
+
+  color: var(--color-input-error-text);
+}
+
+.table-button {
+  min-height: 32px;
+
+  padding: .375rem .875rem;
+
+  border: 1px solid var(--color-border-primary);
+  border-radius: 0;
+
+  background: var(--color-background-primary);
+  color: var(--color-text-primary);
+
+  font-family: inherit;
+  font-size: var(--font-size-button);
+  font-weight: var(--font-weight-button);
+  line-height: var(--line-height-compact);
+
+  cursor: pointer;
+}
+
+
+/* ========================================
+   Table Footer
+   ======================================== */
+
+.table-footer {
+  display: flex;
+  flex-wrap: wrap;
+
+  align-items: center;
+  justify-content: space-between;
+
+  gap: .75rem;
+
+  padding: .75rem 1rem;
+
+  border-top:
+    1px solid var(--color-border-primary);
+
+  font-size: var(--font-size-table-footer);
+  font-weight: var(--font-weight-normal);
+  line-height: var(--line-height-compact);
+}
+
+.table-footer__information {
+  font-size: var(--font-size-table-footer);
+
+  color: var(--color-text-secondary);
+}
+
+.table-footer__page-size {
+  display: flex;
+
+  align-items: center;
+
+  gap: .5rem;
+}
+
+.table-footer__page-size cxp-input-select {
+  display: block;
+
+  width: 80px;
+}
+
+
+/* ========================================
+   Pagination
+   ======================================== */
+
+.pagination {
+  display: flex;
+
+  align-items: center;
+
+  gap: .25rem;
+}
+
+.pagination-button {
+  display: inline-flex;
+
+  align-items: center;
+  justify-content: center;
+
+  width: 32px;
+  height: 32px;
+
+  padding: 0;
+
+  border: 1px solid var(--color-border-primary);
+  border-radius: 0;
+
+  background: var(--color-background-primary);
+  color: var(--color-text-primary);
+
+  font-family: inherit;
+  font-size: var(--font-size-lg);
+
+  cursor: pointer;
+}
+
+.pagination-button:hover:not(:disabled),
+.table-button:hover:not(:disabled) {
+  background: var(--color-background-secondary);
+}
+
+.pagination-button:disabled,
+.table-action-button:disabled,
+.table-button:disabled {
+  opacity: .4;
+
+  cursor: not-allowed;
+}
+
+.pagination-button:focus-visible,
+.table-action-button:focus-visible,
+.table-button:focus-visible {
+  outline: 2px solid var(--color-border-focus);
+
+  outline-offset: 2px;
+}
+
+.pagination__information {
+  min-width: 60px;
+
+  padding-inline: .5rem;
+
+  text-align: center;
+
+  font-size: var(--font-size-table-footer);
+
+  font-variant-numeric: tabular-nums;
+
+  color: var(--color-text-primary);
+}
+
+
+/* ========================================
+   Responsive Layout
+   ======================================== */
+
+@media (max-width: 600px) {
+
+  .table-footer {
+    flex-direction: column;
+
+    align-items: stretch;
+  }
+
+  .table-footer__page-size,
+  .pagination {
+    justify-content: space-between;
+  }
+
+}
+
+
+/* ========================================
+   Reduced Motion
+   ======================================== */
+
+@media (prefers-reduced-motion: reduce) {
+
+  .loading-spinner {
+    animation: none;
+  }
+
+}

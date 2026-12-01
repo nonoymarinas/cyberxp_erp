@@ -20,6 +20,10 @@ import {
   AuthenticationService,
 } from './authentication.service';
 
+import {
+  AuthenticationRedirectService,
+} from './authentication-redirect.service';
+
 // ========================================
 // Authentication State
 // ========================================
@@ -54,6 +58,9 @@ export class AuthenticationInitializerService {
 
   private readonly authenticationState =
     inject(AuthenticationState);
+
+  private readonly authenticationRedirectService =
+    inject(AuthenticationRedirectService);
 
   private readonly sessionActivityService =
     inject(SessionActivityService);
@@ -156,10 +163,18 @@ export class AuthenticationInitializerService {
         .markInitialized();
 
       // ====================================
+      // Start Authentication Redirection
+      // ====================================
+
+      this.authenticationRedirectService
+        .start();
+
+      // ====================================
       // Start Session Activity Monitoring
       // ====================================
 
-      this.sessionActivityService.start();
+      this.sessionActivityService
+        .start();
     }
   }
 }

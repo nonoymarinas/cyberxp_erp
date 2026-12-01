@@ -60,4 +60,7 @@ export * from './icons/job-requesitions/cxp-icon-job-request-mine';
 export * from './icons/job-requesitions/cxp-icon-job-request-all';
 export * from './icons/job-requesitions/cxp-icon-job-request-pending';
 
+export * from './icons/applications/index';
+
+export * from './steps/index';
 

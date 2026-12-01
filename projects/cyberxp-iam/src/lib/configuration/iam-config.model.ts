@@ -1,8 +1,9 @@
+// ========================================
+// IAM Configuration Model
+// ========================================
+
 export interface IamConfig {
-  readonly apiBaseUrl: string;
-  readonly loginUrl: string;
-  readonly launchpadUrl: string;
-}export interface IamConfig {
+
   // ========================================
   // API Configuration
   // ========================================
@@ -10,7 +11,7 @@ export interface IamConfig {
   readonly apiBaseUrl: string;
 
   // ========================================
-  // Centralized Authentication
+  // Navigation Configuration
   // ========================================
 
   readonly loginUrl: string;
@@ -18,7 +19,7 @@ export interface IamConfig {
   readonly launchpadUrl: string;
 
   // ========================================
-  // Browser CSRF Configuration
+  // CSRF Configuration
   // ========================================
 
   readonly csrfHeaderName: string;

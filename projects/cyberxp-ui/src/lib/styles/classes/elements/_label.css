@@ -1,59 +1,87 @@
+/* ========================================
+   Label - Validation
+   ======================================== */
+
 .cxp-label__error {
   display: block;
-  font-size: smaller;
+  font-size: var(--font-size-validation);
   color: var(--invalid-red);
 }
 
 .cxp-label__success {
   display: block;
-  font-size: smaller;
+  font-size: var(--font-size-validation);
   color: var(--color-text-primary);
 }
+
+
+/* ========================================
+   Label - Base
+   ======================================== */
 
 .cxp-label {
   display: inline-block;
   padding: 0;
-  border-radius: var(--border-radius-label);
   margin: 0;
-  font-family: var(--label-font-family);
-  font-weight: var(--text-weight-medium);
-  line-height: 1.4;
+
+  border-radius: var(--border-radius-label);
+
+  font-family: var(--label-font-family, var(--font-family));
+  font-size: var(--font-size-label);
+  font-weight: var(--font-weight-label);
+  line-height: var(--line-height-compact);
+
   color: var(--color-text-secondary);
+
   user-select: none;
 }
+
+
+/* ========================================
+   Label - Background
+   ======================================== */
 
 .cxp-label-bg {
   display: flex;
   align-items: center;
   align-self: center;
+
   height: 100%;
-  background-color: var(--color-background-label);
+
   padding-inline: 0.5rem;
+
+  background-color: var(--color-background-label);
 }
 
-/* Sizes */
+
+/* ========================================
+   Label - Sizes
+   ======================================== */
 
 .cxp-label-xs {
-  font-size: var(--text-size-03);
+  font-size: var(--font-size-2xs);
 }
 
 .cxp-label-sm {
-  font-size: var(--text-size-04);
+  font-size: var(--font-size-xs);
 }
 
 .cxp-label-md {
-  font-size: var(--text-size-05);
+  font-size: var(--font-size-sm);
 }
 
 .cxp-label-lg {
-  font-size: var(--text-size-06);
+  font-size: var(--font-size-md);
 }
 
 .cxp-label-xl {
-  font-size: var(--text-size-07);
+  font-size: var(--font-size-lg);
 }
 
-/* Variants */
+
+/* ========================================
+   Label - Variants
+   ======================================== */
 
 .cxp-label-secondary {
   color: var(--color-text-secondary);
@@ -73,54 +101,63 @@
   color: var(--color-text-required);
 }
 
+
 /* ========================================
-   Title
+   Title - Base
    ======================================== */
 
 .cxp-title {
   padding: 0;
   margin: 0;
+
   font-family: var(--font-family);
-  font-weight: 500;
-  line-height: 1.3;
+  font-size: var(--font-size-section-title);
+  font-weight: var(--font-weight-medium);
+  line-height: var(--line-height-tight);
+
   color: var(--color-text-primary);
 }
 
 .cxp-title-bold {
   padding: 0;
   margin: 0;
+
   font-family: var(--font-family);
-  font-weight: 600;
-  line-height: 1.3;
+  font-size: var(--font-size-section-title);
+  font-weight: var(--font-weight-semibold);
+  line-height: var(--line-height-tight);
+
   color: var(--color-text-primary);
 }
 
+
 /* ========================================
-   Size
+   Title - Sizes
    ======================================== */
 
 .cxp-title-xs {
-  font-size: 14px;
+  font-size: var(--font-size-xs);
 }
 
 .cxp-title-sm {
-  font-size: 16px;
+  font-size: var(--font-size-sm);
 }
 
 .cxp-title-md {
-  font-size: 20px;
+  font-size: var(--font-size-md);
 }
 
 .cxp-title-lg {
-  font-size: 24px;
+  font-size: var(--font-size-lg);
 }
 
 .cxp-title-xl {
-  font-size: 32px;
+  font-size: var(--font-size-xl);
 }
 
+
 /* ========================================
-   Variant
+   Title - Variants
    ======================================== */
 
 .cxp-title-secondary {

@@ -39,6 +39,12 @@ testem.log
 /typings
 __screenshots__/
 
+# Local HTTPS development certificates
+/certificates/
+
 # System files
 .DS_Store
 Thumbs.db
+
+# Local development certificates
+.certificates/

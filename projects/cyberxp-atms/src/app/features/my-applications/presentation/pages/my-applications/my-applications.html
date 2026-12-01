@@ -1,0 +1,231 @@
+<main class="cxp-page my-applications-page">
+
+  <!-- Page Header -->
+
+  <header class="cxp-page__header applications-page__header">
+
+    <div class="applications-page__identity">
+
+      <h1 class="cxp-title cxp-title-md">
+        My Applications
+      </h1>
+
+      <p class="cxp-page__description applications-description">
+        Access your assigned CyberXP applications.
+      </p>
+
+    </div>
+
+    <cxp-button
+      variant="secondary"
+      size="sm"
+      (clicked)="refreshApplications()"
+    >
+      {{ isLoading() ? 'Loading...' : 'Refresh' }}
+    </cxp-button>
+
+  </header>
+
+  <!-- Loading State -->
+
+  @if (isLoading()) {
+
+    <div
+      class="applications-message"
+      role="status"
+    >
+      Loading available applications...
+    </div>
+
+  }
+
+  <!-- Error State -->
+
+  @else if (error(); as errorMessage) {
+
+    <div
+      class="applications-message applications-message--error"
+      role="alert"
+    >
+
+      <p>{{ errorMessage }}</p>
+
+      <cxp-button
+        variant="secondary"
+        size="sm"
+        (clicked)="refreshApplications()"
+      >
+        Try Again
+      </cxp-button>
+
+    </div>
+
+  }
+
+  <!-- Empty State -->
+
+  @else if (isEmpty()) {
+
+    <div class="applications-message">
+
+      <h3 class="cxp-title cxp-title-md applications-message__title">
+        No Applications Available
+      </h3>
+
+      <p>
+        No applications are currently assigned to your account.
+      </p>
+
+    </div>
+
+  }
+
+  <!-- Available Applications -->
+
+  @else if (isLoaded()) {
+
+    <div class="applications-summary">
+
+      <span class="cxp-label cxp-label-md">
+        {{ totalTenants() }} Tenant(s)
+      </span>
+
+      <span class="cxp-label cxp-label-md">
+        {{ totalCompanies() }} Company Assignment(s)
+      </span>
+
+      <span class="cxp-label cxp-label-md">
+        {{ totalApplications() }} Application Assignment(s)
+      </span>
+
+    </div>
+
+    <div class="tenant-list">
+
+      @for (tenant of tenants(); track tenant.tenantId) {
+
+        <section class="cxp-section tenant-section">
+
+          <!-- Tenant Header -->
+
+          <header class="cxp-section__header">
+
+            <h2 class="cxp-section__title">
+              {{ tenant.tenantName }}
+            </h2>
+
+            <div></div>
+
+            <span class="cxp-label cxp-label-md">
+              {{ tenant.tenantCode }}
+            </span>
+
+          </header>
+
+          <!-- Tenant Body -->
+
+          <div class="cxp-section__body tenant-section__body">
+
+            @for (company of tenant.companies; track company.companyId) {
+
+              <section class="cxp-sub-section company-section">
+
+                <!-- Company Header -->
+
+                <header class="company-section__header">
+
+                  <div class="company-section__profile">
+
+                    <!-- Company Acronym Logo -->
+
+                    <div
+                      class="company-section__logo"
+                      aria-hidden="true"
+                    >
+
+                      <cxp-icon-app-company
+                        [companyName]="company.companyName"
+                        size="xl"
+                      ></cxp-icon-app-company>
+
+                    </div>
+
+                    <!-- Company Identity -->
+
+                    <div class="company-section__identity">
+
+                      <h3
+                        class="cxp-title cxp-title-md company-section__name"
+                        [title]="company.companyName"
+                      >
+                        {{ company.companyName | titlecase }}
+                      </h3>
+
+                      <span class="cxp-label cxp-label-md">
+                        {{ company.companyCode }}
+                      </span>
+
+                    </div>
+
+                  </div>
+
+                  <span class="cxp-label cxp-label-md">
+                    {{ company.applications.length }} Application(s)
+                  </span>
+
+                </header>
+
+                <!-- Application Cards -->
+
+                @if (company.applications.length > 0) {
+
+                  <div class="application-grid">
+
+                    @for (
+                      application of company.applications;
+                      track application.applicationId
+                    ) {
+
+                      <application-card
+                        [application]="application"
+                      ></application-card>
+
+                    }
+
+                  </div>
+
+                } @else {
+
+                  <div class="applications-message">
+                    No applications are available for this company.
+                  </div>
+
+                }
+
+              </section>
+
+            } @empty {
+
+              <div class="applications-message">
+                No companies are available for this tenant.
+              </div>
+
+            }
+
+          </div>
+
+        </section>
+
+      }
+
+    </div>
+
+  } @else {
+
+    <div class="applications-message">
+      Application information is unavailable.
+    </div>
+
+  }
+
+</main>

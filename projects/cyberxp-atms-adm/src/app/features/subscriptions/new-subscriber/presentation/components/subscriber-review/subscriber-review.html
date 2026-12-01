@@ -1,0 +1,364 @@
+<section class="panel">
+
+  <!-- ================================== -->
+  <!-- Panel Heading                      -->
+  <!-- ================================== -->
+
+  <header class="panel-heading">
+
+    <h2>Review & Registration</h2>
+
+  </header>
+
+  <!-- ================================== -->
+  <!-- Review Summary                     -->
+  <!-- ================================== -->
+
+  <section
+    class="review-summary"
+    aria-label="Subscriber registration summary"
+  >
+
+    <!-- ================================ -->
+    <!-- Subscriber Information           -->
+    <!-- ================================ -->
+
+    <section class="review-section">
+
+      <h3>
+
+        <cxp-icon-company-access
+          class="section-icon"
+          size="sm"
+        />
+
+        Subscriber Information
+
+      </h3>
+
+      <dl class="review-list">
+
+        <dt class="review-label">
+          Subscriber Type
+        </dt>
+
+        <dd class="review-value">
+
+          <cxp-display-value
+            size="md"
+            [value]="subscriberTypeName()"
+          />
+
+        </dd>
+
+        <dt class="review-label">
+          Subscriber Name
+        </dt>
+
+        <dd class="review-value">
+
+          <cxp-display-value
+            size="md"
+            [value]="
+              state.subscriber().subscriberName
+            "
+          />
+
+        </dd>
+
+      </dl>
+
+    </section>
+
+    <!-- ================================ -->
+    <!-- Authorized Representative        -->
+    <!-- ================================ -->
+
+    <section class="review-section">
+
+      <h3>
+
+        <cxp-icon-user-accounts
+          class="section-icon"
+          size="sm"
+        />
+
+        Authorized Representative
+
+      </h3>
+
+      <dl class="review-list">
+
+        <dt class="review-label">
+          Full Name
+        </dt>
+
+        <dd class="review-value">
+
+          <cxp-display-value
+            size="md"
+            [value]="representativeName()"
+          />
+
+        </dd>
+
+        <dt class="review-label">
+          Designation
+        </dt>
+
+        <dd class="review-value">
+
+          <cxp-display-value
+            size="md"
+            [value]="
+              state.representative().designation
+            "
+            emptyText="Not specified"
+          />
+
+        </dd>
+
+      </dl>
+
+    </section>
+
+    <!-- ================================ -->
+    <!-- Subscription Plan                -->
+    <!-- ================================ -->
+
+    <section class="review-section">
+
+      <h3>
+
+        <cxp-icon-subscription-plans
+          class="section-icon"
+          size="sm"
+        />
+
+        Subscription Plan
+
+      </h3>
+
+      <dl class="review-list">
+
+        <dt class="review-label">
+          Plan
+        </dt>
+
+        <dd class="review-value">
+
+          <cxp-display-value
+            size="md"
+            [value]="
+              state.selectedPlan()?.planName
+            "
+          />
+
+        </dd>
+
+        <dt class="review-label">
+          Billing Interval
+        </dt>
+
+        <dd class="review-value">
+
+          <cxp-display-value
+            size="md"
+            [value]="billingIntervalName()"
+          />
+
+        </dd>
+
+        <dt class="review-label">
+          Price
+        </dt>
+
+        <dd class="review-value">
+
+          @if (state.selectedPlan(); as plan) {
+
+            <cxp-display-value
+              size="md"
+              [value]="
+                plan.priceAmount
+                  | currency
+                    : plan.currencyCode
+                    : 'symbol'
+                    : '1.2-2'
+              "
+            />
+
+          } @else {
+
+            <cxp-display-value
+              size="md"
+              [value]="null"
+            />
+
+          }
+
+        </dd>
+
+        <dt class="review-label">
+          Auto Renewal
+        </dt>
+
+        <dd class="review-value">
+
+          <cxp-display-value
+            size="md"
+            value="Disabled"
+          />
+
+        </dd>
+
+      </dl>
+
+    </section>
+
+    <!-- ================================ -->
+    <!-- Subscription Owner               -->
+    <!-- ================================ -->
+
+    <section class="review-section">
+
+      <h3>
+
+        <cxp-icon-my-account
+          class="section-icon"
+          size="sm"
+        />
+
+        Subscription Owner
+
+      </h3>
+
+      <dl class="review-list">
+
+        <dt class="review-label">
+          Full Name
+        </dt>
+
+        <dd class="review-value">
+
+          <cxp-display-value
+            size="md"
+            [value]="ownerName()"
+          />
+
+        </dd>
+
+        <dt class="review-label">
+          Email Address
+        </dt>
+
+        <dd class="review-value">
+
+          <cxp-display-value
+            size="md"
+            [value]="state.owner().email"
+          />
+
+        </dd>
+
+      </dl>
+
+    </section>
+
+    <!-- ================================ -->
+    <!-- Registration Status              -->
+    <!-- ================================ -->
+
+    <section class="registration-information">
+
+      <h3>
+
+        <cxp-icon-menu-records
+          class="section-icon"
+          size="sm"
+        />
+
+        Registration Status
+
+      </h3>
+
+      <p>
+
+        The subscriber registration will be
+        created with a pending activation status.
+
+      </p>
+
+      <p>
+
+        The subscription will become active only
+        after the Subscription Owner completes
+        the activation process.
+
+      </p>
+
+    </section>
+
+    <!-- ================================ -->
+    <!-- Registration Preparation         -->
+    <!-- ================================ -->
+
+    @if (isBusy()) {
+
+      <p
+        class="preparation-message"
+        role="status"
+      >
+
+        Preparing subscriber registration...
+
+      </p>
+
+    } @else if (codeError(); as error) {
+
+      <section
+        class="preparation-error"
+        role="alert"
+      >
+
+        <p>{{ error }}</p>
+
+        <cxp-button
+          type="button"
+          variant="secondary"
+          size="sm"
+          [disabled]="state.isSubmitting()"
+          (clicked)="retryPreparation()"
+        >
+          Retry
+        </cxp-button>
+
+      </section>
+
+    }
+
+    <!-- ================================ -->
+    <!-- Registration Confirmation        -->
+    <!-- ================================ -->
+
+    <section class="confirmation">
+
+      <cxp-input-checkbox
+
+        size="lg"
+
+        name="registrationConfirmation"
+
+        label="By checking this box, I confirm that all the information provided is correct and accurate."
+
+        [required]="true"
+
+        [formControl]="confirmationControl"
+
+      />
+
+    </section>
+
+  </section>
+
+</section>

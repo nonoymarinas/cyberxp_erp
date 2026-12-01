@@ -1,0 +1,356 @@
+<main class="login-box">
+
+  <!-- ================================== -->
+  <!-- CyberXP Logo                       -->
+  <!-- ================================== -->
+
+  <div class="login-box__logo__box">
+
+    <cxp-icon-cyberxp-app
+      size="lg"
+      fill="outline"
+    ></cxp-icon-cyberxp-app>
+
+  </div>
+
+
+  <!-- ================================== -->
+  <!-- Credential Authentication          -->
+  <!-- ================================== -->
+
+  @if (isCredentialsStage()) {
+
+    <form
+      class="login-form"
+      [formGroup]="form"
+      (ngSubmit)="signIn()"
+    >
+
+      <!-- ============================== -->
+      <!-- Email Address                  -->
+      <!-- ============================== -->
+
+      <div class="login-box__username__box">
+
+        <label
+          class="label-username"
+          for="email"
+        >
+          Email Address
+        </label>
+
+        <cxp-input-text
+          id="email"
+          theme="dark"
+          size="md"
+          placeholder="Email address"
+          formControlName="email"
+        ></cxp-input-text>
+
+      </div>
+
+
+      <!-- ============================== -->
+      <!-- Password                       -->
+      <!-- ============================== -->
+
+      <div class="login-box__password__box">
+
+        <label
+          class="label-password"
+          for="password"
+        >
+          Password
+        </label>
+
+        <cxp-input-text
+          id="password"
+          theme="dark"
+          size="md"
+          placeholder="Password"
+          formControlName="password"
+          [type]="passwordVisible ? 'text' : 'password'"
+        >
+
+          <cxp-icon-eye-password
+            suffix
+            theme="dark"
+            fill="outline"
+            size="sm"
+            [slashed]="passwordHidden"
+            (click)="togglePasswordVisibility()"
+          ></cxp-icon-eye-password>
+
+        </cxp-input-text>
+
+      </div>
+
+
+      <!-- ============================== -->
+      <!-- Authentication Error           -->
+      <!-- ============================== -->
+
+      @if (errorMessage(); as message) {
+
+        <div
+          class="login-box__error__box"
+          role="alert"
+        >
+
+          <p class="login-error-message">
+            {{ message }}
+          </p>
+
+        </div>
+
+      }
+
+
+      <!-- ============================== -->
+      <!-- Sign In Button                 -->
+      <!-- ============================== -->
+
+      <div class="login-box__button__box">
+
+        <cxp-button
+          class="button-login"
+          variant="primary"
+          size="md"
+          [disabled]="isSaving()"
+          (clicked)="signIn()"
+        >
+
+          @if (isSaving()) {
+
+            <span
+              class="loader-spinner"
+              role="status"
+              aria-label="Signing in"
+            ></span>
+
+          } @else {
+
+            <span class="button-label-signin">
+              Sign-in
+            </span>
+
+          }
+
+        </cxp-button>
+
+      </div>
+
+
+      <!-- ============================== -->
+      <!-- Account and Password Recovery  -->
+      <!-- ============================== -->
+
+      <div class="login-box__create-forget__box">
+
+        <a
+          href="#"
+          class="create-account-label"
+        >
+          Create account?
+        </a>
+
+        <a
+          routerLink="/forgot-password"
+          class="forget-password-label"
+        >
+          Forgot password?
+        </a>
+
+      </div>
+
+
+      <!-- ============================== -->
+      <!-- Terms and Privacy              -->
+      <!-- ============================== -->
+
+      <div class="login-box__agreement__box">
+
+        <p class="agreement-notes-label">
+
+          By signing in, you agree to our
+
+          <a
+            class="terms-of-service-a"
+            routerLink="/atms-terms-of-service"
+          >
+            Terms of Service
+          </a>
+
+          and
+
+          <a
+            class="privacy-policy-a"
+            routerLink="/atms-privacy-policy"
+          >
+            Privacy Policy
+          </a>.
+
+        </p>
+
+      </div>
+
+    </form>
+
+  }
+
+
+  <!-- ================================== -->
+  <!-- MFA Verification                   -->
+  <!-- ================================== -->
+
+  @else if (isMfaStage()) {
+
+    <form
+      class="login-form mfa-form"
+      [formGroup]="mfaForm"
+      (ngSubmit)="verifyMfa()"
+    >
+
+      <!-- ============================== -->
+      <!-- MFA Heading                    -->
+      <!-- ============================== -->
+
+      <div class="login-box__mfa-heading">
+
+        <h1 class="mfa-title">
+
+          Two-Factor Authentication
+
+        </h1>
+
+        <p class="mfa-description">
+
+          Enter the six-digit verification code
+          from your authenticator application.
+
+        </p>
+
+      </div>
+
+
+      <!-- ============================== -->
+      <!-- Verification Code              -->
+      <!-- ============================== -->
+
+      <div class="login-box__mfa-code__box">
+
+        <label
+          class="label-mfa-code"
+          for="mfa-code"
+        >
+
+          Verification Code
+
+        </label>
+
+        <input
+          id="mfa-code"
+          name="code"
+          class="mfa-code-input"
+          type="text"
+          inputmode="numeric"
+          autocomplete="one-time-code"
+          maxlength="6"
+          pattern="[0-9]{6}"
+          placeholder="000000"
+          formControlName="code"
+          [readOnly]="isSaving()"
+          [attr.aria-invalid]="
+            mfaForm.controls.code.invalid &&
+            mfaForm.controls.code.touched
+              ? 'true'
+              : null
+          "
+        />
+
+      </div>
+
+
+      <!-- ============================== -->
+      <!-- MFA Error                      -->
+      <!-- ============================== -->
+
+      @if (errorMessage(); as message) {
+
+        <div
+          class="login-box__error__box"
+          role="alert"
+        >
+
+          <p class="login-error-message">
+
+            {{ message }}
+
+          </p>
+
+        </div>
+
+      }
+
+
+      <!-- ============================== -->
+      <!-- Verify Button                  -->
+      <!-- ============================== -->
+
+      <div class="login-box__button__box">
+
+        <cxp-button
+          class="button-login"
+          variant="primary"
+          size="md"
+          [disabled]="isSaving() || mfaForm.invalid"
+          (clicked)="verifyMfa()"
+        >
+
+          @if (isSaving()) {
+
+            <span
+              class="loader-spinner"
+              role="status"
+              aria-label="Verifying authentication code"
+            ></span>
+
+          } @else {
+
+            <span class="button-label-signin">
+
+              Verify and Sign-in
+
+            </span>
+
+          }
+
+        </cxp-button>
+
+      </div>
+
+
+      <!-- ============================== -->
+      <!-- Back to Sign In                -->
+      <!-- ============================== -->
+
+      <div class="login-box__mfa-back__box">
+
+        <button
+          type="button"
+          class="mfa-back-button"
+          [disabled]="isSaving()"
+          (click)="backToSignIn()"
+        >
+
+          Back to Sign-in
+
+        </button>
+
+      </div>
+
+    </form>
+
+  }
+
+</main>

@@ -1,0 +1,160 @@
+/* ========================================
+   Host
+   ======================================== */
+
+:host {
+  display: block;
+
+  width: 100%;
+  min-width: 0;
+
+  font-family: var(--font-family);
+  font-size: var(--font-size-body);
+  font-weight: var(--font-weight-body);
+  line-height: var(--line-height-normal);
+}
+
+
+/* ========================================
+   Summary Layout
+   ======================================== */
+
+.user-accounts-summary {
+  display: grid;
+
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+
+  gap: .75rem;
+}
+
+
+/* ========================================
+   Summary Card
+   ======================================== */
+
+.summary-card {
+  display: flex;
+  flex-direction: column;
+
+  justify-content: center;
+
+  gap: .5rem;
+
+  min-width: 0;
+  min-height: 110px;
+
+  padding: 1rem;
+
+  box-sizing: border-box;
+
+  background: var(--surface-primary, transparent);
+
+  border: 1px solid var(--border-default, currentColor);
+  border-radius: 0;
+}
+
+
+/* ========================================
+   Card Label
+   ======================================== */
+
+.summary-card__label {
+  font-size: var(--font-size-metric-label);
+  font-weight: var(--font-weight-normal);
+  line-height: var(--line-height-compact);
+
+  color: var(--text-secondary, inherit);
+}
+
+
+/* ========================================
+   Card Value
+   ======================================== */
+
+.summary-card__value {
+  font-size: var(--font-size-metric-value);
+  font-weight: var(--font-weight-semibold);
+  line-height: var(--line-height-tight);
+
+  font-variant-numeric: tabular-nums;
+
+  overflow-wrap: anywhere;
+
+  color: var(--text-primary, inherit);
+}
+
+
+/* ========================================
+   Card Description
+   ======================================== */
+
+.summary-card__description {
+  font-size: var(--font-size-caption);
+  font-weight: var(--font-weight-normal);
+  line-height: var(--line-height-compact);
+
+  color: var(--text-tertiary, inherit);
+}
+
+
+/* ========================================
+   Loading Placeholder
+   ======================================== */
+
+.summary-card__placeholder {
+  opacity: .4;
+
+  animation: summary-loading 1.2s ease-in-out infinite;
+}
+
+@keyframes summary-loading {
+
+  0%,
+  100% {
+    opacity: .35;
+  }
+
+  50% {
+    opacity: .8;
+  }
+
+}
+
+
+/* ========================================
+   Tablet Layout
+   ======================================== */
+
+@media (max-width: 1100px) {
+
+  .user-accounts-summary {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+}
+
+
+/* ========================================
+   Mobile Layout
+   ======================================== */
+
+@media (max-width: 480px) {
+
+  .user-accounts-summary {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+}
+
+
+/* ========================================
+   Reduced Motion
+   ======================================== */
+
+@media (prefers-reduced-motion: reduce) {
+
+  .summary-card__placeholder {
+    animation: none;
+  }
+
+}

@@ -1,10 +1,39 @@
-import { Component } from '@angular/core';
+import {
+  Component,
+  DestroyRef,
+  inject,
+  signal,
+} from '@angular/core';
+
+import {
+  HttpErrorResponse,
+} from '@angular/common/http';
+
+import {
+  takeUntilDestroyed,
+} from '@angular/core/rxjs-interop';
+
+import {
+  finalize,
+} from 'rxjs';
+
+
+// ========================================
+// CyberXP IAM
+// ========================================
+
+import {
+  AuthenticationService,
+  AuthenticationState,
+} from 'cyberxp-iam';
+
 
 // ========================================
 // CyberXP UI Components
 // ========================================
 
 import {
+
   // Layout
   CxpLayoutMain,
   CxpMenuSidebarItem,
@@ -18,53 +47,12 @@ import {
   CxpIconMyAccount,
   CxpIconMySecurity,
 
-  // Administrative Main Menu Icons
-  CxpIconAccounts,
-  CxpIconAuthentication,
-  CxpIconAuthorization,
-  CxpIconAccessManagement,
-  CxpIconApplications,
-  CxpIconAuditLogs,
-  CxpIconPlatformAdministration,
-
-  // Accounts Submenu Icons
-  CxpIconUserAccounts,
-  CxpIconCreateAccount,
-  CxpIconAccountHistory,
-
-  // Authentication Submenu Icons
-  CxpIconActiveSessions,
-  CxpIconAuthenticationLogs,
-  CxpIconMfaManagement,
-
-  // Authorization Submenu Icons
-  CxpIconRoles,
-  CxpIconPermissions,
-  CxpIconUserRoles,
-
-  // Access Management Submenu Icons
-  CxpIconApplicationAccess,
-  CxpIconCompanyAccess,
-  CxpIconEffectiveAccess,
-
-  // Applications Submenu Icons
-  CxpIconApplicationRegistry,
-  CxpIconApplicationModules,
-
-  // Audit Logs Submenu Icons
-  CxpIconAdministrativeLogs,
-  CxpIconSecurityEvents,
-
-  // Platform Administration Submenu Icons
-  CxpIconAdministrators,
-  CxpIconSecurityPolicies,
-  CxpIconPlatformConfiguration,
-
   // Footer Icons
   CxpIconSettingsNav,
   CxpIconLogoutNav,
 
 } from 'cyberxp-ui';
+
 
 // ========================================
 // Header Components
@@ -78,16 +66,19 @@ import {
   HeaderUserIcon,
 } from './components/header-user-icon/header-user-icon';
 
+
 // ========================================
 // Main Layout Component
 // ========================================
 
 @Component({
+
   selector: 'app-main-layout',
 
   standalone: true,
 
   imports: [
+
     // Layout
     CxpLayoutMain,
     CxpMenuSidebarItem,
@@ -103,58 +94,32 @@ import {
     CxpIconMyAccount,
     CxpIconMySecurity,
 
-    // Administrative Main Menu
-    CxpIconAccounts,
-    CxpIconAuthentication,
-    CxpIconAuthorization,
-    CxpIconAccessManagement,
-    CxpIconApplications,
-    CxpIconAuditLogs,
-    CxpIconPlatformAdministration,
-
-    // Accounts
-    CxpIconUserAccounts,
-    CxpIconCreateAccount,
-    CxpIconAccountHistory,
-
-    // Authentication
-    CxpIconActiveSessions,
-    CxpIconAuthenticationLogs,
-    CxpIconMfaManagement,
-
-    // Authorization
-    CxpIconRoles,
-    CxpIconPermissions,
-    CxpIconUserRoles,
-
-    // Access Management
-    CxpIconApplicationAccess,
-    CxpIconCompanyAccess,
-    CxpIconEffectiveAccess,
-
-    // Applications
-    CxpIconApplicationRegistry,
-    CxpIconApplicationModules,
-
-    // Audit Logs
-    CxpIconAdministrativeLogs,
-    CxpIconSecurityEvents,
-
-    // Platform Administration
-    CxpIconAdministrators,
-    CxpIconSecurityPolicies,
-    CxpIconPlatformConfiguration,
-
     // Footer
     CxpIconSettingsNav,
     CxpIconLogoutNav,
+
   ],
 
   templateUrl: './main-layout.html',
 
   styleUrl: './main-layout.css',
+
 })
 export class MainLayout {
+
+  // ======================================
+  // Dependencies
+  // ======================================
+
+  private readonly destroyRef =
+    inject(DestroyRef);
+
+  private readonly authenticationService =
+    inject(AuthenticationService);
+
+  private readonly authenticationState =
+    inject(AuthenticationState);
+
 
   // ======================================
   // Sidebar Configuration
@@ -163,5 +128,191 @@ export class MainLayout {
   sidebarOpen = false;
 
   sidebarWidth = 260;
+
+
+  // ======================================
+  // Logout State
+  // ======================================
+
+  readonly isLoggingOut =
+    signal(false);
+
+  readonly logoutError =
+    signal<string | null>(null);
+
+
+  // ======================================
+  // Logout
+  // ======================================
+
+  logout(): void {
+
+    // ====================================
+    // Prevent Duplicate Requests
+    // ====================================
+
+    if (this.isLoggingOut()) {
+
+      return;
+
+    }
+
+    const sessionGuid =
+      this.authenticationState.sessionGuid();
+
+    if (!sessionGuid) {
+
+      return;
+
+    }
+
+    this.logoutError.set(null);
+
+    this.isLoggingOut.set(true);
+
+
+    // ====================================
+    // Execute Backend Logout
+    // ====================================
+
+    this.authenticationService
+      .logout()
+      .pipe(
+
+        takeUntilDestroyed(
+          this.destroyRef,
+        ),
+
+        finalize(() => {
+
+          this.isLoggingOut.set(false);
+
+        }),
+
+      )
+      .subscribe({
+
+        next: () => {
+
+          this.sidebarOpen = false;
+
+          // AuthenticationService clears
+          // the authentication state.
+          //
+          // AuthenticationRedirectService
+          // handles login redirection.
+
+        },
+
+        error: (error: unknown) => {
+
+          this.handleLogoutError(
+
+            error,
+
+            sessionGuid,
+
+          );
+
+        },
+
+      });
+
+  }
+
+
+  // ======================================
+  // Handle Logout Error
+  // ======================================
+
+  private handleLogoutError(
+
+    error: unknown,
+
+    sessionGuid: string,
+
+  ): void {
+
+    // ====================================
+    // Ignore Stale Session Responses
+    // ====================================
+
+    if (
+
+      this.authenticationState.sessionGuid() !==
+        sessionGuid
+
+    ) {
+
+      return;
+
+    }
+
+    if (error instanceof HttpErrorResponse) {
+
+      // ==================================
+      // Session Already Invalid
+      // ==================================
+
+      if (error.status === 401) {
+
+        this.sidebarOpen = false;
+
+        this.authenticationState.clear();
+
+        return;
+
+      }
+
+
+      // ==================================
+      // Connection Failure
+      // ==================================
+
+      if (error.status === 0) {
+
+        this.logoutError.set(
+
+          'Unable to connect to the authentication ' +
+
+          'server. Please try again.',
+
+        );
+
+        return;
+
+      }
+
+
+      // ==================================
+      // Request Denied
+      // ==================================
+
+      if (error.status === 403) {
+
+        this.logoutError.set(
+
+          'The logout request was denied.',
+
+        );
+
+        return;
+
+      }
+
+    }
+
+
+    // ====================================
+    // Unexpected Logout Failure
+    // ====================================
+
+    this.logoutError.set(
+
+      'Unable to complete logout. Please try again.',
+
+    );
+
+  }
 
 }

@@ -1,0 +1,558 @@
+/* ========================================
+   Host
+   ======================================== */
+
+:host {
+  display: block;
+
+  width: 100%;
+  min-width: 0;
+
+  color: var(--color-app-text);
+}
+
+/* ========================================
+   Page
+   ======================================== */
+
+.page {
+  display: flex;
+  flex-direction: column;
+
+  gap: 0.75rem;
+
+  padding: 1rem;
+
+  width: 100%;
+  min-width: 0;
+
+  box-sizing: border-box;
+}
+
+/* ========================================
+   Page Heading
+   ======================================== */
+
+.page-heading {
+  display: flex;
+  align-items: center;
+
+  gap: var(--space-02);
+
+  width: 100%;
+
+  padding-bottom: var(--space-03);
+
+  border-bottom: 1px solid
+    var(--color-default-border);
+
+  color: var(--color-text-primary);
+}
+
+.page-heading h1 {
+  margin: 0;
+
+  font-size: var(--font-size-xl);
+  font-weight: 500;
+}
+
+/* ========================================
+   Registration Header
+   ======================================== */
+
+.registration-header {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+
+  gap: 0.75rem 2rem;
+
+  padding: 0.5rem 0;
+}
+
+.registration-reference {
+  font-size: var(--font-size-lg);
+  font-weight: 400;
+
+  font-variant-numeric: tabular-nums;
+
+  color: var(--color-text-primary);
+}
+
+/* ========================================
+   Registration Workspace
+   ======================================== */
+
+.registration-workspace {
+  display: flex;
+  flex-direction: column;
+
+  gap: 0;
+
+  width: 100%;
+  min-width: 0;
+
+  container-type: inline-size;
+}
+
+/* ========================================
+   Tabs
+   ======================================== */
+
+.tabs {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+
+  gap: 4px;
+
+  margin: 0;
+  padding: 0;
+}
+
+.tab {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+
+  height: 36px;
+
+  padding: 0 16px;
+
+  border: none;
+
+  border-radius: var(--border-radius-panel);
+
+  background: transparent;
+
+  color: var(--color-text-secondary);
+
+  font-family: inherit;
+  font-size: var(--font-size-sm);
+  font-weight: 400;
+
+  white-space: nowrap;
+
+  cursor: pointer;
+
+  box-sizing: border-box;
+}
+
+.tab:hover {
+  background: color-mix(
+    in srgb,
+    var(--color-text-primary) 6%,
+    transparent
+  );
+
+  color: var(--color-text-primary);
+}
+
+.tab--selected,
+.tab--selected:hover {
+  background: color-mix(
+    in srgb,
+    var(--color-text-primary) 10%,
+    transparent
+  );
+
+  color: var(--color-text-primary);
+}
+
+.tab:focus-visible {
+  outline: 1px solid
+    var(--color-accent-border);
+
+  outline-offset: -2px;
+}
+
+.tab:disabled {
+  opacity: 0.5;
+
+  cursor: default;
+}
+
+/* ========================================
+   Unified Record Panel
+   ======================================== */
+
+.record-panel {
+  display: block;
+
+  width: 100%;
+  min-width: 0;
+
+  margin: 0;
+  padding: 0;
+
+  border: 1px solid
+    var(--color-default-border);
+
+  border-radius: var(--border-radius-panel);
+
+  background: transparent;
+
+  box-sizing: border-box;
+}
+
+/* ========================================
+   Tab Content
+   ======================================== */
+
+.overview,
+.verification,
+.history {
+  display: flex;
+  flex-direction: column;
+
+  gap: 0;
+
+  width: 100%;
+  min-width: 0;
+}
+
+/* ========================================
+   Record Section
+   ======================================== */
+
+.record-section {
+  display: flex;
+  flex-direction: column;
+
+  gap: 12px;
+
+  padding: 16px;
+
+  min-width: 0;
+
+  box-sizing: border-box;
+}
+
+.record-section + .record-section,
+.record-section + .table-section,
+.table-section + .record-section {
+  border-top: 1px solid
+    var(
+      --color-table-cell-border,
+      var(--color-default-border)
+    );
+}
+
+/* ========================================
+   Section Heading
+   ======================================== */
+
+.record-section h2,
+.table-section h2 {
+  margin: 0;
+
+  font-size: var(--font-size-md);
+  font-weight: 500;
+
+  color: var(--color-text-primary);
+}
+
+/* ========================================
+   Record Grid
+   ======================================== */
+
+.record-grid {
+  display: grid;
+
+  grid-template-columns:
+    repeat(3, minmax(0, 1fr));
+
+  column-gap: 24px;
+  row-gap: 12px;
+}
+
+/* ========================================
+   Record Field
+   ======================================== */
+
+.record-field {
+  display: flex;
+  flex-direction: column;
+
+  gap: 4px;
+
+  min-width: 0;
+}
+
+/* ========================================
+   Field Label
+   ======================================== */
+
+.field-label {
+  font-size: var(--font-size-caption);
+  font-weight: 400;
+
+  color: var(--color-text-secondary);
+}
+
+/* ========================================
+   Field Value
+   ======================================== */
+
+.field-value {
+  font-size: var(--font-size-sm);
+  font-weight: var(--font-weight-light);
+
+  color: var(--color-text-primary);
+
+  overflow-wrap: anywhere;
+}
+
+/* ========================================
+   Subscription Entitlements
+   ======================================== */
+
+.entitlements {
+  display: grid;
+
+  grid-template-columns:
+    repeat(4, minmax(0, 1fr));
+
+  gap: 12px;
+
+  padding: 8px 12px;
+
+  background: color-mix(
+    in srgb,
+    var(--color-text-primary) 4%,
+    transparent
+  );
+
+  border-radius: var(--border-radius-panel);
+}
+
+.entitlement-value {
+  font-size: var(--font-size-lg);
+  font-weight: var(--font-weight-light);
+
+  font-variant-numeric: tabular-nums;
+
+  color: var(--color-text-primary);
+}
+
+/* ========================================
+   Verification Summary
+   ======================================== */
+
+.verification-summary {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+
+  gap: 8px;
+}
+
+.verification-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+
+  gap: 8px;
+
+  width: 130px;
+  height: 44px;
+
+  padding: 0 12px;
+
+  font-size: var(--font-size-sm);
+  font-weight: var(--font-weight-light);
+
+  background: color-mix(
+    in srgb,
+    var(--color-text-primary) 4%,
+    transparent
+  );
+
+  border-radius: var(--border-radius-panel);
+
+  box-sizing: border-box;
+}
+
+.summary-value {
+  font-size: var(--font-size-lg);
+  font-weight: var(--font-weight-light);
+
+  font-variant-numeric: tabular-nums;
+}
+
+/* ========================================
+   Verification Progress
+   ======================================== */
+
+.verification-progress {
+  width: 100%;
+  height: 4px;
+
+  background: color-mix(
+    in srgb,
+    var(--color-text-primary) 10%,
+    transparent
+  );
+}
+
+/* ========================================
+   Table Section
+   ======================================== */
+
+.table-section {
+  display: flex;
+  flex-direction: column;
+
+  gap: 0;
+
+  width: 100%;
+  min-width: 0;
+}
+
+.table-section h2 {
+  padding: 12px 16px;
+}
+
+/* ========================================
+   Table Wrapper
+   ======================================== */
+
+.table-wrapper {
+  width: 100%;
+  min-width: 0;
+
+  overflow-x: auto;
+}
+
+/* ========================================
+   Record Table
+   ======================================== */
+
+.record-table {
+  width: 100%;
+
+  margin: 0;
+
+  border: none;
+
+  border-collapse: collapse;
+  border-spacing: 0;
+
+  text-align: left;
+
+  color: var(--color-text-primary);
+}
+
+/* ========================================
+   Table Header
+   ======================================== */
+
+.record-table thead {
+  background: color-mix(
+    in srgb,
+    var(--color-text-primary) 6%,
+    transparent
+  );
+}
+
+.record-table th {
+  padding: 4px 12px;
+
+  font-size: var(--font-size-md);
+  font-weight: 500;
+
+  text-align: left;
+
+  white-space: nowrap;
+
+  border-top: 1px solid
+    var(
+      --color-table-header-border,
+      var(--color-default-border)
+    );
+
+  border-bottom: 1px solid
+    var(
+      --color-table-header-border,
+      var(--color-default-border)
+    );
+}
+
+/* ========================================
+   Table Cells
+   ======================================== */
+
+.record-table td {
+  padding: 8px 12px;
+
+  font-size: var(--font-size-sm);
+  font-weight: var(--font-weight-light);
+
+  vertical-align: middle;
+}
+
+.record-table tbody tr:not(:last-child) td {
+  border-bottom: 1px solid
+    var(
+      --color-table-cell-border,
+      var(--color-default-border)
+    );
+}
+
+/* ========================================
+   Empty State
+   ======================================== */
+
+.record-table td.empty-state {
+  padding: 32px 16px;
+
+  text-align: center;
+
+  color: var(--color-text-secondary);
+}
+
+/* ========================================
+   Footer Actions
+   ======================================== */
+
+.page-actions {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  flex-wrap: wrap;
+
+  gap: 8px;
+
+  width: 100%;
+}
+
+.page-actions cxp-button {
+  --cxp-button-width: auto;
+}
+
+/* ========================================
+   Responsive Layout
+   ======================================== */
+
+@container (max-width: 1000px) {
+
+  .record-grid {
+    grid-template-columns:
+      repeat(2, minmax(0, 1fr));
+  }
+
+}
+
+@container (max-width: 600px) {
+
+  .record-grid {
+    grid-template-columns:
+      minmax(0, 1fr);
+  }
+
+  .entitlements {
+    grid-template-columns:
+      repeat(2, minmax(0, 1fr));
+  }
+
+}

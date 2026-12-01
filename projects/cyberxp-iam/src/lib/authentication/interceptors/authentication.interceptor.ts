@@ -3,8 +3,18 @@ import {
 } from '@angular/core';
 
 import {
+  DOCUMENT,
+} from '@angular/common';
+
+import {
+  HttpErrorResponse,
   HttpInterceptorFn,
 } from '@angular/common/http';
+
+import {
+  catchError,
+  throwError,
+} from 'rxjs';
 
 // ========================================
 // Configuration
@@ -13,6 +23,14 @@ import {
 import {
   IAM_CONFIG,
 } from '../../configuration/iam-config.token';
+
+// ========================================
+// Authentication State
+// ========================================
+
+import {
+  AuthenticationState,
+} from '../state/authentication.state';
 
 // ========================================
 // Authentication Interceptor
@@ -25,7 +43,14 @@ export const authenticationInterceptor: HttpInterceptorFn =
     // Dependencies
     // ====================================
 
-    const config = inject(IAM_CONFIG);
+    const config =
+      inject(IAM_CONFIG);
+
+    const document =
+      inject(DOCUMENT);
+
+    const authenticationState =
+      inject(AuthenticationState);
 
     // ====================================
     // Validate API Destination
@@ -53,10 +78,21 @@ export const authenticationInterceptor: HttpInterceptorFn =
         )
       );
 
+    // ====================================
+    // Ignore External Requests
+    // ====================================
+
     if (!isCyberXpApiRequest) {
 
       return next(request);
     }
+
+    // ====================================
+    // Capture Current Session Identity
+    // ====================================
+
+    const requestSessionGuid =
+      authenticationState.sessionGuid();
 
     // ====================================
     // Determine HTTP Request Method
@@ -69,6 +105,29 @@ export const authenticationInterceptor: HttpInterceptorFn =
       method === 'GET' ||
       method === 'HEAD' ||
       method === 'OPTIONS';
+
+    // ====================================
+    // Resolve API Relative Path
+    // ====================================
+
+    const relativePath =
+      requestUrl.pathname
+        .slice(apiBasePath.length)
+        .replace(/\/+$/, '')
+        .toLowerCase();
+
+    // ====================================
+    // Authentication Endpoints
+    // ====================================
+
+    const browserAuthenticationPath =
+      '/api/v1/iam/browser';
+
+    const isBrowserAuthenticationRequest =
+      relativePath === browserAuthenticationPath ||
+      relativePath.startsWith(
+        `${browserAuthenticationPath}/`
+      );
 
     // ====================================
     // Prepare Browser Authentication
@@ -104,5 +163,63 @@ export const authenticationInterceptor: HttpInterceptorFn =
     // Forward Request
     // ====================================
 
-    return next(authenticatedRequest);
+    return next(authenticatedRequest)
+      .pipe(
+
+        catchError((error: unknown) => {
+
+          // ==============================
+          // Handle Unauthorized Response
+          // ==============================
+
+          if (
+            error instanceof HttpErrorResponse &&
+            error.status === 401
+          ) {
+
+            // ============================
+            // Authentication Endpoints
+            // ============================
+
+            // AuthenticationService and
+            // SessionService are responsible
+            // for their own endpoint failures.
+
+            if (!isBrowserAuthenticationRequest) {
+
+              // ==========================
+              // Validate Session Identity
+              // ==========================
+
+              const currentSessionGuid =
+                authenticationState
+                  .sessionGuid();
+
+              const isCurrentSession =
+                requestSessionGuid !== null &&
+                currentSessionGuid ===
+                  requestSessionGuid;
+
+              // ==========================
+              // Invalidate Authentication
+              // ==========================
+
+              if (
+                isCurrentSession &&
+                authenticationState
+                  .isAuthenticated()
+              ) {
+
+                authenticationState.clear();
+              }
+            }
+          }
+
+          // ==============================
+          // Preserve Original HTTP Error
+          // ==============================
+
+          return throwError(() => error);
+        })
+      );
   };

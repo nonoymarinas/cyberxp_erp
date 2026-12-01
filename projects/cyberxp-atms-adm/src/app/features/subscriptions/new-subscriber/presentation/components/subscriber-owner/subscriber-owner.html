@@ -1,0 +1,434 @@
+<section class="panel">
+
+  <!-- ================================== -->
+  <!-- Panel Heading                      -->
+  <!-- ================================== -->
+
+  <header class="panel-heading">
+
+    <h2>Subscription Owner</h2>
+
+  </header>
+
+  <!-- ================================== -->
+  <!-- Owner Form                         -->
+  <!-- ================================== -->
+
+  <section
+    class="owner-form"
+    aria-label="Subscription owner"
+  >
+
+    <!-- ================================ -->
+    <!-- Owner Selection                  -->
+    <!-- ================================ -->
+
+    <div class="field">
+
+      <cxp-label-field
+        text="Subscription Owner"
+        size="md"
+        required
+      />
+
+      <cxp-input-select
+
+        name="ownerType"
+
+        size="sm"
+
+        [required]="true"
+
+        [options]="ownerOptions"
+
+        [value]="selectedOwnerType()"
+
+        (valueChange)="
+          updateOwnerType($event)
+        "
+
+      />
+
+    </div>
+
+    <!-- ================================ -->
+    <!-- Same as Representative           -->
+    <!-- ================================ -->
+
+    @if (state.owner().isRepresentative) {
+
+      <div class="field">
+
+        <cxp-label-field
+          text="Owner Full Name"
+          size="md"
+        />
+
+        <cxp-input-text
+
+          name="ownerFullName"
+
+          type="text"
+
+          size="sm"
+
+          [readonly]="true"
+
+          [value]="representativeName()"
+
+        />
+
+      </div>
+
+    } @else {
+
+      <!-- ============================== -->
+      <!-- First Name                     -->
+      <!-- ============================== -->
+
+      <div class="field">
+
+        <cxp-label-field
+          text="First Name"
+          size="md"
+          required
+        />
+
+        <cxp-input-text
+
+          name="ownerFirstName"
+
+          type="text"
+
+          size="sm"
+
+          placeholder="Enter first name"
+
+          [required]="true"
+
+          [value]="state.owner().firstName"
+
+          [invalid]="
+            state.owner().firstName.length > 100
+          "
+
+          (valueChange)="
+            update('firstName', $event)
+          "
+
+        />
+
+      </div>
+
+      <!-- ============================== -->
+      <!-- Middle Name                    -->
+      <!-- ============================== -->
+
+      <div class="field">
+
+        <cxp-label-field
+          text="Middle Name"
+          size="md"
+        />
+
+        <cxp-input-text
+
+          name="ownerMiddleName"
+
+          type="text"
+
+          size="sm"
+
+          placeholder="Enter middle name"
+
+          [value]="state.owner().middleName"
+
+          [invalid]="
+            state.owner().middleName.length > 100
+          "
+
+          (valueChange)="
+            update('middleName', $event)
+          "
+
+        />
+
+      </div>
+
+      <!-- ============================== -->
+      <!-- Last Name                      -->
+      <!-- ============================== -->
+
+      <div class="field">
+
+        <cxp-label-field
+          text="Last Name"
+          size="md"
+          required
+        />
+
+        <cxp-input-text
+
+          name="ownerLastName"
+
+          type="text"
+
+          size="sm"
+
+          placeholder="Enter last name"
+
+          [required]="true"
+
+          [value]="state.owner().lastName"
+
+          [invalid]="
+            state.owner().lastName.length > 100
+          "
+
+          (valueChange)="
+            update('lastName', $event)
+          "
+
+        />
+
+      </div>
+
+      <!-- ============================== -->
+      <!-- Suffix                         -->
+      <!-- ============================== -->
+
+      <div class="field">
+
+        <cxp-label-field
+          text="Suffix"
+          size="md"
+        />
+
+        <cxp-input-select
+
+          name="ownerSuffix"
+
+          size="sm"
+
+          placeholder="Select suffix"
+
+          [options]="suffixOptions()"
+
+          [value]="
+            state.owner().suffixId ?? ''
+          "
+
+          (valueChange)="
+            updateSuffix($event)
+          "
+
+        />
+
+      </div>
+
+    }
+
+    <!-- ================================ -->
+    <!-- Email Address                    -->
+    <!-- ================================ -->
+
+    <div class="field">
+
+      <cxp-label-field
+        text="Email Address"
+        size="md"
+        required
+      />
+
+      <cxp-input-text
+
+        name="ownerEmail"
+
+        type="email"
+
+        size="sm"
+
+        placeholder="Enter owner email address"
+
+        [required]="true"
+
+        [value]="state.owner().email"
+
+        [invalid]="emailInvalid()"
+
+        (valueChange)="
+          update('email', $event)
+        "
+
+      />
+
+    </div>
+
+  </section>
+
+  <!-- ================================== -->
+  <!-- Account Activation Information     -->
+  <!-- ================================== -->
+
+  <section
+    class="activation-information"
+    aria-label="Account activation information"
+  >
+
+    <!-- ================================ -->
+    <!-- Section Heading                  -->
+    <!-- ================================ -->
+
+    <header class="section-heading">
+
+      <cxp-icon-my-account
+        size="sm"
+      />
+
+      <h3>Account Activation</h3>
+
+    </header>
+
+    <!-- ================================ -->
+    <!-- Subscription Owner Details       -->
+    <!-- ================================ -->
+
+    <dl class="summary-fields">
+
+      <div class="summary-row">
+
+        <dt>Subscription Owner</dt>
+
+        <dd>
+
+          <cxp-display-value
+
+            size="md"
+
+            [value]="ownerFullName()"
+
+          />
+
+        </dd>
+
+      </div>
+
+      <div class="summary-row">
+
+        <dt>Email Address</dt>
+
+        <dd>
+
+          <cxp-display-value
+
+            size="md"
+
+            [value]="ownerEmail()"
+
+          />
+
+        </dd>
+
+      </div>
+
+    </dl>
+
+    <!-- ================================ -->
+    <!-- Account Activation Statements    -->
+    <!-- ================================ -->
+
+    <ul class="activation-items">
+
+      <!-- Subscription Ownership -->
+
+      <li>
+
+        <span>
+
+          {{ ownerFullName() || 'The designated owner' }}
+          will become the Subscription Owner
+          and authorized account holder upon
+          successful activation.
+
+        </span>
+
+      </li>
+
+      <!-- Activation Invitation -->
+
+      <li>
+
+        <span>
+
+          The account activation invitation
+          will be sent to
+          {{ ownerEmail() || 'the registered email address' }}
+          when invitation delivery is available.
+
+        </span>
+
+      </li>
+
+      <!-- Email Verification -->
+
+      <li>
+
+        <span>
+
+          The Subscription Owner must verify
+          the registered email address and
+          complete the account activation
+          process.
+
+        </span>
+
+      </li>
+
+      <!-- New Account Holder -->
+
+      <li>
+
+        <span>
+
+          New account holders must securely
+          establish their own password.
+
+        </span>
+
+      </li>
+
+      <!-- Existing Account Holder -->
+
+      <li>
+
+        <span>
+
+          Existing account holders must
+          authenticate using their
+          existing account.
+
+        </span>
+
+      </li>
+
+      <!-- Subscription Administration -->
+
+      <li>
+
+        <span>
+
+          Upon successful activation,
+          the Subscription Owner will be
+          authorized to manage the subscription
+          and its administrative settings,
+          subject to assigned permissions.
+
+        </span>
+
+      </li>
+
+    </ul>
+
+  </section>
+
+</section>

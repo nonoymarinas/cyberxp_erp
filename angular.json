@@ -1,3 +1,4 @@
+
 {
   "$schema": "./node_modules/@angular/cli/lib/config/schema.json",
   "version": 1,
@@ -25,7 +26,9 @@
             "tsConfig": "tsconfig.app.json",
             "inlineStyleLanguage": "css",
             "stylePreprocessorOptions": {
-              "includePaths": ["src/styles"]
+              "includePaths": [
+                "src/styles"
+              ]
             },
             "assets": [
               {
@@ -38,7 +41,9 @@
                 "output": "assets"
               }
             ],
-            "styles": ["src/styles.css"]
+            "styles": [
+              "src/styles.css"
+            ]
           },
           "configurations": {
             "production": {
@@ -182,12 +187,20 @@
         },
         "serve": {
           "builder": "@angular/build:dev-server",
+          "options": {
+            "host": "localhost",
+            "port": 4200,
+            "open": true
+          },
           "configurations": {
             "production": {
               "buildTarget": "cyberxp-atms:build:production"
             },
             "development": {
-              "buildTarget": "cyberxp-atms:build:development"
+              "buildTarget": "cyberxp-atms:build:development",
+              "ssl": true,
+              "sslCert": ".certificates/localhost.pem",
+              "sslKey": ".certificates/localhost.key"
             }
           },
           "defaultConfiguration": "development"
@@ -209,7 +222,6 @@
           "options": {
             "browser": "projects/cyberxp-hrms/src/main.ts",
             "tsConfig": "projects/cyberxp-hrms/tsconfig.app.json",
-
             "assets": [
               {
                 "glob": "**/*",
@@ -221,7 +233,9 @@
                 "output": "/assets"
               }
             ],
-            "styles": ["projects/cyberxp-hrms/src/styles.css"]
+            "styles": [
+              "projects/cyberxp-hrms/src/styles.css"
+            ]
           },
           "configurations": {
             "production": {
@@ -293,6 +307,75 @@
           "options": {
             "tsConfig": "projects/cyberxp-iam/tsconfig.spec.json"
           }
+        }
+      }
+    },
+    "cyberxp-atms-adm": {
+      "projectType": "application",
+      "schematics": {},
+      "root": "projects/cyberxp-atms-adm",
+      "sourceRoot": "projects/cyberxp-atms-adm/src",
+      "prefix": "app",
+      "architect": {
+        "build": {
+          "builder": "@angular/build:application",
+          "options": {
+            "browser": "projects/cyberxp-atms-adm/src/main.ts",
+            "tsConfig": "projects/cyberxp-atms-adm/tsconfig.app.json",
+            "assets": [
+              {
+                "glob": "**/*",
+                "input": "projects/cyberxp-atms-adm/public"
+              }
+            ],
+            "styles": [
+              "dist/cyberxp-ui/styles/cyberxp-ui.css",
+              "projects/cyberxp-atms-adm/src/styles.css"
+            ]
+          },
+          "configurations": {
+            "production": {
+              "budgets": [
+                {
+                  "type": "initial",
+                  "maximumWarning": "500kB",
+                  "maximumError": "1MB"
+                },
+                {
+                  "type": "anyComponentStyle",
+                  "maximumWarning": "4kB",
+                  "maximumError": "8kB"
+                }
+              ],
+              "outputHashing": "all"
+            },
+            "development": {
+              "optimization": false,
+              "extractLicenses": false,
+              "sourceMap": true
+            }
+          },
+          "defaultConfiguration": "production"
+        },
+        "serve": {
+          "builder": "@angular/build:dev-server",
+          "options": {
+            "host": "localhost",
+            "port": 4205,
+            "open": true
+          },
+          "configurations": {
+            "production": {
+              "buildTarget": "cyberxp-atms-adm:build:production"
+            },
+            "development": {
+              "buildTarget": "cyberxp-atms-adm:build:development",
+              "ssl": true,
+              "sslCert": ".certificates/localhost.pem",
+              "sslKey": ".certificates/localhost.key"
+            }
+          },
+          "defaultConfiguration": "development"
         }
       }
     }

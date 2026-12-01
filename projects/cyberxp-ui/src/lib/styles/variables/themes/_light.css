@@ -102,8 +102,8 @@
   /* ========================================
        Border
        ======================================== */
-  --color-border-primary: var(--grey-300);
-  --color-border-secondary: var(--grey-200);
+  --color-border-primary: var(--grey-400);
+  --color-border-secondary: var(--grey-300);
   --color-border-subtle: var(--grey-100);
   --color-border-strong: var(--grey-500);
   --color-border-inverse: var(--grey-700);
@@ -378,7 +378,7 @@
   --color-nav-background: transparent;
   --color-nav-border: transparent;
   --color-nav-text: var(--color-text-primary);
-  --color-nav-icon: var(--color-icon-secondary);
+  --color-nav-icon: var(--color-icon-primary);
   --color-nav-hover-background: var(--color-hover-background);
   --color-nav-hover-text: var(--color-hover-text);
   --color-nav-hover-icon: var(--color-hover-icon);
@@ -738,4 +738,42 @@
   --color-nav-submenu-background: var(--color-nav-background);
   --color-nav-submenu-hover-background: var(--color-nav-hover-background);
   --color-nav-submenu-active-background: var(--color-nav-active-background);
+
+  /* ========================================
+   Accent
+   ======================================== */
+
+--color-accent-background: var(--blue-100);
+--color-accent-border: var(--blue-600);
+--color-accent-text: var(--blue-800);
+--color-accent-icon: var(--blue-700);
+
+  /* ========================================
+     Step — Inactive
+     ======================================== */
+
+  --color-step-background: var(--color-default-background);
+  --color-step-border: var(--color-default-border);
+  --color-step-text: var(--color-default-text);
+  --color-step-icon: var(--color-default-icon);
+
+  /* ========================================
+     Step — Active
+     ======================================== */
+
+  --color-step-active-background: var(--color-accent-background);
+  --color-step-active-border: var(--color-accent-border);
+  --color-step-active-text: var(--color-accent-text);
+  --color-step-active-icon: var(--color-accent-icon);
+
+  /* ========================================
+     Step — Completed
+     ======================================== */
+
+  --color-step-completed-background: var(--color-success-background);
+  --color-step-completed-border: var(--color-success-border);
+  --color-step-completed-text: var(--color-success-text);
+  --color-step-completed-icon: var(--color-success-icon);
+
+  --color-badge-border-warning: #b45309;
 }

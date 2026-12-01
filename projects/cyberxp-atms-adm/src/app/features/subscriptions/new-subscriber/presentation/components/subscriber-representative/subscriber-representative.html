@@ -1,0 +1,215 @@
+<section class="panel">
+
+  <!-- ================================== -->
+  <!-- Panel Heading                      -->
+  <!-- ================================== -->
+
+  <header class="panel-heading">
+
+    <h2>Authorized Representative</h2>
+
+  </header>
+
+  <!-- ================================== -->
+  <!-- Representative Form                -->
+  <!-- ================================== -->
+
+  <section
+    class="representative-form"
+    aria-label="Authorized representative"
+  >
+
+    <!-- ================================ -->
+    <!-- First Name                       -->
+    <!-- ================================ -->
+
+    <div class="field">
+
+      <cxp-label-field
+        text="First Name"
+        size="md"
+        required
+      />
+
+      <cxp-input-text
+
+        name="representativeFirstName"
+
+        type="text"
+
+        size="sm"
+
+        placeholder="Enter first name"
+
+        [required]="true"
+
+        [value]="
+          state.representative().firstName
+        "
+
+        [invalid]="
+          state.representative()
+            .firstName.length > 100
+        "
+
+        (valueChange)="
+          update('firstName', $event)
+        "
+
+      />
+
+    </div>
+
+    <!-- ================================ -->
+    <!-- Middle Name                      -->
+    <!-- ================================ -->
+
+    <div class="field">
+
+      <cxp-label-field
+        text="Middle Name"
+        size="md"
+      />
+
+      <cxp-input-text
+
+        name="representativeMiddleName"
+
+        type="text"
+
+        size="sm"
+
+        placeholder="Enter middle name"
+
+        [value]="
+          state.representative().middleName
+        "
+
+        [invalid]="
+          state.representative()
+            .middleName.length > 100
+        "
+
+        (valueChange)="
+          update('middleName', $event)
+        "
+
+      />
+
+    </div>
+
+    <!-- ================================ -->
+    <!-- Last Name                        -->
+    <!-- ================================ -->
+
+    <div class="field">
+
+      <cxp-label-field
+        text="Last Name"
+        size="md"
+        required
+      />
+
+      <cxp-input-text
+
+        name="representativeLastName"
+
+        type="text"
+
+        size="sm"
+
+        placeholder="Enter last name"
+
+        [required]="true"
+
+        [value]="
+          state.representative().lastName
+        "
+
+        [invalid]="
+          state.representative()
+            .lastName.length > 100
+        "
+
+        (valueChange)="
+          update('lastName', $event)
+        "
+
+      />
+
+    </div>
+
+    <!-- ================================ -->
+    <!-- Suffix                           -->
+    <!-- ================================ -->
+
+    <div class="field">
+
+      <cxp-label-field
+        text="Suffix"
+        size="md"
+      />
+
+      <cxp-input-select
+
+        name="representativeSuffix"
+
+        size="sm"
+
+        placeholder="Select suffix"
+
+        [options]="suffixOptions()"
+
+        [value]="
+          state.representative().suffixId ?? ''
+        "
+
+        (valueChange)="
+          updateSuffix($event)
+        "
+
+      />
+
+    </div>
+
+    <!-- ================================ -->
+    <!-- Designation                      -->
+    <!-- ================================ -->
+
+    <div class="field">
+
+      <cxp-label-field
+        text="Designation"
+        size="md"
+      />
+
+      <cxp-input-text
+
+        name="representativeDesignation"
+
+        type="text"
+
+        size="sm"
+
+        placeholder="Enter designation"
+
+        [value]="
+          state.representative().designation
+        "
+
+        [invalid]="
+          state.representative()
+            .designation.length > 150
+        "
+
+        (valueChange)="
+          update('designation', $event)
+        "
+
+      />
+
+    </div>
+
+  </section>
+
+</section>

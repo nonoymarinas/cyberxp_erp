@@ -1,0 +1,640 @@
+<section class="page">
+
+  <!-- ====================================
+       Page Heading
+       ==================================== -->
+
+  <header class="page-heading">
+
+    <cxp-icon-subscriber-summary size="lg" />
+
+    <h1>View Registration</h1>
+
+  </header>
+
+  <!-- ====================================
+       Registration Header
+       ==================================== -->
+
+  <section class="registration-header">
+
+    <div class="record-field">
+
+      <span class="field-label">
+        Registration Reference
+      </span>
+
+      <span class="registration-reference">
+        —
+      </span>
+
+    </div>
+
+    <div class="record-field">
+
+      <span class="field-label">
+        Date Registered
+      </span>
+
+      <span class="field-value">
+        —
+      </span>
+
+    </div>
+
+    <div class="record-field">
+
+      <span class="field-label">
+        Status
+      </span>
+
+      <span class="field-value">
+        —
+      </span>
+
+    </div>
+
+  </section>
+
+  <!-- ====================================
+       Registration Workspace
+       ==================================== -->
+
+  <section class="registration-workspace">
+
+    <!-- Tabs -->
+
+    <nav
+      class="tabs"
+      aria-label="Registration sections"
+    >
+
+      @for (tab of tabs; track tab.code) {
+
+        <button
+          type="button"
+          class="tab"
+
+          [class.tab--selected]="
+            selectedTab() === tab.code
+          "
+
+          [attr.aria-pressed]="
+            selectedTab() === tab.code
+          "
+
+          [disabled]="tab.disabled"
+
+          (click)="selectTab(tab.code)"
+        >
+
+          {{ tab.label }}
+
+        </button>
+
+      }
+
+    </nav>
+
+    <!-- ==================================
+         Unified Record Panel
+         ================================== -->
+
+    <section class="record-panel">
+
+      @switch (selectedTab()) {
+
+        <!-- ==============================
+             Overview
+             ============================== -->
+
+        @case ('OVERVIEW') {
+
+          <div class="overview">
+
+            <!-- Subscriber Information -->
+
+            <section class="record-section">
+
+              <h2>Subscriber Information</h2>
+
+              <div class="record-grid">
+
+                <div class="record-field">
+
+                  <span class="field-label">
+                    Subscriber Type
+                  </span>
+
+                  <span class="field-value">—</span>
+
+                </div>
+
+                <div class="record-field">
+
+                  <span class="field-label">
+                    Subscriber Name
+                  </span>
+
+                  <span class="field-value">—</span>
+
+                </div>
+
+                <div class="record-field">
+
+                  <span class="field-label">
+                    Subscriber Code
+                  </span>
+
+                  <span class="field-value">—</span>
+
+                </div>
+
+              </div>
+
+            </section>
+
+            <!-- Authorized Representative -->
+
+            <section class="record-section">
+
+              <h2>Authorized Representative</h2>
+
+              <div class="record-grid">
+
+                <div class="record-field">
+
+                  <span class="field-label">
+                    Last Name
+                  </span>
+
+                  <span class="field-value">—</span>
+
+                </div>
+
+                <div class="record-field">
+
+                  <span class="field-label">
+                    First Name
+                  </span>
+
+                  <span class="field-value">—</span>
+
+                </div>
+
+                <div class="record-field">
+
+                  <span class="field-label">
+                    Middle Name
+                  </span>
+
+                  <span class="field-value">—</span>
+
+                </div>
+
+                <div class="record-field">
+
+                  <span class="field-label">
+                    Suffix
+                  </span>
+
+                  <span class="field-value">—</span>
+
+                </div>
+
+                <div class="record-field">
+
+                  <span class="field-label">
+                    Designation
+                  </span>
+
+                  <span class="field-value">—</span>
+
+                </div>
+
+              </div>
+
+            </section>
+
+            <!-- Subscription Plan -->
+
+            <section class="record-section">
+
+              <h2>Subscription Plan</h2>
+
+              <div class="record-grid">
+
+                <div class="record-field">
+
+                  <span class="field-label">
+                    Plan
+                  </span>
+
+                  <span class="field-value">—</span>
+
+                </div>
+
+                <div class="record-field">
+
+                  <span class="field-label">
+                    Billing Cycle
+                  </span>
+
+                  <span class="field-value">—</span>
+
+                </div>
+
+                <div class="record-field">
+
+                  <span class="field-label">
+                    Subscription Price
+                  </span>
+
+                  <span class="field-value">—</span>
+
+                </div>
+
+              </div>
+
+              <!-- Entitlements -->
+
+              <div class="entitlements">
+
+                <div class="record-field">
+
+                  <span class="field-label">
+                    Tenants
+                  </span>
+
+                  <span class="entitlement-value">—</span>
+
+                </div>
+
+                <div class="record-field">
+
+                  <span class="field-label">
+                    Companies
+                  </span>
+
+                  <span class="entitlement-value">—</span>
+
+                </div>
+
+                <div class="record-field">
+
+                  <span class="field-label">
+                    Applications
+                  </span>
+
+                  <span class="entitlement-value">—</span>
+
+                </div>
+
+                <div class="record-field">
+
+                  <span class="field-label">
+                    Employees
+                  </span>
+
+                  <span class="entitlement-value">—</span>
+
+                </div>
+
+              </div>
+
+            </section>
+
+            <!-- Subscription Owner -->
+
+            <section class="record-section">
+
+              <h2>Subscription Owner</h2>
+
+              <div class="record-grid">
+
+                <div class="record-field">
+
+                  <span class="field-label">
+                    Full Name
+                  </span>
+
+                  <span class="field-value">—</span>
+
+                </div>
+
+                <div class="record-field">
+
+                  <span class="field-label">
+                    Email Address
+                  </span>
+
+                  <span class="field-value">—</span>
+
+                </div>
+
+                <div class="record-field">
+
+                  <span class="field-label">
+                    Same as Representative
+                  </span>
+
+                  <span class="field-value">—</span>
+
+                </div>
+
+              </div>
+
+            </section>
+
+            <!-- Registration Purpose -->
+
+            <section class="record-section">
+
+              <h2>Registration Purpose</h2>
+
+              <span class="field-value">—</span>
+
+            </section>
+
+          </div>
+
+        }
+
+        <!-- ==============================
+             Verification
+             ============================== -->
+
+        @case ('VERIFICATION') {
+
+          <div class="verification">
+
+            <section class="record-section">
+
+              <h2>Verification Summary</h2>
+
+              <div class="verification-summary">
+
+                <div class="verification-item">
+
+                  <span>Required</span>
+
+                  <span class="summary-value">—</span>
+
+                </div>
+
+                <div class="verification-item">
+
+                  <span>Completed</span>
+
+                  <span class="summary-value">—</span>
+
+                </div>
+
+                <div class="verification-item">
+
+                  <span>Pending</span>
+
+                  <span class="summary-value">—</span>
+
+                </div>
+
+                <div class="verification-item">
+
+                  <span>Failed</span>
+
+                  <span class="summary-value">—</span>
+
+                </div>
+
+              </div>
+
+              <div class="verification-progress"></div>
+
+            </section>
+
+            <!-- Verification Requirements -->
+
+            <section class="table-section">
+
+              <h2>Verification Requirements</h2>
+
+              <div class="table-wrapper">
+
+                <table class="record-table">
+
+                  <thead>
+
+                    <tr>
+
+                      <th scope="col">Requirement</th>
+
+                      <th scope="col">Status</th>
+
+                      <th scope="col">Evidence</th>
+
+                      <th scope="col">Action</th>
+
+                    </tr>
+
+                  </thead>
+
+                  <tbody>
+
+                    <tr>
+
+                      <td
+                        colspan="4"
+                        class="empty-state"
+                      >
+
+                        No verification data loaded.
+
+                      </td>
+
+                    </tr>
+
+                  </tbody>
+
+                </table>
+
+              </div>
+
+            </section>
+
+            <!-- Final Assessment -->
+
+            <section class="record-section">
+
+              <h2>Final Assessment</h2>
+
+              <div class="record-grid">
+
+                <div class="record-field">
+
+                  <span class="field-label">
+                    Verification Result
+                  </span>
+
+                  <span class="field-value">—</span>
+
+                </div>
+
+                <div class="record-field">
+
+                  <span class="field-label">
+                    Activation Eligibility
+                  </span>
+
+                  <span class="field-value">—</span>
+
+                </div>
+
+              </div>
+
+              <div class="record-field">
+
+                <span class="field-label">
+                  Assessment Remarks
+                </span>
+
+                <span class="field-value">—</span>
+
+              </div>
+
+            </section>
+
+          </div>
+
+        }
+
+        <!-- ==============================
+             History
+             ============================== -->
+
+        @case ('HISTORY') {
+
+          <div class="history">
+
+            <section class="table-section">
+
+              <h2>Registration History</h2>
+
+              <div class="table-wrapper">
+
+                <table class="record-table">
+
+                  <thead>
+
+                    <tr>
+
+                      <th scope="col">Date &amp; Time</th>
+
+                      <th scope="col">Activity</th>
+
+                      <th scope="col">Performed By</th>
+
+                      <th scope="col">Result</th>
+
+                    </tr>
+
+                  </thead>
+
+                  <tbody>
+
+                    <tr>
+
+                      <td
+                        colspan="4"
+                        class="empty-state"
+                      >
+
+                        No registration history loaded.
+
+                      </td>
+
+                    </tr>
+
+                  </tbody>
+
+                </table>
+
+              </div>
+
+            </section>
+
+          </div>
+
+        }
+
+      }
+
+    </section>
+
+  </section>
+
+  <!-- ====================================
+       Footer Actions
+       ==================================== -->
+
+  <footer class="page-actions">
+
+    <cxp-button
+      variant="secondary"
+      size="md"
+      routerLink="/app/subscriptions/subscriber-summary"
+    >
+
+      <cxp-icon-chevron-left
+        prefix
+        size="sm"
+      />
+
+      Back
+
+    </cxp-button>
+
+    @switch (selectedTab()) {
+
+      @case ('OVERVIEW') {
+
+        <cxp-button
+          variant="secondary"
+          size="md"
+          [disabled]="true"
+        >
+
+          Edit Registration
+
+        </cxp-button>
+
+      }
+
+      @case ('VERIFICATION') {
+
+        <cxp-button
+          variant="secondary"
+          size="md"
+          [disabled]="true"
+        >
+
+          Request Information
+
+        </cxp-button>
+
+        <cxp-button
+          variant="primary"
+          size="md"
+          [disabled]="true"
+        >
+
+          Approve &amp; Activate
+
+        </cxp-button>
+
+      }
+
+    }
+
+  </footer>
+
+</section>

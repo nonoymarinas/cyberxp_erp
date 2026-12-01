@@ -1,0 +1,119 @@
+/* ========================================
+   My Security Page
+   ======================================== */
+
+:host {
+  display: block;
+
+  width: 100%;
+}
+
+
+/* ========================================
+   Page Layout
+   ======================================== */
+
+.cxp-page {
+  min-height: calc(
+    100vh
+    - var(--header-height)
+    - var(--footer-height)
+  );
+
+  box-sizing: border-box;
+
+  font-family: var(--font-family);
+  font-size: var(--font-size-body);
+  font-weight: var(--font-weight-body);
+  line-height: var(--line-height-normal);
+}
+
+
+/* ========================================
+   Page Title
+   ======================================== */
+
+.cxp-page
+> .cxp-section
+> .cxp-section__header
+> .cxp-section__title {
+  font-size: var(--font-size-page-title);
+  font-weight: var(--font-weight-page-title);
+  line-height: var(--line-height-tight);
+}
+
+
+/* ========================================
+   Security Sections
+   ======================================== */
+
+.security-section {
+  margin-bottom: 3rem;
+}
+
+
+/* ========================================
+   Security Section Header
+   ======================================== */
+
+.security-section__header {
+  display: flex;
+
+  flex-direction: column;
+
+  gap: .5rem;
+
+  margin-bottom: 1rem;
+}
+
+
+/* ========================================
+   Security Section Title
+   ======================================== */
+
+.security-section__header .cxp-title {
+  font-size: var(--font-size-section-title);
+  font-weight: var(--font-weight-section-title);
+  line-height: var(--line-height-tight);
+}
+
+
+/* ========================================
+   Security Section Description
+   ======================================== */
+
+.security-section__header > .cxp-label {
+  font-size: var(--font-size-description);
+  font-weight: var(--font-weight-normal);
+  line-height: var(--line-height-normal);
+}
+
+
+/* ========================================
+   Title Icon
+   ======================================== */
+
+.title-icon-box {
+  display: grid;
+
+  grid-template-columns: auto 1fr;
+
+  align-items: center;
+
+  gap: 1rem;
+}
+
+
+/* ========================================
+   Security Section Placeholder
+   ======================================== */
+
+.security-section__placeholder {
+  padding: 1rem 0;
+
+  font-size: var(--font-size-description);
+  font-weight: var(--font-weight-normal);
+  line-height: var(--line-height-normal);
+
+  color: var(--color-text-secondary);
+}

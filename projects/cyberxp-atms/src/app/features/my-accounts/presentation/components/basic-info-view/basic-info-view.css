@@ -1,0 +1,146 @@
+/* ========================================
+   Basic Information View
+   ======================================== */
+
+:host {
+  display: block;
+
+  width: 100%;
+
+  font-family: var(--font-family);
+  font-size: var(--font-size-body);
+  font-weight: var(--font-weight-body);
+  line-height: var(--line-height-normal);
+}
+
+
+/* ========================================
+   Basic Information Layout
+   ======================================== */
+
+.section-box_basic_info {
+  display: grid;
+
+  grid-template-columns: auto minmax(0, 1fr);
+
+  gap: 1rem;
+}
+
+
+/* ========================================
+   Profile Image
+   ======================================== */
+
+.section-img-box {
+  display: flex;
+
+  align-items: center;
+  justify-content: center;
+
+  width: max-content;
+  height: max-content;
+
+  padding: 1.5rem;
+
+  border: 1px solid var(--color-border-primary);
+}
+
+
+/* ========================================
+   Personal Information
+   ======================================== */
+
+.section-box__person_info {
+  display: flex;
+
+  flex-direction: column;
+
+  gap: 10px;
+
+  padding-left: 1rem;
+}
+
+
+/* ========================================
+   Personal Information Item
+   ======================================== */
+
+.section-box-item_person_info {
+  display: grid;
+
+  grid-template-columns: 120px minmax(0, 1fr);
+
+  gap: 10px;
+
+  padding-bottom: .5rem;
+
+  border-bottom: 1px solid var(--color-border-secondary);
+}
+
+
+/* ========================================
+   Field Label
+   ======================================== */
+
+.section-label {
+  font-size: var(--font-size-label);
+  font-weight: var(--font-weight-label);
+  line-height: var(--line-height-normal);
+}
+
+
+/* ========================================
+   Field Value
+   ======================================== */
+
+.section-value {
+  font-size: var(--font-size-field-value);
+  font-weight: var(--font-weight-normal);
+  line-height: var(--line-height-normal);
+
+  overflow-wrap: anywhere;
+}
+
+
+/* ========================================
+   Placeholder
+   ======================================== */
+
+.section-placeholder {
+  padding: 2rem;
+
+  font-size: var(--font-size-description);
+  font-weight: var(--font-weight-normal);
+  line-height: var(--line-height-normal);
+
+  text-align: center;
+
+  color: var(--color-text-secondary);
+}
+
+
+/* ========================================
+   Responsive Layout
+   ======================================== */
+
+@media (max-width: 768px) {
+
+  .section-box_basic_info {
+    grid-template-columns: 1fr;
+  }
+
+  .section-img-box {
+    justify-self: center;
+  }
+
+  .section-box-item_person_info {
+    grid-template-columns: 100px minmax(0, 1fr);
+
+    gap: 6px;
+  }
+
+  .section-box__person_info {
+    padding: 0;
+  }
+
+}

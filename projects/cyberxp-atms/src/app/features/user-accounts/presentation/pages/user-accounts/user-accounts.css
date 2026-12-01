@@ -1,0 +1,271 @@
+/* ========================================
+   Host
+   ======================================== */
+
+:host {
+  display: block;
+
+  width: 100%;
+  min-width: 0;
+}
+
+
+/* ========================================
+   User Accounts Page
+   ======================================== */
+
+.user-accounts-page {
+  display: flex;
+  flex-direction: column;
+
+  gap: 1.25rem;
+
+  width: 100%;
+  min-width: 0;
+
+  box-sizing: border-box;
+
+  font-family: var(--font-family);
+  font-size: var(--font-size-body);
+  font-weight: var(--font-weight-body);
+  line-height: var(--line-height-normal);
+}
+
+
+/* ========================================
+   Page Header
+   ======================================== */
+
+.page-header {
+  display: flex;
+
+  align-items: center;
+  justify-content: space-between;
+
+  gap: 1rem;
+
+  padding-bottom: 1rem;
+
+  border-bottom:
+    1px solid var(--color-border-primary);
+}
+
+
+/* ========================================
+   Header Content
+   ======================================== */
+
+.page-header__content {
+  display: flex;
+  flex-direction: column;
+
+  gap: .375rem;
+
+  min-width: 0;
+}
+
+
+/* ========================================
+   Page Title
+   ======================================== */
+
+.page-header__title {
+  margin: 0;
+
+  font-size: var(--font-size-page-title);
+  font-weight: var(--font-weight-page-title);
+  line-height: var(--line-height-tight);
+
+  color: var(--color-text-primary);
+}
+
+
+/* ========================================
+   Page Description
+   ======================================== */
+
+.page-header__description {
+  font-size: var(--font-size-description);
+  font-weight: var(--font-weight-normal);
+  line-height: var(--line-height-normal);
+
+  color: var(--color-text-secondary);
+}
+
+
+/* ========================================
+   Header Actions
+   ======================================== */
+
+.page-header__actions {
+  display: flex;
+
+  align-items: center;
+
+  flex-shrink: 0;
+
+  gap: .5rem;
+}
+
+
+/* ========================================
+   Add User Button
+   ======================================== */
+
+.add-user-button {
+  display: inline-flex;
+
+  align-items: center;
+  justify-content: center;
+
+  gap: .5rem;
+
+  min-height: 40px;
+
+  padding: .5rem 1rem;
+
+  box-sizing: border-box;
+
+  border: 1px solid var(--color-border-primary);
+  border-radius: 0;
+
+  background: var(--color-background-primary);
+  color: var(--color-text-primary);
+
+  font-family: inherit;
+  font-size: var(--font-size-button);
+  font-weight: var(--font-weight-button);
+  line-height: var(--line-height-compact);
+
+  white-space: nowrap;
+
+  cursor: pointer;
+}
+
+.add-user-button__icon {
+  font-size: var(--font-size-xl);
+  line-height: 1;
+}
+
+.add-user-button:hover {
+  background: var(--color-background-secondary);
+}
+
+
+/* ========================================
+   Page Content
+   ======================================== */
+
+.page-content {
+  display: flex;
+  flex-direction: column;
+
+  gap: 1rem;
+
+  width: 100%;
+  min-width: 0;
+}
+
+
+/* ========================================
+   Page Messages
+   ======================================== */
+
+.page-message {
+  display: flex;
+  flex-direction: column;
+
+  align-items: center;
+  justify-content: center;
+
+  gap: 1rem;
+
+  min-height: 180px;
+
+  padding: 2rem;
+
+  box-sizing: border-box;
+
+  border: 1px solid var(--color-border-primary);
+
+  background: var(--color-background-primary);
+  color: var(--color-text-secondary);
+
+  font-size: var(--font-size-description);
+  font-weight: var(--font-weight-normal);
+  line-height: var(--line-height-normal);
+
+  text-align: center;
+}
+
+
+/* ========================================
+   Error Message
+   ======================================== */
+
+.page-message--error {
+  color: var(--color-input-error-text);
+}
+
+
+/* ========================================
+   Retry Button
+   ======================================== */
+
+.retry-button {
+  min-height: 32px;
+
+  padding: .375rem .875rem;
+
+  border: 1px solid var(--color-border-primary);
+  border-radius: 0;
+
+  background: var(--color-background-primary);
+  color: var(--color-text-primary);
+
+  font-family: inherit;
+  font-size: var(--font-size-button);
+  font-weight: var(--font-weight-button);
+  line-height: var(--line-height-compact);
+
+  cursor: pointer;
+}
+
+.retry-button:hover {
+  background: var(--color-background-secondary);
+}
+
+
+/* ========================================
+   Keyboard Focus
+   ======================================== */
+
+.add-user-button:focus-visible,
+.retry-button:focus-visible {
+  outline: 2px solid var(--color-border-focus);
+
+  outline-offset: 2px;
+}
+
+
+/* ========================================
+   Responsive Layout
+   ======================================== */
+
+@media (max-width: 600px) {
+
+  .page-header {
+    flex-direction: column;
+
+    align-items: flex-start;
+  }
+
+  .page-header__actions {
+    width: 100%;
+  }
+
+  .add-user-button {
+    width: 100%;
+  }
+
+}

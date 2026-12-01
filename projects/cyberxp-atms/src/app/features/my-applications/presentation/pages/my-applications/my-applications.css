@@ -1,0 +1,379 @@
+/* ========================================
+   Host
+   ======================================== */
+
+:host {
+  display: block;
+
+  width: 100%;
+  min-width: 0;
+}
+
+
+/* ========================================
+   My Applications Page
+   ======================================== */
+
+.my-applications-page {
+  display: flex;
+  flex-direction: column;
+
+  min-width: 0;
+
+  gap: 1rem;
+
+  font-family: var(--font-family);
+  font-size: var(--font-size-body);
+  font-weight: var(--font-weight-body);
+  line-height: var(--line-height-normal);
+}
+
+
+/* ========================================
+   Page Header
+   ======================================== */
+
+.applications-page__header {
+  display: flex;
+
+  align-items: flex-start;
+  justify-content: space-between;
+
+  flex-wrap: wrap;
+
+  gap: .75rem;
+}
+
+
+/* ========================================
+   Page Identity
+   ======================================== */
+
+.applications-page__identity {
+  display: flex;
+  flex-direction: column;
+
+  min-width: 0;
+
+  gap: .25rem;
+}
+
+.applications-page__identity h1 {
+  margin: 0;
+
+  font-size: var(--font-size-page-title);
+  font-weight: var(--font-weight-page-title);
+  line-height: var(--line-height-tight);
+}
+
+
+/* ========================================
+   Page Description
+   ======================================== */
+
+.applications-description {
+  margin: 0;
+
+  font-size: var(--font-size-description);
+  font-weight: var(--font-weight-normal);
+  line-height: var(--line-height-normal);
+}
+
+
+/* ========================================
+   Application Summary
+   ======================================== */
+
+.applications-summary {
+  display: flex;
+
+  align-items: center;
+  flex-wrap: wrap;
+
+  gap: 1rem;
+
+  padding-bottom: .5rem;
+
+  border-bottom:
+    1px solid var(--color-divider-primary);
+}
+
+.applications-summary .cxp-label {
+  font-size: var(--font-size-label);
+  font-weight: var(--font-weight-label);
+}
+
+
+/* ========================================
+   Tenant Collection
+   ======================================== */
+
+.tenant-list {
+  display: flex;
+  flex-direction: column;
+
+  min-width: 0;
+
+  gap: 1rem;
+}
+
+
+/* ========================================
+   Tenant Section
+   ======================================== */
+
+.tenant-section {
+  min-width: 0;
+
+  border-radius: var(--border-radius-section);
+}
+
+
+/* ========================================
+   Tenant Section Header
+   ======================================== */
+
+.tenant-section
+> .cxp-section__header
+> .cxp-section__title {
+  font-size: var(--font-size-section-title);
+  font-weight: var(--font-weight-section-title);
+  line-height: var(--line-height-tight);
+}
+
+.tenant-section
+> .cxp-section__header
+> .cxp-label {
+  font-size: var(--font-size-label);
+  font-weight: var(--font-weight-label);
+}
+
+
+/* ========================================
+   Tenant Section Body
+   ======================================== */
+
+.tenant-section__body {
+  display: flex;
+  flex-direction: column;
+
+  min-width: 0;
+
+  gap: 1.5rem;
+}
+
+
+/* ========================================
+   Company Section
+   ======================================== */
+
+.company-section {
+  display: flex;
+  flex-direction: column;
+
+  min-width: 0;
+
+  gap: .5rem;
+  padding: .75rem;
+
+  border-radius: var(--border-radius-section);
+}
+
+
+/* ========================================
+   Company Section Header
+   ======================================== */
+
+.company-section__header {
+  display: flex;
+
+  align-items: center;
+  justify-content: space-between;
+
+  flex-wrap: wrap;
+
+  gap: .5rem;
+
+  padding-bottom: .5rem;
+
+  border-bottom:
+    1px solid var(--color-divider-primary);
+}
+
+.company-section__header .cxp-label {
+  font-size: var(--font-size-label);
+  font-weight: var(--font-weight-label);
+}
+
+
+/* ========================================
+   Company Profile
+   ======================================== */
+
+.company-section__profile {
+  display: flex;
+
+  flex: 1 1 auto;
+
+  align-items: center;
+
+  min-width: 0;
+
+  gap: 1rem;
+}
+
+
+/* ========================================
+   Company Logo
+   ======================================== */
+
+.company-section__logo {
+  display: flex;
+
+  flex-shrink: 0;
+
+  align-items: center;
+  justify-content: center;
+
+  width: 48px;
+  height: 48px;
+
+  color: var(--color-text-tertiary);
+}
+
+
+/* ========================================
+   Company Identity
+   ======================================== */
+
+.company-section__identity {
+  display: flex;
+  flex-direction: column;
+
+  min-width: 0;
+
+  gap: .25rem;
+}
+
+
+/* ========================================
+   Company Name
+   ======================================== */
+
+.company-section__name {
+  margin: 0;
+
+  color: var(--color-section-title);
+
+  font-size: var(--font-size-subsection-title);
+  font-weight: var(--font-weight-subsection-title);
+  line-height: var(--line-height-tight);
+
+  text-transform: none;
+
+  overflow-wrap: anywhere;
+}
+
+
+/* ========================================
+   Application Collection
+   ======================================== */
+
+.application-grid {
+  display: flex;
+
+  flex-wrap: wrap;
+
+  align-items: stretch;
+  justify-content: flex-start;
+
+  gap: .5rem;
+}
+
+.application-grid > application-card {
+  flex: 0 0 auto;
+
+  max-width: 100%;
+}
+
+
+/* ========================================
+   Application Messages
+   ======================================== */
+
+.applications-message {
+  display: flex;
+  flex-direction: column;
+
+  align-items: center;
+  justify-content: center;
+
+  gap: .75rem;
+  padding: 1rem;
+
+  font-size: var(--font-size-description);
+  font-weight: var(--font-weight-normal);
+  line-height: var(--line-height-normal);
+
+  color: var(--color-empty-state-text);
+
+  background-color:
+    var(--color-empty-state-background);
+
+  text-align: center;
+}
+
+.applications-message p {
+  margin: 0;
+}
+
+
+/* ========================================
+   Message Title
+   ======================================== */
+
+.applications-message__title {
+  margin: 0;
+
+  font-size: var(--font-size-section-title);
+  font-weight: var(--font-weight-section-title);
+  line-height: var(--line-height-tight);
+
+  color: var(--color-empty-state-title);
+}
+
+
+/* ========================================
+   Error State
+   ======================================== */
+
+.applications-message--error {
+  color: var(--color-error-text);
+
+  background-color:
+    var(--color-error-background);
+
+  border: 1px solid var(--color-error-border);
+  border-radius: var(--border-radius-panel);
+}
+
+
+/* ========================================
+   Responsive Layout
+   ======================================== */
+
+@media (max-width: 768px) {
+
+  .applications-summary {
+    gap: .5rem;
+  }
+
+  .tenant-section__body {
+    padding: .25rem;
+  }
+
+  .company-section {
+    padding: .5rem;
+  }
+
+}

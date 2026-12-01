@@ -1,4 +1,7 @@
-import { Component, Input } from '@angular/core';
+import {
+  Component,
+  Input,
+} from '@angular/core';
 
 @Component({
   selector: 'cxp-display-field',
@@ -8,6 +11,7 @@ import { Component, Input } from '@angular/core';
   styleUrl: './cxp-display-field.css',
 })
 export class CxpDisplayField {
+
   @Input()
   value: string | number | null | undefined = '';
 
@@ -19,4 +23,5 @@ export class CxpDisplayField {
 
   @Input()
   invalid = false;
+
 }

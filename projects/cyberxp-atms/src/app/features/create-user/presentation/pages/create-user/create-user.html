@@ -1,0 +1,759 @@
+<div class="cxp-page create-user-page">
+
+  <!-- ================================== -->
+  <!-- Page Header                        -->
+  <!-- ================================== -->
+
+  <header class="page-header">
+
+    <h1 class="page-header__title">
+
+      Create User
+
+    </h1>
+
+    <div class="page-header__description">
+
+      Create a new user account within
+      an authorized tenant.
+
+    </div>
+
+  </header>
+
+
+  <!-- ================================== -->
+  <!-- Uncertain Creation Outcome         -->
+  <!-- ================================== -->
+
+  @if (state.isUncertain()) {
+
+    <section
+      class="outcome-panel outcome-panel--warning"
+      role="alert"
+    >
+
+      <h2 class="section-title">
+
+        Unconfirmed Creation Outcome
+
+      </h2>
+
+      <div class="outcome-description">
+
+        {{ state.error() }}
+
+      </div>
+
+      <div class="outcome-description">
+
+        Verify the account through User Accounts
+        or contact an authorized administrator
+        before continuing.
+
+      </div>
+
+      <label class="verification-checkbox">
+
+        <input
+          type="checkbox"
+          [checked]="outcomeVerified()"
+          (change)="onOutcomeVerifiedChange($event)"
+        />
+
+        <span>
+
+          I have verified the account status.
+
+        </span>
+
+      </label>
+
+      <div class="form-actions">
+
+        <button
+          type="button"
+          class="page-button"
+          (click)="onCancel()"
+        >
+
+          Leave Page
+
+        </button>
+
+        <button
+          type="button"
+          class="page-button page-button--primary"
+          [disabled]="!outcomeVerified()"
+          (click)="onAcknowledgeOutcome()"
+        >
+
+          Continue
+
+        </button>
+
+      </div>
+
+    </section>
+
+  }
+
+
+  <!-- ================================== -->
+  <!-- Successful Creation                -->
+  <!-- ================================== -->
+
+  @else if (state.isSuccess()) {
+
+    <section
+      class="outcome-panel"
+      role="status"
+    >
+
+      <h2 class="section-title">
+
+        User Created Successfully
+
+      </h2>
+
+      @if (state.result(); as result) {
+
+        <div class="configuration-grid">
+
+          <div class="configuration-label">
+
+            Username
+
+          </div>
+
+          <div class="configuration-value">
+
+            {{ result.username }}
+
+          </div>
+
+          <div class="configuration-label">
+
+            Display Name
+
+          </div>
+
+          <div class="configuration-value">
+
+            {{ result.displayName }}
+
+          </div>
+
+          <div class="configuration-label">
+
+            Email Address
+
+          </div>
+
+          <div class="configuration-value">
+
+            {{ result.email ?? 'Not set' }}
+
+          </div>
+
+          <div class="configuration-label">
+
+            Account Status
+
+          </div>
+
+          <div class="configuration-value">
+
+            {{ result.isActive ? 'Active' : 'Inactive' }}
+
+          </div>
+
+        </div>
+
+      } @else {
+
+        <div class="outcome-description">
+
+          {{ state.error() ??
+            'Creation succeeded. Account details are currently unavailable.' }}
+
+        </div>
+
+      }
+
+      <div class="form-actions">
+
+        <button
+          type="button"
+          class="page-button"
+          (click)="onCancel()"
+        >
+
+          {{ canViewUserAccounts()
+            ? 'Return to User Accounts'
+            : 'Return to Home' }}
+
+        </button>
+
+        <button
+          type="button"
+          class="page-button page-button--primary"
+          (click)="onCreateAnother()"
+        >
+
+          Create Another User
+
+        </button>
+
+      </div>
+
+    </section>
+
+  }
+
+
+  <!-- ================================== -->
+  <!-- Administrative Access Loading      -->
+  <!-- ================================== -->
+
+  @else if (
+    state.isTenantsLoading() &&
+    !state.isSubmitting()
+  ) {
+
+    <section
+      class="page-message"
+      role="status"
+    >
+
+      Loading authorized tenants...
+
+    </section>
+
+  }
+
+
+  <!-- ================================== -->
+  <!-- Administrative Access Error        -->
+  <!-- ================================== -->
+
+  @else if (
+    state.tenantsError() &&
+    !state.isSubmitting()
+  ) {
+
+    <section
+      class="page-message page-message--error"
+      role="alert"
+    >
+
+      <div>
+
+        {{ state.tenantsError() }}
+
+      </div>
+
+      <button
+        type="button"
+        class="page-button"
+        (click)="onRetryTenants()"
+      >
+
+        Retry
+
+      </button>
+
+    </section>
+
+  }
+
+
+  <!-- ================================== -->
+  <!-- Administrative Context Unavailable -->
+  <!-- ================================== -->
+
+  @else if (
+    !state.isTenantsLoaded() &&
+    !state.isSubmitting()
+  ) {
+
+    <section class="page-message">
+
+      <div>
+
+        Administrative access is unavailable.
+
+      </div>
+
+      <button
+        type="button"
+        class="page-button"
+        (click)="onRetryTenants()"
+      >
+
+        Refresh Access
+
+      </button>
+
+    </section>
+
+  }
+
+
+  <!-- ================================== -->
+  <!-- No Authorized Tenants              -->
+  <!-- ================================== -->
+
+  @else if (
+    state.authorizedTenants().length === 0 &&
+    !state.isSubmitting()
+  ) {
+
+    <section class="page-message">
+
+      <div>
+
+        You do not have permission to
+        create users for any tenant.
+
+      </div>
+
+      <button
+        type="button"
+        class="page-button"
+        (click)="onCancel()"
+      >
+
+        Return
+
+      </button>
+
+    </section>
+
+  }
+
+
+  <!-- ================================== -->
+  <!-- Create User Form                   -->
+  <!-- ================================== -->
+
+  @else {
+
+    <form
+      class="create-user-form"
+      [formGroup]="form"
+      (ngSubmit)="onSubmit()"
+      novalidate
+    >
+
+      <!-- ============================== -->
+      <!-- Account Information            -->
+      <!-- ============================== -->
+
+      <section class="form-section">
+
+        <h2 class="section-title">
+
+          Account Information
+
+        </h2>
+
+        <div class="form-fields">
+
+          <!-- Tenant -->
+
+          <div class="form-field">
+
+            <div class="field-label">
+
+              Tenant
+
+              <span class="required-indicator">
+
+                *
+
+              </span>
+
+            </div>
+
+            <cxp-input-select
+
+              name="tenant"
+
+              size="md"
+
+              placeholder="Select tenant"
+
+              [options]="tenantOptions()"
+
+              [value]="state.tenantId()"
+
+              [disabled]="!state.canSelectTenant()"
+
+              [required]="true"
+
+              [invalid]="tenantSelectionError() !== null"
+
+              (valueChange)="onTenantChange($event)"
+
+            />
+
+            @if (tenantSelectionError(); as message) {
+
+              <div
+                class="field-error"
+                role="alert"
+              >
+
+                {{ message }}
+
+              </div>
+
+            }
+
+          </div>
+
+
+          <!-- Username -->
+
+          <div class="form-field">
+
+            <div class="field-label">
+
+              Username
+
+              <span class="required-indicator">
+
+                *
+
+              </span>
+
+            </div>
+
+            <cxp-input-text
+
+              name="username"
+
+              type="text"
+
+              size="md"
+
+              autocomplete="off"
+
+              placeholder="Enter username"
+
+              formControlName="username"
+
+              [required]="true"
+
+              [invalid]="isFieldInvalid('username')"
+
+            />
+
+            @if (isFieldInvalid('username')) {
+
+              <div class="field-error">
+
+                {{ getUsernameError() }}
+
+              </div>
+
+            } @else {
+
+              <div class="field-helper">
+
+                4–100 characters. Begin with a letter
+                or number. Periods, underscores
+                and hyphens are allowed.
+
+              </div>
+
+            }
+
+          </div>
+
+
+          <!-- Display Name -->
+
+          <div class="form-field">
+
+            <div class="field-label">
+
+              Display Name
+
+              <span class="required-indicator">
+
+                *
+
+              </span>
+
+            </div>
+
+            <cxp-input-text
+
+              name="displayName"
+
+              type="text"
+
+              size="md"
+
+              autocomplete="off"
+
+              placeholder="Enter display name"
+
+              formControlName="displayName"
+
+              [required]="true"
+
+              [invalid]="isFieldInvalid('displayName')"
+
+            />
+
+            @if (isFieldInvalid('displayName')) {
+
+              <div class="field-error">
+
+                {{ getDisplayNameError() }}
+
+              </div>
+
+            }
+
+          </div>
+
+
+          <!-- Email Address -->
+
+          <div class="form-field">
+
+            <div class="field-label">
+
+              Email Address
+
+              <span class="optional-indicator">
+
+                (Optional)
+
+              </span>
+
+            </div>
+
+            <cxp-input-text
+
+              name="email"
+
+              type="email"
+
+              size="md"
+
+              autocomplete="off"
+
+              placeholder="Enter email address"
+
+              formControlName="email"
+
+              [invalid]="isFieldInvalid('email')"
+
+            />
+
+            @if (isFieldInvalid('email')) {
+
+              <div class="field-error">
+
+                {{ getEmailError() }}
+
+              </div>
+
+            } @else {
+
+              <div class="field-helper">
+
+                Email is optional for regular user
+                accounts.
+
+              </div>
+
+            }
+
+          </div>
+
+        </div>
+
+      </section>
+
+
+      <!-- ============================== -->
+      <!-- Initial Account Configuration  -->
+      <!-- ============================== -->
+
+      <section class="form-section">
+
+        <h2 class="section-title">
+
+          Initial Account Configuration
+
+        </h2>
+
+        <div class="configuration-grid">
+
+          <div class="configuration-label">
+
+            Account Status
+
+          </div>
+
+          <div class="configuration-value">
+
+            Inactive
+
+          </div>
+
+          <div class="configuration-label">
+
+            Tenant Membership
+
+          </div>
+
+          <div class="configuration-value">
+
+            Active
+
+          </div>
+
+          <div class="configuration-label">
+
+            Password
+
+          </div>
+
+          <div class="configuration-value">
+
+            Not initialized
+
+          </div>
+
+          <div class="configuration-label">
+
+            Email Verification
+
+          </div>
+
+          <div class="configuration-value">
+
+            Not verified
+
+          </div>
+
+          <div class="configuration-label">
+
+            Roles and Permissions
+
+          </div>
+
+          <div class="configuration-value">
+
+            None by default
+
+          </div>
+
+        </div>
+
+        <div class="section-description">
+
+          Account activation, password initialization,
+          company assignments and application
+          permissions are managed separately.
+
+        </div>
+
+      </section>
+
+
+      <!-- ============================== -->
+      <!-- Submission Error               -->
+      <!-- ============================== -->
+
+      @if (state.isFailed()) {
+
+        <div
+          class="submission-error"
+          role="alert"
+        >
+
+          {{ state.error() }}
+
+        </div>
+
+      }
+
+
+      <!-- ============================== -->
+      <!-- Form Actions                   -->
+      <!-- ============================== -->
+
+      <div class="form-actions">
+
+        <button
+
+          type="button"
+
+          class="page-button"
+
+          [disabled]="state.isSubmitting()"
+
+          (click)="onCancel()"
+
+        >
+
+          Cancel
+
+        </button>
+
+        <button
+
+          type="submit"
+
+          class="page-button page-button--primary"
+
+          [disabled]="!canSubmit()"
+
+        >
+
+          @if (state.isSubmitting()) {
+
+            <span
+              class="loading-spinner"
+              aria-hidden="true"
+            ></span>
+
+            Creating User...
+
+          } @else {
+
+            Create User
+
+          }
+
+        </button>
+
+      </div>
+
+      @if (state.isSubmitting()) {
+
+        <div
+          class="submission-message"
+          role="status"
+        >
+
+          Please wait while the user account
+          is being created.
+
+        </div>
+
+      }
+
+    </form>
+
+  }
+
+</div>

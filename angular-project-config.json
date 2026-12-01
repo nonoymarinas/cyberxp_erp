@@ -1,0 +1,66 @@
+{
+  "projectType": "application",
+  "schematics": {},
+  "root": "projects/cyberxp-atms-adm",
+  "sourceRoot": "projects/cyberxp-atms-adm/src",
+  "prefix": "app",
+  "architect": {
+    "build": {
+      "builder": "@angular/build:application",
+      "options": {
+        "browser": "projects/cyberxp-atms-adm/src/main.ts",
+        "tsConfig": "projects/cyberxp-atms-adm/tsconfig.app.json",
+        "assets": [
+          {
+            "glob": "**/*",
+            "input": "projects/cyberxp-atms-adm/public"
+          }
+        ],
+        "styles": [
+          "dist/cyberxp-ui/styles/cyberxp-ui.css",
+          "projects/cyberxp-atms-adm/src/styles.css"
+        ]
+      },
+      "configurations": {
+        "production": {
+          "budgets": [
+            {
+              "type": "initial",
+              "maximumWarning": "500kB",
+              "maximumError": "1MB"
+            },
+            {
+              "type": "anyComponentStyle",
+              "maximumWarning": "4kB",
+              "maximumError": "8kB"
+            }
+          ],
+          "outputHashing": "all"
+        },
+        "development": {
+          "optimization": false,
+          "extractLicenses": false,
+          "sourceMap": true
+        }
+      },
+      "defaultConfiguration": "production"
+    },
+    "serve": {
+      "builder": "@angular/build:dev-server",
+      "options": {
+        "host": "localhost",
+        "port": 4205,
+        "open": true
+      },
+      "configurations": {
+        "production": {
+          "buildTarget": "cyberxp-atms-adm:build:production"
+        },
+        "development": {
+          "buildTarget": "cyberxp-atms-adm:build:development"
+        }
+      },
+      "defaultConfiguration": "development"
+    }
+  }
+}

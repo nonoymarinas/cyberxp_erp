@@ -1,0 +1,399 @@
+/* ========================================
+   Host
+   ======================================== */
+
+:host {
+  display: block;
+
+  width: 100%;
+  max-width: 720px;
+  min-width: 0;
+
+  font-family: var(--font-family);
+  font-size: var(--font-size-body);
+  font-weight: var(--font-weight-body);
+  line-height: var(--line-height-normal);
+}
+
+
+/* ========================================
+   Confirmation Panel
+   ======================================== */
+
+.confirmation-panel {
+  display: flex;
+  flex-direction: column;
+
+  gap: 1.25rem;
+
+  width: 100%;
+  min-width: 0;
+
+  padding: 1.25rem;
+
+  box-sizing: border-box;
+
+  background: var(--color-background-primary);
+
+  border: 1px solid var(--color-border-primary);
+  border-radius: 0;
+}
+
+
+/* ========================================
+   Confirmation Header
+   ======================================== */
+
+.confirmation-header {
+  display: flex;
+
+  align-items: center;
+
+  gap: .875rem;
+
+  min-width: 0;
+
+  padding-bottom: 1.25rem;
+
+  border-bottom:
+    1px solid var(--color-border-primary);
+}
+
+
+/* ========================================
+   Confirmation Icon
+   ======================================== */
+
+.confirmation-icon {
+  display: flex;
+
+  align-items: center;
+  justify-content: center;
+
+  flex-shrink: 0;
+
+  width: 40px;
+  height: 40px;
+
+  color: var(
+    --color-text-success,
+    var(--color-text-primary)
+  );
+}
+
+.confirmation-icon svg {
+  display: block;
+
+  width: 100%;
+  height: 100%;
+}
+
+
+/* ========================================
+   Confirmation Header Content
+   ======================================== */
+
+.confirmation-header__content {
+  display: flex;
+  flex-direction: column;
+
+  gap: .375rem;
+
+  min-width: 0;
+}
+
+.confirmation-title {
+  margin: 0;
+
+  font-size: var(--font-size-page-title);
+  font-weight: var(--font-weight-page-title);
+  line-height: var(--line-height-tight);
+
+  color: var(--color-text-primary);
+}
+
+.confirmation-description {
+  font-size: var(--font-size-description);
+  font-weight: var(--font-weight-normal);
+  line-height: var(--line-height-normal);
+
+  color: var(--color-text-secondary);
+}
+
+
+/* ========================================
+   Confirmation Section
+   ======================================== */
+
+.confirmation-section {
+  display: flex;
+  flex-direction: column;
+
+  gap: 1rem;
+
+  min-width: 0;
+
+  padding-bottom: 1.25rem;
+
+  border-bottom:
+    1px solid var(--color-border-primary);
+}
+
+.section-title {
+  margin: 0;
+
+  font-size: var(--font-size-section-title);
+  font-weight: var(--font-weight-section-title);
+  line-height: var(--line-height-tight);
+
+  color: var(--color-text-primary);
+}
+
+.section-description {
+  font-size: var(--font-size-description);
+  font-weight: var(--font-weight-normal);
+  line-height: var(--line-height-normal);
+
+  color: var(--color-text-secondary);
+}
+
+
+/* ========================================
+   Account Information
+   ======================================== */
+
+.account-information {
+  display: grid;
+
+  grid-template-columns:
+    180px minmax(0, 1fr);
+
+  column-gap: 1rem;
+  row-gap: .75rem;
+
+  align-items: start;
+
+  width: 100%;
+  min-width: 0;
+
+  margin: 0;
+}
+
+
+/* ========================================
+   Information Label
+   ======================================== */
+
+.information-label {
+  margin: 0;
+
+  font-size: var(--font-size-label);
+  font-weight: var(--font-weight-label);
+  line-height: var(--line-height-compact);
+
+  color: var(--color-text-secondary);
+}
+
+
+/* ========================================
+   Information Value
+   ======================================== */
+
+.information-value {
+  min-width: 0;
+
+  margin: 0;
+
+  font-size: var(--font-size-field-value);
+  font-weight: var(--font-weight-normal);
+  line-height: var(--line-height-compact);
+
+  overflow-wrap: anywhere;
+
+  color: var(--color-text-primary);
+}
+
+
+/* ========================================
+   Account Status
+   ======================================== */
+
+.account-status {
+  display: inline-flex;
+
+  align-items: center;
+
+  gap: .375rem;
+
+  font-size: var(--font-size-field-value);
+  font-weight: var(--font-weight-normal);
+
+  color: var(--color-text-secondary);
+}
+
+.account-status::before {
+  content: '';
+
+  display: inline-block;
+
+  flex-shrink: 0;
+
+  width: 6px;
+  height: 6px;
+
+  border-radius: 50%;
+
+  background: currentColor;
+}
+
+.account-status--positive {
+  color: var(
+    --color-text-success,
+    var(--color-text-primary)
+  );
+}
+
+
+/* ========================================
+   Confirmation Actions
+   ======================================== */
+
+.confirmation-actions {
+  display: flex;
+
+  flex-wrap: wrap;
+
+  align-items: center;
+  justify-content: flex-end;
+
+  gap: .5rem;
+
+  width: 100%;
+  min-width: 0;
+}
+
+
+/* ========================================
+   Confirmation Button
+   ======================================== */
+
+.confirmation-button {
+  display: inline-flex;
+
+  align-items: center;
+  justify-content: center;
+
+  gap: .5rem;
+
+  min-height: 40px;
+
+  padding: .5rem 1rem;
+
+  box-sizing: border-box;
+
+  background: var(--color-background-primary);
+
+  border: 1px solid var(--color-border-primary);
+  border-radius: 0;
+
+  color: var(--color-text-primary);
+
+  font-family: inherit;
+  font-size: var(--font-size-button);
+  font-weight: var(--font-weight-button);
+  line-height: var(--line-height-compact);
+
+  white-space: nowrap;
+
+  cursor: pointer;
+}
+
+.confirmation-button--primary {
+  font-weight: var(--font-weight-semibold);
+
+  border-color: var(--color-border-focus);
+}
+
+.confirmation-button:hover:not(:disabled) {
+  background: var(--color-background-secondary);
+}
+
+.confirmation-button:focus-visible {
+  outline: 2px solid var(--color-border-focus);
+
+  outline-offset: 2px;
+}
+
+.confirmation-button:disabled {
+  opacity: .5;
+
+  cursor: not-allowed;
+}
+
+
+/* ========================================
+   Button Icon
+   ======================================== */
+
+.button-icon {
+  font-size: var(--font-size-xl);
+  font-weight: var(--font-weight-normal);
+
+  line-height: 1;
+}
+
+
+/* ========================================
+   Mobile Layout
+   ======================================== */
+
+@media (max-width: 600px) {
+
+  .confirmation-panel {
+    padding: 1rem;
+  }
+
+  .account-information {
+    grid-template-columns:
+      130px minmax(0, 1fr);
+
+    column-gap: .75rem;
+  }
+
+  .confirmation-actions {
+    justify-content: stretch;
+  }
+
+  .confirmation-button {
+    flex: 1;
+
+    white-space: normal;
+  }
+
+}
+
+
+/* ========================================
+   Small Mobile Layout
+   ======================================== */
+
+@media (max-width: 360px) {
+
+  .account-information {
+    grid-template-columns:
+      minmax(0, 1fr);
+
+    row-gap: .375rem;
+  }
+
+  .information-value {
+    margin-bottom: .5rem;
+  }
+
+  .confirmation-actions {
+    flex-direction: column;
+
+    align-items: stretch;
+  }
+
+}

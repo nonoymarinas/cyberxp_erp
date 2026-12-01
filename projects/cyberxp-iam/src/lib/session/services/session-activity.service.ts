@@ -15,6 +15,7 @@ import {
   fromEvent,
   interval,
   merge,
+  timeout,
 } from 'rxjs';
 
 // ========================================
@@ -68,8 +69,14 @@ export class SessionActivityService {
   private readonly monitoringIntervalMs =
     1000;
 
+  private readonly sessionValidationIntervalMs =
+    60000;
+
   private readonly activityRetryIntervalMs =
     5000;
+
+  private readonly requestTimeoutMs =
+    10000;
 
   // ========================================
   // Internal State
@@ -95,9 +102,13 @@ export class SessionActivityService {
 
   private lastValidationAttemptAt = 0;
 
+  private lastSuccessfulValidationAt = 0;
+
   private activityRequestInProgress = false;
 
   private validationRequestInProgress = false;
+
+  private validationRequired = false;
 
   // ========================================
   // Constructor
@@ -123,19 +134,21 @@ export class SessionActivityService {
       this.monitoringSubscription &&
       !this.monitoringSubscription.closed
     ) {
+
       return;
     }
 
     if (!this.document.defaultView) {
+
       return;
     }
 
     this.monitoringSubscription =
       new Subscription();
 
-    // ====================================
+    // ======================================
     // Monitor Outside Angular Zone
-    // ====================================
+    // ======================================
 
     this.ngZone.runOutsideAngular(() => {
 
@@ -164,9 +177,9 @@ export class SessionActivityService {
         )
       );
 
-      // ==================================
+      // ====================================
       // Monitor User Interaction
-      // ==================================
+      // ====================================
 
       this.monitoringSubscription?.add(
 
@@ -176,9 +189,24 @@ export class SessionActivityService {
         })
       );
 
-      // ==================================
+      // ====================================
+      // Monitor Browser Visibility
+      // ====================================
+
+      this.monitoringSubscription?.add(
+
+        fromEvent<Event>(
+          this.document,
+          'visibilitychange'
+        ).subscribe(() => {
+
+          this.handleVisibilityChange();
+        })
+      );
+
+      // ====================================
       // Monitor Session Expiration
-      // ==================================
+      // ====================================
 
       this.monitoringSubscription?.add(
 
@@ -189,6 +217,12 @@ export class SessionActivityService {
           this.monitorSession();
         })
       );
+
+      // ====================================
+      // Initial Session Synchronization
+      // ====================================
+
+      this.synchronizeSession();
     });
   }
 
@@ -214,48 +248,84 @@ export class SessionActivityService {
     event: Event
   ): void {
 
-    // ====================================
+    // ======================================
     // Ignore Synthetic Events
-    // ====================================
+    // ======================================
 
     if (!event.isTrusted) {
+
       return;
     }
 
-    // ====================================
+    // ======================================
     // Require Visible Application
-    // ====================================
+    // ======================================
 
     if (
       this.document.visibilityState !==
       'visible'
     ) {
+
       return;
     }
 
-    // ====================================
+    // ======================================
     // Require Authenticated Session
-    // ====================================
+    // ======================================
 
     if (
       !this.authenticationState
         .isAuthenticated()
     ) {
+
       return;
     }
 
     this.synchronizeSession();
 
-    // ====================================
+    // ======================================
     // Record Local User Activity
-    // ====================================
+    // ======================================
 
     this.lastUserActivityAt =
       Date.now();
 
-    // ====================================
-    // Evaluate Activity Reporting
-    // ====================================
+    // ======================================
+    // Evaluate Session Monitoring
+    // ======================================
+
+    this.monitorSession();
+  }
+
+  // ========================================
+  // Handle Browser Visibility
+  // ========================================
+
+  private handleVisibilityChange(): void {
+
+    if (
+      this.document.visibilityState !==
+      'visible'
+    ) {
+
+      return;
+    }
+
+    this.synchronizeSession();
+
+    if (
+      !this.authenticationState
+        .isAuthenticated()
+    ) {
+
+      return;
+    }
+
+    // Returning to a browser tab requires
+    // session validation but does not count
+    // as actual user activity.
+
+    this.validationRequired = true;
 
     this.monitorSession();
   }
@@ -272,25 +342,46 @@ export class SessionActivityService {
       this.authenticationState.session();
 
     if (!session) {
+
       return;
     }
 
-    // ====================================
+    // ======================================
     // Check Local Session Expiration
-    // ====================================
+    // ======================================
 
     if (
       !this.sessionService.hasValidSession()
     ) {
 
-      this.validateExpiredSession();
+      this.validateCurrentSession();
 
       return;
     }
 
-    // ====================================
+    // ======================================
+    // Check Periodic Session Validation
+    // ======================================
+
+    const now = Date.now();
+
+    const validationIntervalReached =
+      now - this.lastSuccessfulValidationAt >=
+      this.sessionValidationIntervalMs;
+
+    if (
+      this.validationRequired ||
+      validationIntervalReached
+    ) {
+
+      this.validateCurrentSession();
+
+      return;
+    }
+
+    // ======================================
     // Report Qualifying User Activity
-    // ====================================
+    // ======================================
 
     this.reportActivityIfRequired();
   }
@@ -309,25 +400,39 @@ export class SessionActivityService {
       this.activityRequestInProgress ||
       this.validationRequestInProgress
     ) {
+
       return;
     }
 
-    // ====================================
+    // ======================================
+    // Require Visible Application
+    // ======================================
+
+    if (
+      this.document.visibilityState !==
+      'visible'
+    ) {
+
+      return;
+    }
+
+    // ======================================
     // Require Unreported User Activity
-    // ====================================
+    // ======================================
 
     if (
       this.lastUserActivityAt <=
       this.lastReportedUserActivityAt
     ) {
+
       return;
     }
 
     const now = Date.now();
 
-    // ====================================
+    // ======================================
     // Read Backend Activity Policy
-    // ====================================
+    // ======================================
 
     const activityIntervalMs =
       session.activityUpdateIntervalMinutes *
@@ -338,6 +443,7 @@ export class SessionActivityService {
       !Number.isFinite(activityIntervalMs) ||
       activityIntervalMs <= 0
     ) {
+
       return;
     }
 
@@ -347,12 +453,13 @@ export class SessionActivityService {
     if (
       !Number.isFinite(lastServerActivityAt)
     ) {
+
       return;
     }
 
-    // ====================================
+    // ======================================
     // Require Recent Actual Activity
-    // ====================================
+    // ======================================
 
     if (
       now - this.lastUserActivityAt >
@@ -365,25 +472,27 @@ export class SessionActivityService {
       return;
     }
 
-    // ====================================
+    // ======================================
     // Respect Backend Update Interval
-    // ====================================
+    // ======================================
 
     if (
       now - lastServerActivityAt <
       activityIntervalMs
     ) {
+
       return;
     }
 
-    // ====================================
+    // ======================================
     // Prevent Excessive Retry Requests
-    // ====================================
+    // ======================================
 
     if (
       now - this.lastActivityAttemptAt <
       this.activityRetryIntervalMs
     ) {
+
       return;
     }
 
@@ -397,9 +506,9 @@ export class SessionActivityService {
 
     this.activityRequestInProgress = true;
 
-    // ====================================
+    // ======================================
     // Record Activity Through Backend
-    // ====================================
+    // ======================================
 
     this.ngZone.run(() => {
 
@@ -407,6 +516,8 @@ export class SessionActivityService {
         this.sessionService
           .recordActivity()
           .pipe(
+
+            timeout(this.requestTimeoutMs),
 
             finalize(() => {
 
@@ -423,11 +534,20 @@ export class SessionActivityService {
                   .sessionGuid() !==
                 sessionGuid
               ) {
+
                 return;
               }
 
               this.lastReportedUserActivityAt =
                 reportedActivityAt;
+
+              // recordActivity() already retrieves
+              // the updated backend session.
+
+              this.lastSuccessfulValidationAt =
+                Date.now();
+
+              this.validationRequired = false;
             },
 
             error: () => {
@@ -442,24 +562,34 @@ export class SessionActivityService {
   }
 
   // ========================================
-  // Validate Locally Expired Session
+  // Validate Current Session
   // ========================================
 
-  private validateExpiredSession(): void {
+  private validateCurrentSession(): void {
+
+    const sessionGuid =
+      this.authenticationState.sessionGuid();
 
     if (
+      !sessionGuid ||
       this.validationRequestInProgress ||
       this.activityRequestInProgress
     ) {
+
       return;
     }
 
     const now = Date.now();
 
+    // ======================================
+    // Prevent Excessive Validation Requests
+    // ======================================
+
     if (
       now - this.lastValidationAttemptAt <
       this.activityRetryIntervalMs
     ) {
+
       return;
     }
 
@@ -467,9 +597,9 @@ export class SessionActivityService {
 
     this.validationRequestInProgress = true;
 
-    // ====================================
-    // Confirm Expiration With Backend
-    // ====================================
+    // ======================================
+    // Validate Session With Backend
+    // ======================================
 
     this.ngZone.run(() => {
 
@@ -477,6 +607,8 @@ export class SessionActivityService {
         this.sessionService
           .validateSession()
           .pipe(
+
+            timeout(this.requestTimeoutMs),
 
             finalize(() => {
 
@@ -488,16 +620,39 @@ export class SessionActivityService {
 
             next: () => {
 
+              if (
+                this.authenticationState
+                  .sessionGuid() !==
+                sessionGuid
+              ) {
+
+                return;
+              }
+
               // SessionService updates the
               // authoritative session timestamps.
+
+              this.lastSuccessfulValidationAt =
+                Date.now();
+
+              this.validationRequired = false;
             },
 
             error: () => {
 
               // HTTP 401 clears authentication.
               //
-              // Network failures are retried
+              // Temporary failures are retried
               // without extending session time.
+
+              if (
+                this.authenticationState
+                  .sessionGuid() ===
+                sessionGuid
+              ) {
+
+                this.validationRequired = true;
+              }
             },
           });
     });
@@ -516,6 +671,7 @@ export class SessionActivityService {
       currentSessionGuid ===
       this.monitoredSessionGuid
     ) {
+
       return;
     }
 
@@ -523,6 +679,16 @@ export class SessionActivityService {
 
     this.monitoredSessionGuid =
       currentSessionGuid;
+
+    if (currentSessionGuid) {
+
+      // A newly established or restored session
+      // has already been validated by the
+      // authentication workflow.
+
+      this.lastSuccessfulValidationAt =
+        Date.now();
+    }
   }
 
   // ========================================
@@ -537,11 +703,9 @@ export class SessionActivityService {
     this.validationRequestSubscription
       ?.unsubscribe();
 
-    this.activityRequestSubscription =
-      null;
+    this.activityRequestSubscription = null;
 
-    this.validationRequestSubscription =
-      null;
+    this.validationRequestSubscription = null;
 
     this.monitoredSessionGuid = null;
 
@@ -553,8 +717,12 @@ export class SessionActivityService {
 
     this.lastValidationAttemptAt = 0;
 
+    this.lastSuccessfulValidationAt = 0;
+
     this.activityRequestInProgress = false;
 
     this.validationRequestInProgress = false;
+
+    this.validationRequired = false;
   }
 }

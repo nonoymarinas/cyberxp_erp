@@ -1,16 +1,30 @@
 /* #########################################################
-   LAYOUT COLORS
+   CYBERXP SHARED LAYOUT
    ######################################################### */
+
+
+/* ========================================
+   Layout Tokens
+   ======================================== */
+
+:root {
+  --padding-section: 0rem;
+}
+
+
 /* ========================================
    Application
    ======================================== */
-:root{
-  --padding-section:0rem;
-}
+
 .cxp-app-layout {
+  font-family: var(--font-family);
+  font-size: var(--font-size-body);
+  font-weight: var(--font-weight-body);
+
   color: var(--color-app-text);
   background-color: var(--color-app-background);
 }
+
 
 /* ========================================
    Header
@@ -25,6 +39,15 @@
 .cxp-header__title,
 .cxp-header__text {
   color: var(--color-header-text);
+}
+
+.cxp-header__title {
+  font-size: var(--font-size-section-title);
+  font-weight: var(--font-weight-section-title);
+}
+
+.cxp-header__text {
+  font-size: var(--font-size-body);
 }
 
 .cxp-header__icon {
@@ -58,6 +81,7 @@
   background-color: transparent;
 }
 
+
 /* ========================================
    Application Body
    ======================================== */
@@ -69,10 +93,11 @@
 
 
 /* ========================================
-   Pop-up menu
+   Pop-up Menu
    ======================================== */
+
 .cxp-popup-menu {
-   border: 1px solid var(--color-popupmenu-border);
+  border: 1px solid var(--color-popupmenu-border);
   color: var(--color-sidebar-text);
   background-color: var(--color-background-secondary);
 }
@@ -87,11 +112,15 @@
   background-color: var(--color-background-secondary);
 }
 
+
 /* ========================================
    Sidebar
    ======================================== */
 
 .cxp-sidebar {
+  font-size: var(--font-size-menu);
+  font-weight: var(--font-weight-menu);
+
   border-color: var(--color-sidebar-border);
   color: var(--color-sidebar-text);
   background-color: var(--color-sidebar-background);
@@ -100,7 +129,7 @@
 .cxp-sidebar__header {
   border-color: var(--color-divider-primary);
   color: var(--color-text-primary);
-  background-color: var(--color-sidebar-background);
+  background-color: var(--color-background-elevated);
 }
 
 .cxp-sidebar__body {
@@ -115,10 +144,15 @@
 }
 
 .cxp-sidebar__title {
+  font-size: var(--font-size-section-title);
+  font-weight: var(--font-weight-section-title);
+
   color: var(--color-text-primary);
 }
 
 .cxp-sidebar__text {
+  font-size: var(--font-size-menu);
+
   color: var(--color-sidebar-text);
 }
 
@@ -126,15 +160,15 @@
   color: var(--color-sidebar-icon);
 }
 
+
 /* ========================================
    Sidebar Item
    ======================================== */
 
-.cxp-sidebar__header {
-  background-color: var(--color-background-elevated);
-}
-
 .cxp-sidebar__item {
+  font-size: var(--font-size-menu);
+  font-weight: var(--font-weight-menu);
+
   border-color: transparent;
   color: var(--color-sidebar-text);
   background-color: transparent;
@@ -185,6 +219,7 @@
   color: var(--color-disabled-icon);
 }
 
+
 /* ========================================
    Sidebar Resize Handle
    ======================================== */
@@ -205,6 +240,7 @@
   background-color: var(--color-active-border);
 }
 
+
 /* ========================================
    Mobile Sidebar Overlay
    ======================================== */
@@ -213,11 +249,15 @@
   background-color: var(--color-overlay-medium);
 }
 
+
 /* ========================================
    Main Content
    ======================================== */
 
 .cxp-main-content {
+  font-size: var(--font-size-body);
+  font-weight: var(--font-weight-body);
+
   color: var(--color-text-primary);
   background-color: var(--color-background-primary);
 }
@@ -235,13 +275,20 @@
 }
 
 .cxp-main-content__title {
+  font-size: var(--font-size-page-title);
+  font-weight: var(--font-weight-page-title);
+  line-height: var(--line-height-tight);
+
   color: var(--color-text-primary);
 }
 
 .cxp-main-content__subtitle,
 .cxp-main-content__description {
+  font-size: var(--font-size-description);
+
   color: var(--color-text-secondary);
 }
+
 
 /* ========================================
    Page
@@ -249,6 +296,10 @@
 
 .cxp-page {
   padding: 1rem;
+
+  font-size: var(--font-size-body);
+  font-weight: var(--font-weight-body);
+
   color: var(--color-text-primary);
   background-color: var(--color-background-primary);
 }
@@ -260,11 +311,17 @@
 }
 
 .cxp-page__title {
+  font-size: var(--font-size-page-title);
+  font-weight: var(--font-weight-page-title);
+  line-height: var(--line-height-tight);
+
   color: var(--color-text-primary);
 }
 
 .cxp-page__subtitle,
 .cxp-page__description {
+  font-size: var(--font-size-description);
+
   color: var(--color-text-secondary);
 }
 
@@ -279,9 +336,7 @@
   background-color: transparent;
 }
 
-/* ========================================
-   Content Section
-   ======================================== */
+
 /* ========================================
    Section
    ======================================== */
@@ -289,40 +344,57 @@
 .cxp-section {
   display: flex;
   flex-direction: column;
+
   min-height: 50px;
+
   border: 1px solid var(--color-section-border);
   border-radius: var(--radius-md);
+
   color: var(--color-section-text);
 }
+
+
+/* ========================================
+   Subsection
+   ======================================== */
 
 .cxp-sub-section {
   display: flex;
   flex-direction: column;
-  gap: .5rem;
+
+  gap: 0.5rem;
   min-height: 50px;
-  /* padding: 0.75rem; */
+
   border: 1px solid var(--color-section-border);
   border-radius: var(--radius-md);
+
   color: var(--color-section-text);
   background-color: var(--color-sub-section-background);
 }
+
 .cxp-section-list {
   background-color: var(--color-section-list-background);
 }
 
+
 /* ========================================
-   Header
+   Section Header
    ======================================== */
 
 .cxp-section__header {
   display: grid;
   grid-template-columns: auto 1fr auto;
+
   gap: 1rem;
+
   margin-bottom: 0.75rem;
-  padding-inline: .5rem;
-  padding-block: .3rem;
+
+  padding-inline: 0.5rem;
+  padding-block: 0.3rem;
+
   color: var(--color-section-text);
   background-color: var(--color-section-header-background);
+
   border-radius: var(--border-radius-header, 0px);
 }
 
@@ -330,56 +402,81 @@
   display: inline-flex;
   align-items: center;
   align-self: center;
+
   margin: 0;
+
+  font-size: var(--font-size-section-title);
+  font-weight: var(--font-weight-section-title);
+  line-height: var(--line-height-tight);
+
   color: var(--color-section-title);
-  font-size: larger;
-  font-weight: 500;
+}
+
+.cxp-sub-section > .cxp-section__header .cxp-section__title {
+  font-size: var(--font-size-subsection-title);
+  font-weight: var(--font-weight-subsection-title);
 }
 
 .cxp-section__description {
   margin-top: 0.25rem;
+
+  font-size: var(--font-size-description);
+
   color: var(--color-section-text);
 }
 
+
 /* ========================================
-   Body
+   Section Body
    ======================================== */
 
 .cxp-section__body {
   flex: 1;
+
   color: var(--color-section-text);
   background-color: transparent;
 }
 
+
 /* ========================================
-   Footer
+   Section Footer
    ======================================== */
 
 .cxp-section__footer {
   display: flex;
   justify-content: flex-end;
   align-items: center;
+
   gap: 0.5rem;
+
   padding-top: 0.75rem;
-    border-top: 1px solid var(--color-divider-primary);
   margin-top: 0.75rem;
+
+  border-top: 1px solid var(--color-divider-primary);
+
   color: var(--color-section-text);
   background-color: transparent;
 }
 
+
 /* ========================================
-   Divider
+   Horizontal and Vertical Dividers
    ======================================== */
+
 .cxp-divider-hor {
   width: 100%;
   height: 1px;
+
   border: 1px groove var(--color-border-divider);
 }
+
 .cxp-divider-vert {
   width: 1px;
   height: 100%;
+
   border: 1px groove var(--color-border-divider);
 }
+
 
 /* ========================================
    Footer
@@ -392,6 +489,8 @@
 }
 
 .cxp-footer__text {
+  font-size: var(--font-size-caption);
+
   color: var(--color-footer-text);
 }
 
@@ -412,9 +511,11 @@
   outline-color: var(--color-focus-border);
 }
 
+
 /* ========================================
-   Input
+   Input Layout
    ======================================== */
+
 .cxp-input__wrap {
   display: grid;
   grid-template-columns: 130px 1fr;
@@ -423,8 +524,10 @@
 .cxp-item-group-box {
   display: flex;
   flex-direction: column;
-  gap: .75rem;
+
+  gap: 0.75rem;
 }
+
 
 /* ========================================
    Toolbar
@@ -470,6 +573,7 @@
   color: var(--color-disabled-icon);
   background-color: transparent;
 }
+
 
 /* ========================================
    Navigation
@@ -532,6 +636,7 @@
   color: var(--color-disabled-icon);
 }
 
+
 /* ========================================
    Breadcrumb
    ======================================== */
@@ -562,6 +667,7 @@
 .cxp-breadcrumb__divider {
   color: var(--color-breadcrumb-divider);
 }
+
 
 /* ========================================
    Layout Panel
@@ -594,8 +700,9 @@
   background-color: var(--color-panel-background);
 }
 
+
 /* ========================================
-   Divider
+   Layout Divider
    ======================================== */
 
 .cxp-layout-divider,
@@ -611,6 +718,7 @@
   border-color: var(--color-divider-strong);
 }
 
+
 /* ========================================
    Scrollbar
    ======================================== */
@@ -619,7 +727,9 @@
 .cxp-main-content,
 .cxp-page,
 .cxp-layout-panel__body {
-  scrollbar-color: var(--color-scrollbar-thumb) var(--color-scrollbar-track);
+  scrollbar-color:
+    var(--color-scrollbar-thumb)
+    var(--color-scrollbar-track);
 }
 
 .cxp-sidebar::-webkit-scrollbar-track,
@@ -650,6 +760,7 @@
   background-color: var(--color-scrollbar-thumb-active);
 }
 
+
 /* ========================================
    Text Selection
    ======================================== */
@@ -659,9 +770,11 @@
   background-color: var(--color-text-selection-background);
 }
 
+
 /* ========================================
    Modal
    ======================================== */
+
 .cxp-modal-overlay {
   position: fixed;
   inset: 0;
@@ -679,8 +792,3 @@
   background: var(--color-modal-background);
   border: var(--width-line-04) solid var(--color-modal-border);
 }
-
-
-
-
-

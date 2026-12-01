@@ -1,0 +1,477 @@
+<div class="page">
+
+  <!-- ================================== -->
+  <!-- Page Heading                       -->
+  <!-- ================================== -->
+
+  <div class="page-heading">
+
+    <h1>New Subscriber</h1>
+
+  </div>
+
+  <!-- ================================== -->
+  <!-- Loading References                 -->
+  <!-- ================================== -->
+
+  @if (state.isLoading()) {
+
+    <section
+      class="panel"
+      role="status"
+    >
+
+      <span class="status-message">
+
+        Loading registration references...
+
+      </span>
+
+    </section>
+
+  } @else if (!state.references()) {
+
+    <!-- ================================ -->
+    <!-- Reference Loading Error          -->
+    <!-- ================================ -->
+
+    <section class="panel">
+
+      <div
+        class="message"
+        role="alert"
+      >
+
+        {{
+          state.error()
+            || 'Registration references are unavailable.'
+        }}
+
+      </div>
+
+      <div class="actions">
+
+        <cxp-button
+
+          type="button"
+
+          variant="primary"
+
+          size="sm"
+
+          (clicked)="loadReferences()"
+
+        >
+          Retry
+        </cxp-button>
+
+      </div>
+
+    </section>
+
+  } @else if (state.result(); as result) {
+
+    <!-- ================================ -->
+    <!-- Registration Confirmation        -->
+    <!-- ================================ -->
+
+    <section
+      class="registration-confirmation"
+      aria-labelledby="registration-success-title"
+      role="status"
+    >
+
+      <!-- ============================== -->
+      <!-- Confirmation Heading           -->
+      <!-- ============================== -->
+
+      <header class="confirmation-heading">
+
+        <span
+          class="confirmation-icon"
+          aria-hidden="true"
+        >
+          ✓
+        </span>
+
+        <h2 id="registration-success-title">
+
+          Registration Successful
+
+        </h2>
+
+      </header>
+
+      <!-- ============================== -->
+      <!-- Registration Reference         -->
+      <!-- ============================== -->
+
+      <div class="registration-reference">
+
+        <span class="reference-label">
+
+          Registration Reference
+
+        </span>
+
+        <span class="reference-value">
+
+          {{ result.registrationReferenceCode }}
+
+        </span>
+
+      </div>
+
+      <!-- ============================== -->
+      <!-- Registration Statement         -->
+      <!-- ============================== -->
+
+      <p>
+
+        The subscriber registration for
+
+        <span class="confirmation-value">
+          {{ result.subscriberName }}
+        </span>,
+
+        with subscriber code
+
+        <span class="confirmation-value">
+          {{ result.subscriberCode }}
+        </span>,
+
+        has been successfully created under the
+
+        <span class="confirmation-value">
+          {{ result.planName }} Subscription Plan
+        </span>
+
+        with a
+
+        <span class="confirmation-value">
+          {{
+            result.billingInterval === 'MONTH'
+              ? 'monthly'
+              : 'annual'
+          }}
+        </span>
+
+        billing interval.
+
+      </p>
+
+      <!-- ============================== -->
+      <!-- Subscription Owner Statement   -->
+      <!-- ============================== -->
+
+      <p>
+
+        <span class="confirmation-value">
+
+          {{
+            ownerFullName()
+              || 'The designated owner'
+          }}
+
+        </span>
+
+        has been designated as the
+        Subscription Owner and intended
+        account holder, with
+
+        <span class="confirmation-value">
+          {{ result.ownerEmail }}
+        </span>
+
+        as the registered email address.
+
+      </p>
+
+      <!-- ============================== -->
+      <!-- Registration Status Statement  -->
+      <!-- ============================== -->
+
+      <p>
+
+        The registration is currently
+
+        <span class="confirmation-value">
+          pending activation
+        </span>.
+
+        @if (result.isCodeReserved) {
+
+          The subscriber code has been reserved.
+
+        }
+
+        @if (result.isInvitationSent) {
+
+          The account activation invitation
+          has been sent to
+
+          <span class="confirmation-value">
+            {{ result.ownerEmail }}
+          </span>.
+
+        } @else {
+
+          The account activation invitation
+          has not yet been sent.
+
+        }
+
+      </p>
+
+      <!-- ============================== -->
+      <!-- Account Activation Statement   -->
+      <!-- ============================== -->
+
+      <p>
+
+        The subscription will become active
+        once the Subscription Owner successfully
+        completes the required account
+        verification and activation process.
+
+      </p>
+
+      <!-- ============================== -->
+      <!-- Reference Retention Statement  -->
+      <!-- ============================== -->
+
+      <p>
+
+        Please retain the registration reference
+        for future inquiries and registration
+        tracking.
+
+      </p>
+
+    </section>
+
+    <!-- ================================ -->
+    <!-- Confirmation Action              -->
+    <!-- ================================ -->
+
+    <div class="actions">
+
+      <cxp-button
+
+        type="button"
+
+        variant="primary"
+
+        size="sm"
+
+        [disabled]="state.isSubmitting()"
+
+        (clicked)="newRegistration()"
+
+      >
+        New Registration
+      </cxp-button>
+
+    </div>
+
+  } @else {
+
+    <!-- ================================ -->
+    <!-- Registration Steps               -->
+    <!-- ================================ -->
+
+    <cxp-stepper-default
+
+      orientation="horizontal"
+
+      size="xs"
+
+      [showConnectors]="false"
+
+      [wrap]="true"
+
+      accessibleLabel="Registration progress"
+
+    >
+
+      @for (step of steps; track step.number) {
+
+        <cxp-step-default
+
+          size="xs"
+
+          [state]="
+            state.step() === step.number
+              ? 'active'
+              : state.step() > step.number
+                ? 'completed'
+                : 'inactive'
+          "
+
+          [number]="
+            state.step() > step.number
+              ? '✓'
+              : step.number
+          "
+
+          [label]="step.name"
+
+          [accessibleLabel]="
+            step.name
+              + (
+                state.step() > step.number
+                  ? ', completed'
+                  : state.step() === step.number
+                    ? ', current step'
+                    : ', pending'
+              )
+          "
+
+        />
+
+      }
+
+    </cxp-stepper-default>
+
+    <!-- ================================ -->
+    <!-- Registration Content             -->
+    <!-- ================================ -->
+
+    <section
+
+      class="panel wizard-content"
+
+      [attr.inert]="
+        state.isSubmitting() ? '' : null
+      "
+
+      [attr.aria-busy]="
+        state.isSubmitting()
+      "
+
+    >
+
+      @switch (state.step()) {
+
+        @case (1) {
+
+          <app-subscriber-information />
+
+        }
+
+        @case (2) {
+
+          <app-subscriber-representative />
+
+        }
+
+        @case (3) {
+
+          <app-subscriber-subscription />
+
+        }
+
+        @case (4) {
+
+          <app-subscriber-owner />
+
+        }
+
+        @case (5) {
+
+          <app-subscriber-review />
+
+        }
+
+      }
+
+    </section>
+
+    <!-- ================================ -->
+    <!-- Registration Error               -->
+    <!-- ================================ -->
+
+    @if (state.error(); as error) {
+
+      <div
+        class="message"
+        role="alert"
+      >
+
+        {{ error }}
+
+      </div>
+
+    }
+
+    <!-- ================================ -->
+    <!-- Wizard Actions                   -->
+    <!-- ================================ -->
+
+    <div class="actions">
+
+      @if (state.step() > 1) {
+
+        <cxp-button
+
+          type="button"
+
+          variant="secondary"
+
+          size="sm"
+
+          [disabled]="state.isSubmitting()"
+
+          (clicked)="previous()"
+
+        >
+          Previous
+        </cxp-button>
+
+      }
+
+      @if (state.step() < 5) {
+
+        <cxp-button
+
+          type="button"
+
+          variant="primary"
+
+          size="sm"
+
+          [disabled]="!state.canNext()"
+
+          (clicked)="next()"
+
+        >
+          Next
+        </cxp-button>
+
+      } @else {
+
+        <cxp-button
+
+          type="button"
+
+          variant="primary"
+
+          size="sm"
+
+          [disabled]="!state.canSubmit()"
+
+          [loading]="state.isSubmitting()"
+
+          (clicked)="register()"
+
+        >
+          Register Subscriber
+        </cxp-button>
+
+      }
+
+    </div>
+
+  }
+
+</div>

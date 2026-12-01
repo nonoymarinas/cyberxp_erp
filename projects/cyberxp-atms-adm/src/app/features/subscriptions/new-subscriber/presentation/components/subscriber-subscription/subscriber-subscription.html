@@ -1,0 +1,281 @@
+<section class="panel">
+
+  <!-- ================================== -->
+  <!-- Panel Heading                      -->
+  <!-- ================================== -->
+
+  <header class="panel-heading">
+
+    <h2>Select Subscription Plan</h2>
+
+  </header>
+
+  <!-- ================================== -->
+  <!-- Subscription Form                  -->
+  <!-- ================================== -->
+
+  <section
+    class="subscription-form"
+    aria-label="Subscription information"
+  >
+
+    <!-- ================================ -->
+    <!-- Subscription Plan                -->
+    <!-- ================================ -->
+
+    <div class="field">
+
+      <cxp-label-field
+        text="Subscription Plan"
+        size="md"
+        required
+      />
+
+      <cxp-input-select
+
+        name="subscriptionPlan"
+
+        size="sm"
+
+        placeholder="Select subscription plan"
+
+        [required]="true"
+
+        [readonly]="true"
+
+        [options]="planOptions()"
+
+        [value]="
+          selectedPlan()?.planCode ?? null
+        "
+
+      />
+
+    </div>
+
+    <!-- ================================ -->
+    <!-- Billing Interval                 -->
+    <!-- ================================ -->
+
+    <div class="field">
+
+      <cxp-label-field
+        text="Billing Interval"
+        size="md"
+        required
+      />
+
+      <cxp-input-select
+
+        name="billingInterval"
+
+        size="sm"
+
+        placeholder="Select billing interval"
+
+        [required]="true"
+
+        [options]="billingIntervalOptions()"
+
+        [value]="
+          state.subscription().billingInterval
+        "
+
+        [disabled]="
+          freePlans().length === 0
+        "
+
+        (valueChange)="
+          updateBillingInterval($event)
+        "
+
+      />
+
+    </div>
+
+  </section>
+
+  <!-- ================================== -->
+  <!-- Subscription Summary               -->
+  <!-- ================================== -->
+
+  @if (selectedPlan(); as plan) {
+
+    <section
+      class="plan-summary"
+      aria-label="Subscription summary"
+    >
+
+      <!-- ============================== -->
+      <!-- Subscription Summary           -->
+      <!-- ============================== -->
+
+      <section class="summary-section">
+
+        <header class="section-heading">
+
+          <cxp-icon-subscription-plans
+            size="sm"
+          />
+
+          <h3>Subscription Summary</h3>
+
+        </header>
+
+        <dl class="summary-fields">
+
+          <!-- Subscription Plan -->
+
+          <div class="summary-row">
+
+            <dt>Subscription Plan</dt>
+
+            <dd>
+
+              <cxp-display-value
+
+                size="md"
+
+                [value]="plan.planName"
+
+              />
+
+            </dd>
+
+          </div>
+
+          <!-- Billing Interval -->
+
+          <div class="summary-row">
+
+            <dt>Billing Interval</dt>
+
+            <dd>
+
+              <cxp-display-value
+
+                size="md"
+
+                [value]="
+                  plan.billingInterval === 'MONTH'
+                    ? 'Monthly'
+                    : 'Annual'
+                "
+
+              />
+
+            </dd>
+
+          </div>
+
+          <!-- Subscription Price -->
+
+          <div class="summary-row">
+
+            <dt>Subscription Price</dt>
+
+            <dd>
+
+              <cxp-display-value
+
+                size="md"
+
+                [value]="
+                  plan.priceAmount
+                    | currency
+                      : plan.currencyCode
+                      : 'symbol'
+                      : '1.2-2'
+                "
+
+              />
+
+            </dd>
+
+          </div>
+
+        </dl>
+
+      </section>
+
+      <!-- ============================== -->
+      <!-- Included in Subscription       -->
+      <!-- ============================== -->
+
+      <section class="summary-section">
+
+        <header class="section-heading">
+
+          <cxp-icon-menu-records
+            size="sm"
+          />
+
+          <h3>Included in Subscription</h3>
+
+        </header>
+
+        <dl class="summary-fields">
+
+          @for (
+            entitlement of plan.entitlements;
+            track entitlement.code
+          ) {
+
+            <div class="summary-row">
+
+              <dt>
+
+                {{ entitlement.name }}
+
+              </dt>
+
+              <dd>
+
+                <cxp-display-value
+
+                  size="md"
+
+                  [value]="
+                    formatEntitlement(entitlement)
+                  "
+
+                />
+
+              </dd>
+
+            </div>
+
+          }
+
+        </dl>
+
+        @if (plan.entitlements.length === 0) {
+
+          <p class="plan-message">
+
+            No inclusions are configured
+            for this subscription plan.
+
+          </p>
+
+        }
+
+      </section>
+
+    </section>
+
+  } @else {
+
+    <p
+      class="plan-message"
+      role="status"
+    >
+
+      No eligible subscription plan
+      is currently selected.
+
+    </p>
+
+  }
+
+</section>

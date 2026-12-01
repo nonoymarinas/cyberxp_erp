@@ -1,0 +1,514 @@
+@if (hasPlatformAccess()) {
+
+  <cxp-layout-main
+    [(sidebarOpen)]="sidebarOpen"
+    [(sidebarWidth)]="sidebarWidth"
+  >
+
+    <!-- ==================================
+         HEADER
+    =================================== -->
+
+    <div
+      layout-header
+      class="header"
+    >
+
+      <cxp-icon-app-nav
+        size="xs"
+        fill="filled"
+      />
+
+      <strong class="header-title">
+        CXP-ATMS-ADM — Platform Administration
+      </strong>
+
+      <span class="spacer"></span>
+
+      <cxp-input-select
+        [options]="themes"
+        [value]="theme"
+        (valueChange)="changeTheme($event)"
+      />
+
+    </div>
+
+    <!-- ==================================
+         SIDEBAR
+    =================================== -->
+
+    <div
+      layout-sidebar
+      class="navigation"
+    >
+
+      <p class="section">
+        PLATFORM ADMIN
+      </p>
+
+      <!-- DASHBOARD -->
+
+      <cxp-menu-sidebar-item
+        route="/app/dashboard"
+      >
+
+        <cxp-icon-dashboard
+          start
+          size="sm"
+          fill="outline"
+          [strokeWidth]="iconStrokeWidth"
+        />
+
+        <span label>
+          Dashboard
+        </span>
+
+      </cxp-menu-sidebar-item>
+
+      <!-- AUTHORIZED MENU GROUPS -->
+
+      @for (
+        group of menu();
+        track group.label
+      ) {
+
+        <cxp-menu-sidebar-item
+          [group]="true"
+        >
+
+          @switch (group.label) {
+
+            @case ('Subscriptions') {
+
+              <cxp-icon-subscriptions
+                start
+                size="sm"
+                fill="outline"
+                [strokeWidth]="iconStrokeWidth"
+              />
+
+            }
+
+            @case ('Users') {
+
+              <cxp-icon-accounts
+                start
+                size="sm"
+                fill="outline"
+                [strokeWidth]="iconStrokeWidth"
+              />
+
+            }
+
+            @case ('Roles & Permissions') {
+
+              <cxp-icon-access-management
+                start
+                size="sm"
+                fill="outline"
+                [strokeWidth]="iconStrokeWidth"
+              />
+
+            }
+
+            @case ('Applications') {
+
+              <cxp-icon-applications
+                start
+                size="sm"
+                fill="outline"
+                [strokeWidth]="iconStrokeWidth"
+              />
+
+            }
+
+            @case ('Security & Audit') {
+
+              <cxp-icon-my-security
+                start
+                size="sm"
+                fill="outline"
+                [strokeWidth]="iconStrokeWidth"
+              />
+
+            }
+
+            @case ('Settings') {
+
+              <cxp-icon-platform-configuration
+                start
+                size="sm"
+                fill="outline"
+                [strokeWidth]="iconStrokeWidth"
+              />
+
+            }
+
+            @default {
+
+              <cxp-icon-accounts
+                start
+                size="sm"
+                fill="outline"
+                [strokeWidth]="iconStrokeWidth"
+              />
+
+            }
+
+          }
+
+          <span label>
+            {{ group.label }}
+          </span>
+
+          <!-- AUTHORIZED SUBMENU ITEMS -->
+
+          @for (
+            item of group.children;
+            track item.path
+          ) {
+
+            <cxp-menu-sidebar-item
+              [route]="'/app/' + item.path"
+              [exact]="true"
+            >
+
+              @switch (item.path) {
+
+                @case ('subscriptions/subscribers') {
+
+                  <cxp-icon-subscribers
+                    start
+                    size="xs"
+                    fill="outline"
+                    [strokeWidth]="iconStrokeWidth"
+                  />
+
+                }
+
+                @case ('subscriptions/new-subscriber') {
+
+                  <cxp-icon-new-subscriber
+                    start
+                    size="xs"
+                    fill="outline"
+                    [strokeWidth]="iconStrokeWidth"
+                  />
+
+                }
+
+                @case ('subscriptions/subscriptions') {
+
+                  <cxp-icon-subscriptions
+                    start
+                    size="xs"
+                    fill="outline"
+                    [strokeWidth]="iconStrokeWidth"
+                  />
+
+                }
+
+                @case ('subscriptions/plans') {
+
+                  <cxp-icon-subscription-plans
+                    start
+                    size="xs"
+                    fill="outline"
+                    [strokeWidth]="iconStrokeWidth"
+                  />
+
+                }
+
+                @case ('subscriptions/entitlements') {
+
+                  <cxp-icon-entitlements
+                    start
+                    size="xs"
+                    fill="outline"
+                    [strokeWidth]="iconStrokeWidth"
+                  />
+
+                }
+
+                @case ('subscriptions/renewals') {
+
+                  <cxp-icon-renewals
+                    start
+                    size="xs"
+                    fill="outline"
+                    [strokeWidth]="iconStrokeWidth"
+                  />
+
+                }
+
+                @case ('subscriptions/history') {
+
+                  <cxp-icon-menu-history
+                    start
+                    size="xs"
+                    fill="outline"
+                    [strokeWidth]="iconStrokeWidth"
+                  />
+
+                }
+
+                @case ('users/user-accounts') {
+
+                  <cxp-icon-user-accounts
+                    start
+                    size="xs"
+                    fill="outline"
+                    [strokeWidth]="iconStrokeWidth"
+                  />
+
+                }
+
+                @case ('users/platform-administrators') {
+
+                  <cxp-icon-administrators
+                    start
+                    size="xs"
+                    fill="outline"
+                    [strokeWidth]="iconStrokeWidth"
+                  />
+
+                }
+
+                @case ('users/subscriber-administrators') {
+
+                  <cxp-icon-administrators
+                    start
+                    size="xs"
+                    fill="outline"
+                    [strokeWidth]="iconStrokeWidth"
+                  />
+
+                }
+
+                @case ('users/pending-activations') {
+
+                  <cxp-icon-menu-pending
+                    start
+                    size="xs"
+                    fill="outline"
+                    [strokeWidth]="iconStrokeWidth"
+                  />
+
+                }
+
+                @case ('roles-permissions/roles') {
+
+                  <cxp-icon-roles
+                    start
+                    size="xs"
+                    fill="outline"
+                    [strokeWidth]="iconStrokeWidth"
+                  />
+
+                }
+
+                @case ('roles-permissions/permissions') {
+
+                  <cxp-icon-permissions
+                    start
+                    size="xs"
+                    fill="outline"
+                    [strokeWidth]="iconStrokeWidth"
+                  />
+
+                }
+
+                @case ('roles-permissions/role-assignments') {
+
+                  <cxp-icon-user-roles
+                    start
+                    size="xs"
+                    fill="outline"
+                    [strokeWidth]="iconStrokeWidth"
+                  />
+
+                }
+
+                @case ('applications/application-registry') {
+
+                  <cxp-icon-application-registry
+                    start
+                    size="xs"
+                    fill="outline"
+                    [strokeWidth]="iconStrokeWidth"
+                  />
+
+                }
+
+                @case ('applications/modules') {
+
+                  <cxp-icon-application-modules
+                    start
+                    size="xs"
+                    fill="outline"
+                    [strokeWidth]="iconStrokeWidth"
+                  />
+
+                }
+
+                @case ('applications/application-permissions') {
+
+                  <cxp-icon-application-access
+                    start
+                    size="xs"
+                    fill="outline"
+                    [strokeWidth]="iconStrokeWidth"
+                  />
+
+                }
+
+                @case ('security-audit/active-sessions') {
+
+                  <cxp-icon-active-sessions
+                    start
+                    size="xs"
+                    fill="outline"
+                    [strokeWidth]="iconStrokeWidth"
+                  />
+
+                }
+
+                @case ('security-audit/authentication-logs') {
+
+                  <cxp-icon-authentication-logs
+                    start
+                    size="xs"
+                    fill="outline"
+                    [strokeWidth]="iconStrokeWidth"
+                  />
+
+                }
+
+                @case ('security-audit/authorization-logs') {
+
+                  <cxp-icon-authorization-logs
+                    start
+                    size="xs"
+                    fill="outline"
+                    [strokeWidth]="iconStrokeWidth"
+                  />
+
+                }
+
+                @case ('security-audit/audit-logs') {
+
+                  <cxp-icon-audit-logs
+                    start
+                    size="xs"
+                    fill="outline"
+                    [strokeWidth]="iconStrokeWidth"
+                  />
+
+                }
+
+                @case ('security-audit/security-events') {
+
+                  <cxp-icon-security-events
+                    start
+                    size="xs"
+                    fill="outline"
+                    [strokeWidth]="iconStrokeWidth"
+                  />
+
+                }
+
+                @case ('settings/general-settings') {
+
+                  <cxp-icon-settings-nav
+                    start
+                    size="xs"
+                    fill="outline"
+                  />
+
+                }
+
+                @case ('settings/security-policies') {
+
+                  <cxp-icon-security-policies
+                    start
+                    size="xs"
+                    fill="outline"
+                    [strokeWidth]="iconStrokeWidth"
+                  />
+
+                }
+
+                @case ('settings/reference-data') {
+
+                  <cxp-icon-reference-data
+                    start
+                    size="xs"
+                    fill="outline"
+                    [strokeWidth]="iconStrokeWidth"
+                  />
+
+                }
+
+                @default {
+
+                  <cxp-icon-dashboard
+                    start
+                    size="xs"
+                    fill="outline"
+                    [strokeWidth]="iconStrokeWidth"
+                  />
+
+                }
+
+              }
+
+              <span label>
+                {{ item.label }}
+              </span>
+
+            </cxp-menu-sidebar-item>
+
+          }
+
+        </cxp-menu-sidebar-item>
+
+      }
+
+    </div>
+
+    <!-- ==================================
+         FOOTER
+    =================================== -->
+
+    <div
+      layout-footer
+      class="footer"
+    >
+
+      © 2026 CyberXP ERP
+
+    </div>
+
+  </cxp-layout-main>
+
+} @else if (isLoading()) {
+
+  <div class="preview-disabled">
+
+    <p>
+      Loading platform permissions...
+    </p>
+
+  </div>
+
+} @else {
+
+  <div class="preview-disabled">
+
+    <p>
+      Platform access denied.
+    </p>
+
+  </div>
+
+}

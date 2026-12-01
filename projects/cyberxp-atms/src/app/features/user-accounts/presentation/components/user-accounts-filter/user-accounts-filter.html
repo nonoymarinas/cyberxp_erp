@@ -1,0 +1,139 @@
+<section
+  class="user-accounts-filter"
+  aria-label="User accounts filters"
+>
+
+  <!-- ================================== -->
+  <!-- Tenant Selection                   -->
+  <!-- ================================== -->
+
+  <div class="filter-field filter-field--tenant">
+
+    <div class="filter-field__label">
+      Tenant
+    </div>
+
+    <cxp-input-select
+      name="tenantId"
+      size="md"
+      [options]="tenantOptions()"
+      [value]="tenantId()"
+      [disabled]="isTenantsLoading()"
+      [allowCustomValue]="false"
+      [placeholder]="
+        isTenantsLoading()
+          ? 'Loading tenants...'
+          : 'Select tenant'
+      "
+      noResultsText="No available tenants"
+      (valueChange)="onTenantChange($event)"
+    />
+
+  </div>
+
+
+  <!-- ================================== -->
+  <!-- Account Status                     -->
+  <!-- ================================== -->
+
+  <div class="filter-field filter-field--status">
+
+    <div class="filter-field__label">
+      Account Status
+    </div>
+
+    <cxp-input-select
+      name="accountStatus"
+      size="md"
+      placeholder="All Statuses"
+      [options]="statusOptions"
+      [value]="status()"
+      [disabled]="!hasTenant()"
+      [allowCustomValue]="false"
+      (valueChange)="onStatusChange($event)"
+    />
+
+  </div>
+
+
+  <!-- ================================== -->
+  <!-- Search                             -->
+  <!-- ================================== -->
+
+  <div class="filter-field filter-field--search">
+
+    <div class="filter-field__label">
+      Search
+    </div>
+
+    <cxp-input-search
+      name="userSearch"
+      size="md"
+      placeholder="Search username, name or email"
+      autocomplete="off"
+      [value]="searchText()"
+      [disabled]="!hasTenant()"
+      [invalid]="isSearchInvalid()"
+      (valueChange)="onSearchChange($event)"
+    />
+
+    @if (isSearchInvalid()) {
+
+      <div
+        class="filter-field__error"
+        role="alert"
+      >
+        Search cannot exceed 200 characters.
+      </div>
+
+    }
+
+  </div>
+
+
+  <!-- ================================== -->
+  <!-- Filter Actions                     -->
+  <!-- ================================== -->
+
+  <div class="filter-actions">
+
+    <button
+      type="button"
+      class="filter-button"
+      [disabled]="
+        !hasTenant() ||
+        isLoading() ||
+        isSearchInvalid() ||
+        hasPendingSearch()
+      "
+      (click)="onRefresh()"
+    >
+
+      @if (isLoading()) {
+
+        Loading...
+
+      } @else {
+
+        Refresh
+
+      }
+
+    </button>
+
+
+    <button
+      type="button"
+      class="filter-button"
+      [disabled]="
+        !hasTenant() ||
+        !hasFilters()
+      "
+      (click)="onReset()"
+    >
+      Reset
+    </button>
+
+  </div>
+
+</section>

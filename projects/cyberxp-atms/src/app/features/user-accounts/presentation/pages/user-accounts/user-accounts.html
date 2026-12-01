@@ -1,0 +1,278 @@
+<div class="cxp-page user-accounts-page">
+
+  <!-- ==================================
+       Page Header
+       ================================== -->
+
+  <header class="page-header">
+
+    <div class="page-header__content">
+
+      <h1 class="page-header__title">
+        User Accounts
+      </h1>
+
+      <div class="page-header__description">
+        Manage tenant user accounts and
+        account security status.
+      </div>
+
+    </div>
+
+
+    <!-- ==================================
+         Add User
+         ================================== -->
+
+    @if (isAddUserAvailable && canCreateUsers()) {
+
+      <div class="page-header__actions">
+
+        <button
+          type="button"
+          class="add-user-button"
+          (click)="onAddUser()"
+        >
+
+          <span
+            class="add-user-button__icon"
+            aria-hidden="true"
+          >
+            +
+          </span>
+
+          Add User
+
+        </button>
+
+      </div>
+
+    }
+
+  </header>
+
+
+  <!-- ==================================
+       Administrative Tenant Loading
+       ================================== -->
+
+  @if (isTenantsLoading()) {
+
+    <section
+      class="page-message"
+      role="status"
+    >
+
+      Loading administrative tenants...
+
+    </section>
+
+  }
+
+
+  <!-- ==================================
+       Administrative Tenant Error
+       ================================== -->
+
+  @else if (tenantsError(); as message) {
+
+    <section
+      class="page-message page-message--error"
+      role="alert"
+    >
+
+      <div>
+        {{ message }}
+      </div>
+
+      <button
+        type="button"
+        class="retry-button"
+        (click)="onRetryTenants()"
+      >
+        Retry
+      </button>
+
+    </section>
+
+  }
+
+
+  <!-- ==================================
+       Administrative Context Unavailable
+       ================================== -->
+
+  @else if (!isTenantsLoaded()) {
+
+    <section class="page-message">
+
+      <div>
+        Administrative access information
+        is unavailable.
+      </div>
+
+      <button
+        type="button"
+        class="retry-button"
+        (click)="onRetryTenants()"
+      >
+        Retry
+      </button>
+
+    </section>
+
+  }
+
+
+  <!-- ==================================
+       No Authorized Tenants
+       ================================== -->
+
+  @else if (authorizedTenants().length === 0) {
+
+    <section class="page-message">
+
+      <div>
+        No authorized user administration
+        tenants are available.
+      </div>
+
+      <button
+        type="button"
+        class="retry-button"
+        (click)="onRetryTenants()"
+      >
+        Refresh Access
+      </button>
+
+    </section>
+
+  }
+
+
+  <!-- ==================================
+       User Accounts Content
+       ================================== -->
+
+  @else {
+
+    <div class="page-content">
+
+
+      <!-- ==============================
+           Summary
+           ============================== -->
+
+      <app-user-accounts-summary
+
+        [summary]="
+          canReadUsers()
+            ? state.summary()
+            : null
+        "
+
+        [isLoading]="
+          canReadUsers() &&
+          state.isLoading()
+        "
+
+      />
+
+
+      <!-- ==============================
+           Filters
+           ============================== -->
+
+      <app-user-accounts-filter
+
+        [tenants]="tenantOptions()"
+
+        [tenantId]="state.tenantId()"
+
+        [search]="state.search()"
+
+        [status]="state.status()"
+
+        [isLoading]="state.isLoading()"
+
+        [isTenantsLoading]="isTenantsLoading()"
+
+        (tenantChange)="onTenantChange($event)"
+
+        (searchChange)="onSearchChange($event)"
+
+        (statusChange)="onStatusChange($event)"
+
+        (refresh)="onRefresh()"
+
+        (reset)="onResetFilters()"
+
+      />
+
+
+      <!-- ==============================
+           User Accounts Table
+           ============================== -->
+
+      <app-user-accounts-table
+
+        [items]="
+          canReadUsers()
+            ? state.items()
+            : []
+        "
+
+        [pageNumber]="state.pageNumber()"
+
+        [pageSize]="state.pageSize()"
+
+        [totalRecords]="
+          canReadUsers()
+            ? state.totalRecords()
+            : 0
+        "
+
+        [totalPages]="
+          canReadUsers()
+            ? state.totalPages()
+            : 0
+        "
+
+        [hasTenant]="canReadUsers()"
+
+        [isLoading]="
+          canReadUsers() &&
+          state.isLoading()
+        "
+
+        [isLoaded]="
+          canReadUsers() &&
+          state.isLoaded()
+        "
+
+        [error]="
+          canReadUsers()
+            ? state.error()
+            : null
+        "
+
+        [canManageUsers]="
+          isManageUserAvailable &&
+          canUpdateUsers()
+        "
+
+        (pageChange)="onPageChange($event)"
+
+        (pageSizeChange)="onPageSizeChange($event)"
+
+        (viewUser)="onViewUser($event)"
+
+        (retry)="onRefresh()"
+
+      />
+
+    </div>
+
+  }
+
+</div>

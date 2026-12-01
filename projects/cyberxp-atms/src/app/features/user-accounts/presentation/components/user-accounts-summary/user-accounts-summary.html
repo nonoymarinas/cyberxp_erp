@@ -1,0 +1,154 @@
+<section
+  class="user-accounts-summary"
+  aria-label="User accounts summary"
+  [attr.aria-busy]="isLoading()"
+>
+
+  <!-- ================================== -->
+  <!-- Total Users                        -->
+  <!-- ================================== -->
+
+  <div class="summary-card">
+
+    <div class="summary-card__label">
+      Total Users
+    </div>
+
+    <div class="summary-card__value">
+
+      @if (isLoading()) {
+
+        <span class="summary-card__placeholder">
+          —
+        </span>
+
+      } @else if (summary(); as data) {
+
+        {{ data.totalUsers | number }}
+
+      } @else {
+
+        —
+
+      }
+
+    </div>
+
+    <div class="summary-card__description">
+      All user accounts
+    </div>
+
+  </div>
+
+
+  <!-- ================================== -->
+  <!-- Active Users                       -->
+  <!-- ================================== -->
+
+  <div class="summary-card">
+
+    <div class="summary-card__label">
+      Active Users
+    </div>
+
+    <div class="summary-card__value">
+
+      @if (isLoading()) {
+
+        <span class="summary-card__placeholder">
+          —
+        </span>
+
+      } @else if (summary(); as data) {
+
+        {{ data.activeUsers | number }}
+
+      } @else {
+
+        —
+
+      }
+
+    </div>
+
+    <div class="summary-card__description">
+      Accounts marked active
+    </div>
+
+  </div>
+
+
+  <!-- ================================== -->
+  <!-- Inactive Users                     -->
+  <!-- ================================== -->
+
+  <div class="summary-card">
+
+    <div class="summary-card__label">
+      Inactive Users
+    </div>
+
+    <div class="summary-card__value">
+
+      @if (isLoading()) {
+
+        <span class="summary-card__placeholder">
+          —
+        </span>
+
+      } @else if (summary(); as data) {
+
+        {{ data.inactiveUsers | number }}
+
+      } @else {
+
+        —
+
+      }
+
+    </div>
+
+    <div class="summary-card__description">
+      Accounts marked inactive
+    </div>
+
+  </div>
+
+
+  <!-- ================================== -->
+  <!-- Locked Users                       -->
+  <!-- ================================== -->
+
+  <div class="summary-card">
+
+    <div class="summary-card__label">
+      Locked Users
+    </div>
+
+    <div class="summary-card__value">
+
+      @if (isLoading()) {
+
+        <span class="summary-card__placeholder">
+          —
+        </span>
+
+      } @else if (summary(); as data) {
+
+        {{ data.lockedUsers | number }}
+
+      } @else {
+
+        —
+
+      }
+
+    </div>
+
+    <div class="summary-card__description">
+      Accounts currently locked
+    </div>
+
+  </div>
+
+</section>

@@ -1,0 +1,516 @@
+
+<div class="account-overview">
+
+  <!-- ========================================
+       ACCOUNT INFORMATION
+       ======================================== -->
+
+  <section class="overview-section">
+
+    <header class="section-header">
+
+      <h2 class="section-title">
+
+        Account Information
+
+      </h2>
+
+      <p class="section-description">
+
+        User identity and contact information.
+
+      </p>
+
+    </header>
+
+
+    <dl class="details-list">
+
+      <!-- User ID -->
+
+      <div class="detail-item">
+
+        <dt class="detail-label">
+
+          User ID
+
+        </dt>
+
+        <dd class="detail-value">
+
+          {{ account().userId }}
+
+        </dd>
+
+      </div>
+
+
+      <!-- Username -->
+
+      <div class="detail-item">
+
+        <dt class="detail-label">
+
+          Username
+
+        </dt>
+
+        <dd class="detail-value">
+
+          {{ account().username }}
+
+        </dd>
+
+      </div>
+
+
+      <!-- Display Name -->
+
+      <div class="detail-item">
+
+        <dt class="detail-label">
+
+          Display Name
+
+        </dt>
+
+        <dd class="detail-value">
+
+          {{ account().displayName }}
+
+        </dd>
+
+      </div>
+
+
+      <!-- Email Address -->
+
+      <div class="detail-item">
+
+        <dt class="detail-label">
+
+          Email Address
+
+        </dt>
+
+        <dd
+          class="detail-value"
+          [class.detail-value--muted]="
+            !account().email
+          "
+        >
+
+          {{ account().email ?? 'Not set' }}
+
+        </dd>
+
+      </div>
+
+
+      <!-- Email Verification -->
+
+      <div class="detail-item">
+
+        <dt class="detail-label">
+
+          Email Verification
+
+        </dt>
+
+        <dd class="detail-value">
+
+          <span
+            class="status-badge"
+            [class.status-badge--success]="
+              account().email &&
+              account().isEmailVerified
+            "
+          >
+
+            {{ emailVerificationStatus() }}
+
+          </span>
+
+        </dd>
+
+      </div>
+
+    </dl>
+
+  </section>
+
+
+  <!-- ========================================
+       ACCOUNT AND MEMBERSHIP
+       ======================================== -->
+
+  <section class="overview-section">
+
+    <header class="section-header">
+
+      <h2 class="section-title">
+
+        Account & Membership
+
+      </h2>
+
+      <p class="section-description">
+
+        Global account and selected tenant status.
+
+      </p>
+
+    </header>
+
+
+    <dl class="details-list">
+
+      <!-- Account Status -->
+
+      <div class="detail-item">
+
+        <dt class="detail-label">
+
+          Account Status
+
+        </dt>
+
+        <dd class="detail-value">
+
+          <span
+            class="status-badge"
+            [class.status-badge--success]="
+              account().isActive
+            "
+          >
+
+            <span
+              class="status-dot"
+              aria-hidden="true"
+            ></span>
+
+            {{ accountStatus() }}
+
+          </span>
+
+        </dd>
+
+      </div>
+
+
+      <!-- Tenant Name -->
+
+      <div class="detail-item">
+
+        <dt class="detail-label">
+
+          Tenant
+
+        </dt>
+
+        <dd class="detail-value">
+
+          {{ tenantDisplayName() }}
+
+        </dd>
+
+      </div>
+
+
+      <!-- Tenant ID -->
+
+      <div class="detail-item">
+
+        <dt class="detail-label">
+
+          Tenant ID
+
+        </dt>
+
+        <dd class="detail-value">
+
+          {{ account().tenantId }}
+
+        </dd>
+
+      </div>
+
+
+      <!-- Membership Status -->
+
+      <div class="detail-item">
+
+        <dt class="detail-label">
+
+          Tenant Membership
+
+        </dt>
+
+        <dd class="detail-value">
+
+          <span
+            class="status-badge"
+            [class.status-badge--success]="
+              account().isTenantMembershipActive
+            "
+          >
+
+            <span
+              class="status-dot"
+              aria-hidden="true"
+            ></span>
+
+            {{ membershipStatus() }}
+
+          </span>
+
+        </dd>
+
+      </div>
+
+
+      <!-- Account Creation -->
+
+      <div class="detail-item">
+
+        <dt class="detail-label">
+
+          Account Created At
+
+        </dt>
+
+        <dd class="detail-value">
+
+          {{ account().createdAt | date:'medium' }}
+
+        </dd>
+
+      </div>
+
+    </dl>
+
+  </section>
+
+
+  <!-- ========================================
+       SECURITY INFORMATION
+       ======================================== -->
+
+  <section class="overview-section">
+
+    <header class="section-header">
+
+      <h2 class="section-title">
+
+        Security Information
+
+      </h2>
+
+      <p class="section-description">
+
+        Authentication and credential status.
+
+      </p>
+
+    </header>
+
+
+    <dl class="details-list">
+
+      <!-- Password Status -->
+
+      <div class="detail-item">
+
+        <dt class="detail-label">
+
+          Password
+
+        </dt>
+
+        <dd class="detail-value">
+
+          <span
+            class="status-badge"
+            [class.status-badge--success]="
+              account().hasPassword
+            "
+          >
+
+            {{ passwordStatus() }}
+
+          </span>
+
+        </dd>
+
+      </div>
+
+
+      <!-- Password Change Required -->
+
+      <div class="detail-item">
+
+        <dt class="detail-label">
+
+          Password Change Required
+
+        </dt>
+
+        <dd class="detail-value">
+
+          <span
+            class="status-badge"
+            [class.status-badge--warning]="
+              account().hasPassword &&
+              account().mustChangePassword
+            "
+          >
+
+            {{ passwordChangeStatus() }}
+
+          </span>
+
+        </dd>
+
+      </div>
+
+
+      <!-- Multi-Factor Authentication -->
+
+      <div class="detail-item">
+
+        <dt class="detail-label">
+
+          Multi-Factor Authentication
+
+        </dt>
+
+        <dd class="detail-value">
+
+          <span
+            class="status-badge"
+            [class.status-badge--success]="
+              account().twoFactorEnabled
+            "
+          >
+
+            {{ mfaStatus() }}
+
+          </span>
+
+        </dd>
+
+      </div>
+
+
+      <!-- Authentication Lock -->
+
+      <div class="detail-item">
+
+        <dt class="detail-label">
+
+          Authentication Lock
+
+        </dt>
+
+        <dd class="detail-value">
+
+          <span
+            class="status-badge"
+            [class.status-badge--warning]="
+              account().isLocked
+            "
+          >
+
+            {{ lockStatus() }}
+
+          </span>
+
+        </dd>
+
+      </div>
+
+    </dl>
+
+  </section>
+
+
+  <!-- ========================================
+       SYSTEM INFORMATION
+       ======================================== -->
+
+  <section class="overview-section">
+
+    <header class="section-header">
+
+      <h2 class="section-title">
+
+        System Information
+
+      </h2>
+
+      <p class="section-description">
+
+        System identifiers and recorded login activity.
+
+      </p>
+
+    </header>
+
+
+    <dl class="details-list">
+
+      <!-- User GUID -->
+
+      <div class="detail-item">
+
+        <dt class="detail-label">
+
+          User GUID
+
+        </dt>
+
+        <dd class="detail-value detail-value--guid">
+
+          {{ account().userGuid }}
+
+        </dd>
+
+      </div>
+
+
+      <!-- Last Login -->
+
+      <div class="detail-item">
+
+        <dt class="detail-label">
+
+          Last Login
+
+        </dt>
+
+        <dd
+          class="detail-value"
+          [class.detail-value--muted]="
+            !account().lastLoginAt
+          "
+        >
+
+          @if (account().lastLoginAt; as lastLoginAt) {
+
+            {{ lastLoginAt | date:'medium' }}
+
+          } @else {
+
+            Not recorded
+
+          }
+
+        </dd>
+
+      </div>
+
+    </dl>
+
+  </section>
+
+</div>

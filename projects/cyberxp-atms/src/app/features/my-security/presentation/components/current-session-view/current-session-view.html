@@ -1,0 +1,83 @@
+@if (session(); as currentSession) {
+
+  <div class="session-info">
+
+    <!-- Authenticated At -->
+
+    <div class="session-info__item">
+
+      <span class="session-info__label">
+        Authenticated At
+      </span>
+
+      <span class="session-info__value">
+        {{ currentSession.authenticatedAt | date:'medium' }}
+      </span>
+
+    </div>
+
+    <!-- Last Activity -->
+
+    <div class="session-info__item">
+
+      <span class="session-info__label">
+        Last Activity
+      </span>
+
+      <span class="session-info__value">
+        {{ currentSession.lastActivityAt | date:'medium' }}
+      </span>
+
+    </div>
+
+    <!-- Absolute Expiration -->
+
+    <div class="session-info__item">
+
+      <span class="session-info__label">
+        Session Expiration
+      </span>
+
+      <span class="session-info__value">
+        {{ currentSession.expiresAt | date:'medium' }}
+      </span>
+
+    </div>
+
+    <!-- Inactivity Expiration -->
+
+    <div class="session-info__item">
+
+      <span class="session-info__label">
+        Inactivity Expiration
+      </span>
+
+      <span class="session-info__value">
+        {{ currentSession.inactivityExpiresAt | date:'medium' }}
+      </span>
+
+    </div>
+
+    <!-- Inactivity Timeout -->
+
+    <div class="session-info__item">
+
+      <span class="session-info__label">
+        Inactivity Timeout
+      </span>
+
+      <span class="session-info__value">
+        {{ currentSession.inactivityTimeoutMinutes }} minutes
+      </span>
+
+    </div>
+
+  </div>
+
+} @else {
+
+  <div class="session-info__placeholder">
+    Session information is unavailable.
+  </div>
+
+}

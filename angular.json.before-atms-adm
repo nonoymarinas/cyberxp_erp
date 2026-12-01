@@ -1,0 +1,307 @@
+{
+  "$schema": "./node_modules/@angular/cli/lib/config/schema.json",
+  "version": 1,
+  "cli": {
+    "packageManager": "npm",
+    "analytics": false
+  },
+  "newProjectRoot": "projects",
+  "projects": {
+    "cyberxp-erp": {
+      "projectType": "application",
+      "schematics": {
+        "@schematics/angular:component": {
+          "style": "css"
+        }
+      },
+      "root": "",
+      "sourceRoot": "src",
+      "prefix": "app",
+      "architect": {
+        "build": {
+          "builder": "@angular/build:application",
+          "options": {
+            "browser": "src/main.ts",
+            "tsConfig": "tsconfig.app.json",
+            "inlineStyleLanguage": "css",
+            "stylePreprocessorOptions": {
+              "includePaths": ["src/styles"]
+            },
+            "assets": [
+              {
+                "glob": "**/*",
+                "input": "public"
+              },
+              {
+                "glob": "**/*",
+                "input": "src/assets",
+                "output": "assets"
+              }
+            ],
+            "styles": ["src/styles.css"]
+          },
+          "configurations": {
+            "production": {
+              "budgets": [
+                {
+                  "type": "initial",
+                  "maximumWarning": "500kB",
+                  "maximumError": "1MB"
+                },
+                {
+                  "type": "anyComponentStyle",
+                  "maximumWarning": "4kB",
+                  "maximumError": "8kB"
+                }
+              ],
+              "outputHashing": "all"
+            },
+            "development": {
+              "optimization": false,
+              "extractLicenses": false,
+              "sourceMap": true
+            }
+          },
+          "defaultConfiguration": "production"
+        },
+        "serve": {
+          "builder": "@angular/build:dev-server",
+          "configurations": {
+            "production": {
+              "buildTarget": "cyberxp-erp:build:production"
+            },
+            "development": {
+              "buildTarget": "cyberxp-erp:build:development"
+            }
+          },
+          "defaultConfiguration": "development"
+        },
+        "test": {
+          "builder": "@angular/build:unit-test"
+        }
+      }
+    },
+    "cyberxp-ui": {
+      "projectType": "library",
+      "root": "projects/cyberxp-ui",
+      "sourceRoot": "projects/cyberxp-ui/src",
+      "prefix": "lib",
+      "architect": {
+        "build": {
+          "builder": "@angular/build:ng-packagr",
+          "configurations": {
+            "production": {
+              "tsConfig": "projects/cyberxp-ui/tsconfig.lib.prod.json"
+            },
+            "development": {
+              "tsConfig": "projects/cyberxp-ui/tsconfig.lib.json"
+            }
+          },
+          "defaultConfiguration": "production"
+        },
+        "test": {
+          "builder": "@angular/build:unit-test",
+          "options": {
+            "tsConfig": "projects/cyberxp-ui/tsconfig.spec.json"
+          }
+        }
+      }
+    },
+    "cyberxp-styles": {
+      "projectType": "library",
+      "root": "projects/cyberxp-styles",
+      "sourceRoot": "projects/cyberxp-styles/src",
+      "prefix": "lib",
+      "architect": {
+        "build": {
+          "builder": "@angular/build:ng-packagr",
+          "configurations": {
+            "production": {
+              "tsConfig": "projects/cyberxp-styles/tsconfig.lib.prod.json"
+            },
+            "development": {
+              "tsConfig": "projects/cyberxp-styles/tsconfig.lib.json"
+            }
+          },
+          "defaultConfiguration": "production"
+        }
+      }
+    },
+    "cyberxp-atms": {
+      "projectType": "application",
+      "schematics": {},
+      "root": "projects/cyberxp-atms",
+      "sourceRoot": "projects/cyberxp-atms/src",
+      "prefix": "app",
+      "architect": {
+        "build": {
+          "builder": "@angular/build:application",
+          "options": {
+            "browser": "projects/cyberxp-atms/src/main.ts",
+            "tsConfig": "projects/cyberxp-atms/tsconfig.app.json",
+            "assets": [
+              {
+                "glob": "**/*",
+                "input": "projects/cyberxp-atms/public"
+              }
+            ],
+            "styles": [
+              "dist/cyberxp-ui/styles/cyberxp-ui.css",
+              "projects/cyberxp-atms/src/styles.css"
+            ]
+          },
+          "configurations": {
+            "production": {
+              "budgets": [
+                {
+                  "type": "initial",
+                  "maximumWarning": "500kB",
+                  "maximumError": "1MB"
+                },
+                {
+                  "type": "anyComponentStyle",
+                  "maximumWarning": "4kB",
+                  "maximumError": "8kB"
+                }
+              ],
+              "outputHashing": "all"
+            },
+            "development": {
+              "optimization": false,
+              "extractLicenses": false,
+              "sourceMap": true,
+              "fileReplacements": [
+                {
+                  "replace": "projects/cyberxp-atms/src/environments/environment.ts",
+                  "with": "projects/cyberxp-atms/src/environments/environment.development.ts"
+                }
+              ]
+            }
+          },
+          "defaultConfiguration": "production"
+        },
+        "serve": {
+          "builder": "@angular/build:dev-server",
+          "options": {
+            "host": "localhost",
+            "port": 4200,
+            "open": true
+          },
+          "configurations": {
+            "production": {
+              "buildTarget": "cyberxp-atms:build:production"
+            },
+            "development": {
+              "buildTarget": "cyberxp-atms:build:development",
+              "ssl": true,
+              "sslCert": "certificates/localhost.pem",
+              "sslKey": "certificates/localhost.key"
+            }
+          },
+          "defaultConfiguration": "development"
+        },
+        "test": {
+          "builder": "@angular/build:unit-test"
+        }
+      }
+    },
+    "cyberxp-hrms": {
+      "projectType": "application",
+      "schematics": {},
+      "root": "projects/cyberxp-hrms",
+      "sourceRoot": "projects/cyberxp-hrms/src",
+      "prefix": "app",
+      "architect": {
+        "build": {
+          "builder": "@angular/build:application",
+          "options": {
+            "browser": "projects/cyberxp-hrms/src/main.ts",
+            "tsConfig": "projects/cyberxp-hrms/tsconfig.app.json",
+            "assets": [
+              {
+                "glob": "**/*",
+                "input": "projects/cyberxp-hrms/public"
+              },
+              {
+                "glob": "**/*",
+                "input": "projects/cyberxp-hrms/src/assets",
+                "output": "/assets"
+              }
+            ],
+            "styles": ["projects/cyberxp-hrms/src/styles.css"]
+          },
+          "configurations": {
+            "production": {
+              "budgets": [
+                {
+                  "type": "initial",
+                  "maximumWarning": "500kB",
+                  "maximumError": "1MB"
+                },
+                {
+                  "type": "anyComponentStyle",
+                  "maximumWarning": "4kB",
+                  "maximumError": "8kB"
+                }
+              ],
+              "outputHashing": "all"
+            },
+            "development": {
+              "optimization": false,
+              "extractLicenses": false,
+              "sourceMap": true,
+              "fileReplacements": [
+                {
+                  "replace": "projects/cyberxp-hrms/src/environments/environment.ts",
+                  "with": "projects/cyberxp-hrms/src/environments/environment.development.ts"
+                }
+              ]
+            }
+          },
+          "defaultConfiguration": "production"
+        },
+        "serve": {
+          "builder": "@angular/build:dev-server",
+          "configurations": {
+            "production": {
+              "buildTarget": "cyberxp-hrms:build:production"
+            },
+            "development": {
+              "buildTarget": "cyberxp-hrms:build:development"
+            }
+          },
+          "defaultConfiguration": "development"
+        },
+        "test": {
+          "builder": "@angular/build:unit-test"
+        }
+      }
+    },
+    "cyberxp-iam": {
+      "projectType": "library",
+      "root": "projects/cyberxp-iam",
+      "sourceRoot": "projects/cyberxp-iam/src",
+      "prefix": "lib",
+      "architect": {
+        "build": {
+          "builder": "@angular/build:ng-packagr",
+          "configurations": {
+            "production": {
+              "tsConfig": "projects/cyberxp-iam/tsconfig.lib.prod.json"
+            },
+            "development": {
+              "tsConfig": "projects/cyberxp-iam/tsconfig.lib.json"
+            }
+          },
+          "defaultConfiguration": "production"
+        },
+        "test": {
+          "builder": "@angular/build:unit-test",
+          "options": {
+            "tsConfig": "projects/cyberxp-iam/tsconfig.spec.json"
+          }
+        }
+      }
+    }
+  }
+}

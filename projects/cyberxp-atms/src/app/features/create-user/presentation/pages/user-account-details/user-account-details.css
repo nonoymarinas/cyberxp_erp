@@ -1,0 +1,388 @@
+/* ========================================
+   Host
+   ======================================== */
+
+:host {
+  display: block;
+
+  width: 100%;
+  min-width: 0;
+
+  font-size: var(--font-size-body, 13px);
+  font-weight: var(--font-weight-body, 400);
+  line-height: var(--line-height-normal, 1.5);
+
+  color: var(--color-text-primary);
+}
+
+
+/* ========================================
+   Page Layout
+   ======================================== */
+
+.user-account-details-page {
+  display: flex;
+  flex-direction: column;
+
+  gap: 1rem;
+
+  width: 100%;
+  min-width: 0;
+
+  box-sizing: border-box;
+}
+
+
+/* ========================================
+   Page Header
+   ======================================== */
+
+.page-header {
+  display: flex;
+  flex-direction: column;
+
+  gap: 1rem;
+
+  width: 100%;
+}
+
+.page-navigation {
+  display: flex;
+
+  align-items: center;
+  justify-content: space-between;
+
+  flex-wrap: wrap;
+
+  gap: .75rem;
+}
+
+.page-heading {
+  display: flex;
+  flex-direction: column;
+
+  gap: .375rem;
+}
+
+.page-header__title {
+  margin: 0;
+
+  font-size: var(--font-size-page-title, 18px);
+  font-weight: var(--font-weight-page-title, 600);
+  line-height: var(--line-height-tight, 1.25);
+
+  color: var(--color-text-primary);
+}
+
+.page-header__description {
+  margin: 0;
+
+  font-size: var(--font-size-description, 12px);
+  line-height: var(--line-height-normal, 1.5);
+
+  color: var(--color-text-secondary);
+}
+
+
+/* ========================================
+   Page Buttons
+   ======================================== */
+
+.page-button {
+  display: inline-flex;
+
+  align-items: center;
+  justify-content: center;
+
+  gap: .5rem;
+
+  min-height: 40px;
+
+  padding: .5rem .875rem;
+
+  box-sizing: border-box;
+
+  border: 1px solid var(--color-border-primary);
+  border-radius: 0;
+
+  background: var(--color-background-primary);
+
+  color: var(--color-text-primary);
+
+  font-family: inherit;
+  font-size: var(--font-size-button, 12px);
+  font-weight: var(--font-weight-button, 500);
+
+  cursor: pointer;
+}
+
+.page-button svg {
+  flex-shrink: 0;
+
+  width: 16px;
+  height: 16px;
+}
+
+.page-button:hover:not(:disabled) {
+  background: var(--color-background-secondary);
+}
+
+.page-button:focus-visible {
+  outline: 2px solid var(--color-border-focus);
+  outline-offset: 2px;
+}
+
+.page-button:disabled {
+  opacity: .5;
+
+  cursor: not-allowed;
+}
+
+.back-button {
+  padding-left: 0;
+
+  border-color: transparent;
+
+  background: transparent;
+}
+
+
+/* ========================================
+   Account Tabs
+   ======================================== */
+
+.account-tabs {
+  display: flex;
+
+  align-items: stretch;
+
+  gap: .5rem;
+
+  width: 100%;
+  min-width: 0;
+
+  overflow-x: auto;
+
+  border-bottom:
+    1px solid var(--color-border-primary);
+}
+
+.account-tab {
+  display: inline-flex;
+
+  align-items: center;
+  justify-content: center;
+
+  flex-shrink: 0;
+
+  min-height: 44px;
+
+  padding: .75rem 1rem;
+
+  border: 0;
+
+  border-bottom: 2px solid transparent;
+
+  background: transparent;
+
+  font-family: inherit;
+  font-size: var(--font-size-menu, 13px);
+  font-weight: var(--font-weight-normal, 400);
+
+  white-space: nowrap;
+
+  color: var(--color-text-secondary);
+
+  cursor: pointer;
+}
+
+.account-tab:hover {
+  background: var(--color-background-secondary);
+
+  color: var(--color-text-primary);
+}
+
+.account-tab:focus-visible {
+  outline: 2px solid var(--color-border-focus);
+  outline-offset: -2px;
+}
+
+.account-tab--active {
+  border-bottom-color: var(--color-border-focus);
+
+  font-weight: var(--font-weight-medium, 500);
+
+  color: var(--color-text-primary);
+}
+
+
+/* ========================================
+   Tab Content
+   ======================================== */
+
+.account-tab-content {
+  display: flex;
+  flex-direction: column;
+
+  gap: 1rem;
+
+  width: 100%;
+  min-width: 0;
+}
+
+
+/* ========================================
+   Placeholder Details Section
+   ======================================== */
+
+.details-section {
+  display: flex;
+  flex-direction: column;
+
+  gap: 1rem;
+
+  width: 100%;
+  min-width: 0;
+
+  padding: 1rem;
+
+  box-sizing: border-box;
+
+  border: 1px solid var(--color-border-primary);
+
+  background: var(--color-background-primary);
+}
+
+.section-title {
+  margin: 0;
+
+  font-size: var(--font-size-section-title, 14px);
+  font-weight: var(--font-weight-section-title, 600);
+  line-height: var(--line-height-tight, 1.25);
+
+  color: var(--color-text-primary);
+}
+
+.section-description {
+  margin: 0;
+
+  font-size: var(--font-size-description, 12px);
+  line-height: var(--line-height-normal, 1.5);
+
+  color: var(--color-text-secondary);
+}
+
+
+/* ========================================
+   Page Messages
+   ======================================== */
+
+.page-message {
+  display: flex;
+  flex-direction: column;
+
+  align-items: center;
+  justify-content: center;
+
+  gap: 1rem;
+
+  width: 100%;
+  min-height: 220px;
+
+  padding: 2rem;
+
+  box-sizing: border-box;
+
+  border: 1px solid var(--color-border-primary);
+
+  background: var(--color-background-primary);
+
+  font-size: var(--font-size-description, 12px);
+
+  text-align: center;
+
+  color: var(--color-text-secondary);
+}
+
+.page-message p {
+  margin: 0;
+
+  overflow-wrap: anywhere;
+}
+
+.page-message--error {
+  color: var(--color-input-error-text);
+}
+
+
+/* ========================================
+   Page Message Actions
+   ======================================== */
+
+.page-message__actions {
+  display: flex;
+
+  align-items: center;
+  justify-content: center;
+
+  flex-wrap: wrap;
+
+  gap: .75rem;
+}
+
+
+/* ========================================
+   Loading Spinner
+   ======================================== */
+
+.loading-spinner {
+  width: 24px;
+  height: 24px;
+
+  border: 2px solid var(--color-border-primary);
+
+  border-top-color: var(--color-text-primary);
+
+  border-radius: 50%;
+
+  animation:
+    user-details-spin .8s linear infinite;
+}
+
+@keyframes user-details-spin {
+
+  to {
+    transform: rotate(360deg);
+  }
+
+}
+
+
+/* ========================================
+   Responsive Layout
+   ======================================== */
+
+@media (max-width: 600px) {
+
+  .account-tab {
+    padding-inline: .75rem;
+  }
+
+  .page-message {
+    padding: 1rem;
+  }
+
+}
+
+
+/* ========================================
+   Reduced Motion
+   ======================================== */
+
+@media (prefers-reduced-motion: reduce) {
+
+  .loading-spinner {
+    animation: none;
+  }
+
+}

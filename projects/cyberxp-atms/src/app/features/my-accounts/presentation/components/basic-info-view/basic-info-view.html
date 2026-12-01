@@ -1,0 +1,82 @@
+@if (user()) {
+
+  <div class="section-box_basic_info">
+
+    <!-- ==================================
+         Profile Icon
+         ================================== -->
+
+    <div class="section-img-box">
+
+      <cxp-icon-user-circle
+        size="lg"
+        fill="outline"
+      ></cxp-icon-user-circle>
+
+    </div>
+
+    <!-- ==================================
+         Personal Information
+         ================================== -->
+
+    <div class="section-box__person_info">
+
+      <!-- Display Name -->
+
+      <div class="section-box-item_person_info">
+
+        <span class="section-label">
+          Display Name
+        </span>
+
+        <span class="section-value">
+          {{ displayName() || 'Not provided' }}
+        </span>
+
+      </div>
+
+      <!-- Email Address -->
+
+      <div class="section-box-item_person_info">
+
+        <span class="section-label">
+          Email Address
+        </span>
+
+        <span class="section-value">
+          {{ email() || 'Not provided' }}
+        </span>
+
+      </div>
+
+      <!-- Email Verification -->
+
+      <div class="section-box-item_person_info">
+
+        <span class="section-label">
+          Email Status
+        </span>
+
+        <span class="section-value">
+          @if (!email()) {
+            Not provided
+          } @else if (isEmailVerified()) {
+            Verified
+          } @else {
+            Not verified
+          }
+        </span>
+
+      </div>
+
+    </div>
+
+  </div>
+
+} @else {
+
+  <div class="section-placeholder">
+    Account information is unavailable.
+  </div>
+
+}

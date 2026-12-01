@@ -1,0 +1,335 @@
+/* ========================================
+   Host
+   ======================================== */
+
+:host {
+  display: block;
+
+  width: 100%;
+  min-width: 0;
+
+  font-size: var(--font-size-body);
+  font-weight: var(--font-weight-body);
+  line-height: var(--line-height-normal);
+
+  color: var(--color-text-primary);
+}
+
+
+/* ========================================
+   Account Header
+   ======================================== */
+
+.account-header {
+  display: flex;
+  flex-direction: column;
+
+  gap: 1.25rem;
+
+  width: 100%;
+  min-width: 0;
+
+  padding: 1.25rem;
+
+  box-sizing: border-box;
+
+  border: 1px solid var(--color-border-primary);
+  border-radius: 0;
+
+  background: var(--color-background-primary);
+}
+
+
+/* ========================================
+   Account Header Identity
+   ======================================== */
+
+.account-header__identity {
+  display: flex;
+
+  align-items: center;
+
+  gap: 1rem;
+
+  width: 100%;
+  min-width: 0;
+}
+
+
+/* ========================================
+   Account Avatar
+   ======================================== */
+
+.account-avatar {
+  display: flex;
+
+  align-items: center;
+  justify-content: center;
+
+  flex-shrink: 0;
+
+  width: 64px;
+  height: 64px;
+
+  box-sizing: border-box;
+
+  border: 1px solid var(--color-border-primary);
+  border-radius: 50%;
+
+  background: var(--color-background-secondary);
+
+  font-size: var(--font-size-2xl);
+  font-weight: var(--font-weight-semibold);
+  line-height: var(--line-height-tight);
+
+  color: var(--color-text-primary);
+
+  user-select: none;
+}
+
+
+/* ========================================
+   Account Identity
+   ======================================== */
+
+.account-identity {
+  display: flex;
+  flex-direction: column;
+
+  flex: 1;
+
+  gap: .375rem;
+
+  min-width: 0;
+}
+
+
+/* ========================================
+   Display Name
+   ======================================== */
+
+.account-display-name {
+  margin: 0;
+
+  font-size: var(--font-size-xl);
+  font-weight: var(--font-weight-semibold);
+  line-height: var(--line-height-tight);
+
+  overflow-wrap: anywhere;
+
+  color: var(--color-text-primary);
+}
+
+
+/* ========================================
+   Username
+   ======================================== */
+
+.account-username {
+  font-size: var(--font-size-body);
+  font-weight: var(--font-weight-normal);
+
+  overflow-wrap: anywhere;
+
+  color: var(--color-text-secondary);
+}
+
+
+/* ========================================
+   Account Context
+   ======================================== */
+
+.account-context {
+  display: flex;
+
+  align-items: center;
+
+  flex-wrap: wrap;
+
+  gap: .5rem 1rem;
+
+  min-width: 0;
+
+  font-size: var(--font-size-caption);
+
+  color: var(--color-text-secondary);
+}
+
+.account-context__item {
+  min-width: 0;
+
+  overflow-wrap: anywhere;
+}
+
+
+/* ========================================
+   Account Status Badge
+   ======================================== */
+
+.status-badge {
+  display: inline-flex;
+
+  align-items: center;
+
+  gap: .375rem;
+
+  padding: .25rem .5rem;
+
+  border: 1px solid var(--color-border-primary);
+  border-radius: 0;
+
+  font-size: var(--font-size-badge);
+  font-weight: var(--font-weight-medium);
+
+  white-space: nowrap;
+
+  color: var(--color-text-secondary);
+}
+
+.status-badge--active {
+  color: var(
+    --color-text-success,
+    var(--color-text-primary)
+  );
+}
+
+.status-dot {
+  flex-shrink: 0;
+
+  width: 7px;
+  height: 7px;
+
+  border-radius: 50%;
+
+  background: currentColor;
+}
+
+
+/* ========================================
+   Account Status Summary
+   ======================================== */
+
+.account-status-summary {
+  display: grid;
+
+  grid-template-columns:
+    repeat(4, minmax(0, 1fr));
+
+  gap: 1rem;
+
+  width: 100%;
+  min-width: 0;
+
+  padding-top: 1.25rem;
+
+  border-top:
+    1px solid var(--color-border-primary);
+}
+
+
+/* ========================================
+   Account Status Item
+   ======================================== */
+
+.account-status-item {
+  display: flex;
+  flex-direction: column;
+
+  gap: .375rem;
+
+  min-width: 0;
+}
+
+
+/* ========================================
+   Account Status Label
+   ======================================== */
+
+.account-status-label {
+  font-size: var(--font-size-label);
+  font-weight: var(--font-weight-normal);
+  line-height: var(--line-height-compact);
+
+  color: var(--color-text-secondary);
+}
+
+
+/* ========================================
+   Account Status Value
+   ======================================== */
+
+.account-status-value {
+  font-size: var(--font-size-field-value);
+  font-weight: var(--font-weight-medium);
+  line-height: var(--line-height-compact);
+
+  overflow-wrap: anywhere;
+
+  color: var(--color-text-primary);
+}
+
+.account-status-value--active {
+  color: var(
+    --color-text-success,
+    var(--color-text-primary)
+  );
+}
+
+.account-status-value--warning {
+  color: var(
+    --color-text-warning,
+    var(--color-text-primary)
+  );
+}
+
+
+/* ========================================
+   Responsive Layout
+   ======================================== */
+
+@media (max-width: 900px) {
+
+  .account-status-summary {
+    grid-template-columns:
+      repeat(2, minmax(0, 1fr));
+  }
+
+}
+
+@media (max-width: 600px) {
+
+  .account-header {
+    padding: 1rem;
+
+    gap: 1rem;
+  }
+
+  .account-header__identity {
+    gap: .75rem;
+  }
+
+  .account-avatar {
+    width: 48px;
+    height: 48px;
+
+    font-size: var(--font-size-lg);
+  }
+
+  .account-status-summary {
+    padding-top: 1rem;
+  }
+
+}
+
+@media (max-width: 360px) {
+
+  .account-header__identity {
+    align-items: flex-start;
+  }
+
+  .account-status-summary {
+    grid-template-columns:
+      minmax(0, 1fr);
+  }
+
+}

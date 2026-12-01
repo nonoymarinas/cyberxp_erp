@@ -1,0 +1,294 @@
+/* ========================================
+   CyberXP — Review & Registration
+   ======================================== */
+
+:host {
+  display: block;
+
+  width: 100%;
+  min-width: 0;
+
+  color: var(--color-app-text);
+}
+
+/* ========================================
+   Panel
+   ======================================== */
+
+.panel {
+  display: flex;
+  flex-direction: column;
+
+  gap: var(--space-04);
+
+  width: 100%;
+  min-width: 0;
+
+  box-sizing: border-box;
+}
+
+/* ========================================
+   Panel Heading
+   ======================================== */
+
+.panel-heading {
+  display: flex;
+  align-items: center;
+}
+
+.panel-heading h2 {
+  margin: 0;
+
+  font-size: var(--font-size-xl);
+  font-weight: var(--font-weight-normal);
+
+  color: var(--color-text-primary);
+}
+
+/* ========================================
+   Review Summary
+   ======================================== */
+
+.review-summary {
+  display: flex;
+  flex-direction: column;
+
+  gap: var(--space-06);
+  padding: var(--space-05);
+
+  width: 100%;
+  min-width: 0;
+
+  box-sizing: border-box;
+
+  border: 1px solid color-mix(
+    in srgb,
+    var(--color-default-border) 40%,
+    transparent
+  );
+
+  border-radius:
+    var(--border-radius-panel);
+}
+
+/* ========================================
+   Review Sections
+   ======================================== */
+
+.review-section,
+.registration-information {
+  display: flex;
+  flex-direction: column;
+
+  gap: var(--space-03);
+
+  width: 100%;
+  min-width: 0;
+
+  box-sizing: border-box;
+}
+
+/* ========================================
+   Section Headings
+   ======================================== */
+
+.review-section h3,
+.registration-information h3 {
+  display: flex;
+  align-items: center;
+
+  gap: var(--space-02);
+
+  margin: 0;
+
+  font-size: var(--font-size-lg);
+  font-weight: var(--font-weight-normal);
+
+  color: var(--color-text-primary);
+}
+
+/* ========================================
+   Section Icons
+   ======================================== */
+
+.section-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+
+  flex-shrink: 0;
+
+  color: var(--color-accent-icon);
+}
+
+/* ========================================
+   Review List
+   ======================================== */
+
+.review-list {
+  display: grid;
+
+  grid-template-columns:
+    minmax(0, 140px)
+    minmax(0, 1fr);
+
+  column-gap: var(--space-03);
+  row-gap: var(--space-02);
+
+  align-items: baseline;
+
+  margin: 0;
+  padding: 0;
+
+  width: 100%;
+  min-width: 0;
+}
+
+/* ========================================
+   Review Label
+   ======================================== */
+
+.review-label {
+  margin: 0;
+
+  min-width: 0;
+
+  font-size: var(--font-size-sm);
+  font-weight: var(--font-weight-light);
+
+  color: var(--color-text-secondary);
+
+  opacity: 0.85;
+
+  overflow-wrap: anywhere;
+}
+
+/* ========================================
+   Review Value
+   ======================================== */
+
+.review-value {
+  display: flex;
+  align-items: baseline;
+
+  gap: var(--space-02);
+
+  margin: 0;
+
+  min-width: 0;
+
+  font-size: var(--font-size-md);
+  font-weight: var(--font-weight-light);
+
+  color: var(--color-text-primary);
+
+  text-align: left;
+
+  overflow-wrap: anywhere;
+}
+
+/* ========================================
+   Review Value Separator
+   ======================================== */
+
+.review-value::before {
+  content: ':';
+
+  flex-shrink: 0;
+
+  color: var(--color-text-secondary);
+
+  opacity: 0.65;
+}
+
+/* ========================================
+   Display Value
+   ======================================== */
+
+.review-value cxp-display-value {
+  min-width: 0;
+  max-width: 100%;
+}
+
+/* ========================================
+   Registration Information
+   ======================================== */
+
+.registration-information p {
+  margin: 0;
+
+  font-size: var(--font-size-sm);
+  font-weight: var(--font-weight-light);
+
+  color: var(--color-text-secondary);
+
+  line-height: 1.5;
+}
+
+/* ========================================
+   Preparation Status
+   ======================================== */
+
+.preparation-message,
+.preparation-error p {
+  margin: 0;
+
+  font-size: var(--font-size-sm);
+  font-weight: var(--font-weight-light);
+
+  color: var(--color-text-secondary);
+
+  line-height: 1.5;
+}
+
+.preparation-error {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+
+  gap: var(--space-02);
+}
+
+/* ========================================
+   Confirmation
+   ======================================== */
+
+.confirmation {
+  display: flex;
+  align-items: flex-start;
+
+  padding-top: var(--space-03);
+
+  width: 100%;
+  min-width: 0;
+
+  box-sizing: border-box;
+
+  font-size: var(--font-size-sm);
+  font-weight: var(--font-weight-light);
+}
+
+.confirmation cxp-input-checkbox {
+  max-width: 100%;
+  min-width: 0;
+}
+
+/* ========================================
+   Responsive Layout
+   ======================================== */
+
+@media (max-width: 480px) {
+
+  .review-summary {
+    padding: var(--space-03);
+  }
+
+  .review-list {
+    grid-template-columns:
+      minmax(0, 110px)
+      minmax(0, 1fr);
+
+    column-gap: var(--space-02);
+  }
+
+}

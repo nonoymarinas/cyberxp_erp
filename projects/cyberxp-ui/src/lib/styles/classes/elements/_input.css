@@ -1,5 +1,5 @@
 /* ========================================
-   Input container
+   Input Container
    ======================================== */
 
 .input {
@@ -10,6 +10,11 @@
   width: 100%;
   min-width: 0;
 
+  font-family: var(--font-family);
+  font-size: var(--font-size-input);
+  font-weight: var(--font-weight-normal);
+  line-height: var(--line-height-compact);
+
   background-color: var(--color-input-background);
   border: var(--width-line-04, 1px) solid var(--color-input-border);
 
@@ -19,8 +24,9 @@
     box-shadow 0.2s;
 }
 
+
 /* ========================================
-   Native input field
+   Native Input Field
    ======================================== */
 
 .input__field {
@@ -40,11 +46,14 @@
 }
 
 .input__field::placeholder {
+  font-size: var(--font-size-placeholder);
+
   color: var(--color-input-placeholder);
 }
 
+
 /* ========================================
-   Prefix and suffix
+   Prefix and Suffix
    ======================================== */
 
 .input__prefix,
@@ -63,6 +72,7 @@
   display: none;
 }
 
+
 /* ========================================
    Hover
    ======================================== */
@@ -71,6 +81,7 @@
   background-color: var(--color-input-hover-background);
   border-color: var(--color-input-hover-border);
 }
+
 
 /* ========================================
    Focus
@@ -81,6 +92,7 @@
   border-color: var(--color-input-focus-border);
   box-shadow: 0 0 0 3px var(--color-input-focus-ring);
 }
+
 
 /* ========================================
    Disabled
@@ -101,6 +113,7 @@
   color: var(--color-input-disabled-icon);
 }
 
+
 /* ========================================
    Readonly
    ======================================== */
@@ -113,6 +126,7 @@
 .input--readonly .input__field {
   color: var(--color-input-readonly-text);
 }
+
 
 /* ========================================
    Invalid

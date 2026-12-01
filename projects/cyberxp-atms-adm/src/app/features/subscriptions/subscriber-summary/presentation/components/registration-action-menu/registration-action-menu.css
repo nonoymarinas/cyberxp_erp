@@ -1,0 +1,69 @@
+/* ========================================
+   Host
+   ======================================== */
+
+:host {
+  display: inline-flex;
+
+  align-items: center;
+  justify-content: center;
+
+  --cxp-dropdown-min-width: 200px;
+}
+
+/* ========================================
+   Registration Actions
+   ======================================== */
+
+.registration-actions {
+  display: flex;
+  flex-direction: column;
+
+  gap: 2px;
+
+  width: 100%;
+
+  box-sizing: border-box;
+}
+
+/* ========================================
+   Registration Action
+   ======================================== */
+
+.registration-action {
+  display: block;
+
+  width: 100%;
+
+  --cxp-button-width: 100%;
+
+  font-weight: var(--font-weight-light);
+}
+
+/* ========================================
+   Destructive Action
+   ======================================== */
+
+.registration-action--danger {
+  color: var(
+    --color-badge-border-danger,
+    var(--color-text-primary)
+  );
+}
+
+/* ========================================
+   Menu Divider
+   ======================================== */
+
+.menu-divider {
+  width: 100%;
+
+  height: 0;
+
+  margin: 2px 0;
+
+  border-top: 1px solid
+    var(--color-default-border);
+
+  box-sizing: border-box;
+}

@@ -11,6 +11,7 @@ import {
 import {
   Observable,
   catchError,
+  defer,
   forkJoin,
   map,
   of,
@@ -18,6 +19,7 @@ import {
   tap,
   throwError,
 } from 'rxjs';
+
 
 // ========================================
 // Configuration
@@ -27,6 +29,7 @@ import {
   IAM_CONFIG,
 } from '../../configuration/iam-config.token';
 
+
 // ========================================
 // Shared Models
 // ========================================
@@ -34,6 +37,7 @@ import {
 import {
   ApiResponse,
 } from '../../shared/models/api-response.model';
+
 
 // ========================================
 // Authentication Models
@@ -48,12 +52,17 @@ import {
 } from '../models/login-result.model';
 
 import {
+  MfaVerificationRequest,
+} from '../models/mfa-verification-request.model';
+
+import {
   AuthenticatedUser,
 } from '../models/authenticated-user.model';
 
 import {
   AuthenticationSession,
 } from '../models/authentication-session.model';
+
 
 // ========================================
 // Authentication State
@@ -63,6 +72,7 @@ import {
   AuthenticationState,
 } from '../state/authentication.state';
 
+
 // ========================================
 // Session Services
 // ========================================
@@ -70,6 +80,7 @@ import {
 import {
   ClientInstanceService,
 } from '../../session/services/client-instance.service';
+
 
 // ========================================
 // Authentication Service
@@ -96,6 +107,7 @@ export class AuthenticationService {
   private readonly clientInstanceService =
     inject(ClientInstanceService);
 
+
   // ========================================
   // API Configuration
   // ========================================
@@ -104,85 +116,313 @@ export class AuthenticationService {
     `${this.config.apiBaseUrl.replace(/\/+$/, '')}` +
     '/api/v1/iam/browser';
 
+
   // ========================================
   // Login
   // ========================================
 
   login(
+
     email: string,
-    password: string
+
+    password: string,
+
   ): Observable<LoginResult> {
 
-    const request: LoginRequest = {
+    return defer(() => {
 
-      email: email.trim(),
+      const request: LoginRequest = {
 
-      password,
+        email: email.trim(),
 
-      clientInstanceId:
-        this.clientInstanceService
-          .getClientInstanceId(),
-    };
+        password,
 
-    return this.http.post<
-      ApiResponse<LoginResult>
-    >(
-      `${this.authenticationUrl}/login`,
-      request,
-      {
-        headers: this.createCsrfHeaders(),
+        clientInstanceId:
+          this.clientInstanceService
+            .getClientInstanceId(),
 
-        withCredentials: true,
-      }
-    ).pipe(
+      };
+
+
+      return this.http.post<
+        ApiResponse<LoginResult>
+      >(
+
+        `${this.authenticationUrl}/login`,
+
+        request,
+
+        {
+
+          headers: this.createCsrfHeaders(),
+
+          withCredentials: true,
+
+        },
+
+      );
+
+    }).pipe(
 
       map(response =>
-        this.extractData(response)
+        this.extractData(response),
       ),
 
-      switchMap(result => {
+      switchMap(result =>
 
-        // ==================================
-        // Restricted Authentication
-        // ==================================
+        this.processAuthenticationResult(
+          result,
+          true,
+        ),
 
-        if (
-          result.authenticationStatus !==
-          'AUTHENTICATED'
-        ) {
-
-          this.clearAuthentication();
-
-          return of(result);
-        }
-
-        // ==================================
-        // Validate Authentication Result
-        // ==================================
-
-        this.validateAuthenticatedResult(
-          result
-        );
-
-        // ==================================
-        // Establish Authentication State
-        // ==================================
-
-        return this.restoreAuthentication()
-          .pipe(
-
-            map(() => result)
-          );
-      }),
+      ),
 
       catchError(error => {
 
         this.clearAuthentication();
 
         return throwError(() => error);
-      })
+
+      }),
+
     );
+
   }
+
+
+  // ========================================
+  // Verify MFA Authentication
+  // ========================================
+
+  verifyMfa(
+
+    challengeToken: string,
+
+    code: string,
+
+  ): Observable<LoginResult> {
+
+    return defer(() => {
+
+      // ====================================
+      // Validate Authentication Challenge
+      // ====================================
+
+      if (
+
+        typeof challengeToken !== 'string' ||
+
+        challengeToken.trim().length === 0
+
+      ) {
+
+        throw new Error(
+          'Invalid authentication challenge.',
+        );
+
+      }
+
+
+      // ====================================
+      // Validate Verification Code
+      // ====================================
+
+      if (
+
+        typeof code !== 'string' ||
+
+        !/^[0-9]{6}$/.test(code)
+
+      ) {
+
+        throw new Error(
+          'Enter a valid six-digit verification code.',
+        );
+
+      }
+
+
+      // ====================================
+      // Create MFA Verification Request
+      // ====================================
+
+      const request: MfaVerificationRequest = {
+
+        challengeToken,
+
+        clientInstanceId:
+          this.clientInstanceService
+            .getClientInstanceId(),
+
+        code,
+
+      };
+
+
+      // ====================================
+      // Execute MFA Verification
+      // ====================================
+
+      return this.http.post<
+        ApiResponse<LoginResult>
+      >(
+
+        `${this.authenticationUrl}/mfa/verify`,
+
+        request,
+
+        {
+
+          headers: this.createCsrfHeaders(),
+
+          withCredentials: true,
+
+        },
+
+      );
+
+    }).pipe(
+
+      map(response =>
+        this.extractData(response),
+      ),
+
+      switchMap(result =>
+
+        this.processAuthenticationResult(
+          result,
+          false,
+        ),
+
+      ),
+
+      catchError(error => {
+
+        this.clearAuthentication();
+
+        return throwError(() => error);
+
+      }),
+
+    );
+
+  }
+
+
+  // ========================================
+  // Process Authentication Result
+  // ========================================
+
+  private processAuthenticationResult(
+
+    result: LoginResult,
+
+    allowMfaChallenge: boolean,
+
+  ): Observable<LoginResult> {
+
+    // ====================================
+    // Validate Response Object
+    // ====================================
+
+    if (
+      !result ||
+      typeof result !== 'object'
+    ) {
+
+      throw new Error(
+        'Invalid authentication response.',
+      );
+
+    }
+
+
+    switch (result.authenticationStatus) {
+
+      // ==================================
+      // Fully Authenticated
+      // ==================================
+
+      case 'AUTHENTICATED':
+
+        this.validateAuthenticatedResult(
+          result,
+        );
+
+        return this.restoreAuthentication()
+          .pipe(
+
+            map(() => result),
+
+          );
+
+
+      // ==================================
+      // MFA Authentication Required
+      // ==================================
+
+      case 'TWO_FACTOR_REQUIRED':
+
+        this.clearAuthentication();
+
+        if (!allowMfaChallenge) {
+
+          throw new Error(
+            'Unexpected authentication challenge.',
+          );
+
+        }
+
+        if (
+
+          result.requiresTwoFactorAuthentication !== true ||
+
+          typeof result.challengeToken !== 'string' ||
+
+          result.challengeToken.trim().length === 0
+
+        ) {
+
+          throw new Error(
+            'Invalid two-factor authentication challenge.',
+          );
+
+        }
+
+        return of(result);
+
+
+      // ==================================
+      // Restricted Authentication
+      // ==================================
+
+      case 'INVALID_CREDENTIALS':
+
+      case 'PASSWORD_CHANGE_REQUIRED':
+
+      case 'EMAIL_VERIFICATION_REQUIRED':
+
+        this.clearAuthentication();
+
+        return of(result);
+
+
+      // ==================================
+      // Unsupported Authentication Status
+      // ==================================
+
+      default:
+
+        this.clearAuthentication();
+
+        throw new Error(
+          'Unsupported authentication status.',
+        );
+
+    }
+
+  }
+
 
   // ========================================
   // Get Current User
@@ -193,17 +433,25 @@ export class AuthenticationService {
     return this.http.get<
       ApiResponse<AuthenticatedUser>
     >(
+
       `${this.authenticationUrl}/me`,
+
       {
+
         withCredentials: true,
-      }
+
+      },
+
     ).pipe(
 
       map(response =>
-        this.extractData(response)
-      )
+        this.extractData(response),
+      ),
+
     );
+
   }
+
 
   // ========================================
   // Get Current Session
@@ -215,25 +463,36 @@ export class AuthenticationService {
     return this.http.get<
       ApiResponse<AuthenticationSession>
     >(
+
       `${this.authenticationUrl}/session`,
+
       {
+
         withCredentials: true,
-      }
+
+      },
+
     ).pipe(
 
       map(response =>
-        this.extractData(response)
-      )
+        this.extractData(response),
+      ),
+
     );
+
   }
+
 
   // ========================================
   // Restore Authentication
   // ========================================
 
   restoreAuthentication(): Observable<{
+
     user: AuthenticatedUser;
+
     session: AuthenticationSession;
+
   }> {
 
     return forkJoin({
@@ -248,9 +507,13 @@ export class AuthenticationService {
 
         this.authenticationState
           .setAuthenticated(
+
             user,
-            session
+
+            session,
+
           );
+
       }),
 
       catchError(error => {
@@ -258,9 +521,13 @@ export class AuthenticationService {
         this.clearAuthentication();
 
         return throwError(() => error);
-      })
+
+      }),
+
     );
+
   }
+
 
   // ========================================
   // Logout
@@ -271,13 +538,19 @@ export class AuthenticationService {
     return this.http.post<
       ApiResponse<unknown>
     >(
+
       `${this.authenticationUrl}/logout`,
+
       null,
+
       {
+
         headers: this.createCsrfHeaders(),
 
         withCredentials: true,
-      }
+
+      },
+
     ).pipe(
 
       map(response => {
@@ -285,86 +558,131 @@ export class AuthenticationService {
         if (!response.success) {
 
           throw new Error(
+
             response.message ??
-            'Logout failed.'
+
+            'Logout failed.',
+
           );
+
         }
+
       }),
 
       tap(() => {
 
         this.clearAuthentication();
-      })
+
+      }),
+
     );
+
   }
+
 
   // ========================================
   // Validate Authenticated Result
   // ========================================
 
   private validateAuthenticatedResult(
-    result: LoginResult
+
+    result: LoginResult,
+
   ): void {
 
     if (
+
       !result.userGuid ||
+
       !result.sessionGuid ||
+
       !result.sessionExpiresAt
+
     ) {
 
       throw new Error(
-        'Invalid authenticated response.'
+        'Invalid authenticated response.',
       );
+
     }
+
 
     if (
-      result.requiresPasswordChange ||
-      result.requiresEmailVerification ||
-      result.requiresTwoFactorAuthentication ||
+
+      result.requiresPasswordChange !== false ||
+
+      result.requiresEmailVerification !== false ||
+
+      result.requiresTwoFactorAuthentication !== false ||
+
       result.challengeToken !== null
+
     ) {
 
       throw new Error(
-        'Authentication requirements are incomplete.'
+        'Authentication requirements are incomplete.',
       );
+
     }
+
 
     const sessionExpiresAt =
       Date.parse(result.sessionExpiresAt);
 
+
     if (
+
       !Number.isFinite(sessionExpiresAt) ||
+
       sessionExpiresAt <= Date.now()
+
     ) {
 
       throw new Error(
-        'Invalid session expiration.'
+        'Invalid session expiration.',
       );
+
     }
+
   }
+
 
   // ========================================
   // Extract API Response Data
   // ========================================
 
   private extractData<T>(
-    response: ApiResponse<T>
+
+    response: ApiResponse<T>,
+
   ): T {
 
     if (
-      !response.success ||
+
+      !response ||
+
+      response.success !== true ||
+
       response.data === null ||
+
       response.data === undefined
+
     ) {
 
       throw new Error(
-        response.message ??
-        'The request could not be completed.'
+
+        response?.message ??
+
+        'The request could not be completed.',
+
       );
+
     }
 
     return response.data;
+
   }
+
 
   // ========================================
   // Create CSRF Headers
@@ -376,8 +694,11 @@ export class AuthenticationService {
 
       [this.config.csrfHeaderName]:
         this.config.csrfHeaderValue,
+
     });
+
   }
+
 
   // ========================================
   // Clear Local Authentication State
@@ -386,5 +707,7 @@ export class AuthenticationService {
   clearAuthentication(): void {
 
     this.authenticationState.clear();
+
   }
+
 }

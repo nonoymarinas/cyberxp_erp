@@ -1,0 +1,273 @@
+/* ========================================
+   CyberXP — New Subscriber
+   ======================================== */
+
+:host {
+  display: block;
+
+  width: 100%;
+  min-width: 0;
+
+  color: var(--color-app-text);
+}
+
+/* ========================================
+   Page
+   ======================================== */
+
+.page {
+  display: flex;
+  flex-direction: column;
+
+  gap: 0.75rem;
+
+  padding: 1rem;
+
+  width: 100%;
+  min-width: 0;
+
+  box-sizing: border-box;
+}
+
+/* ========================================
+   Page Heading
+   ======================================== */
+
+.page-heading {
+  display: flex;
+  align-items: center;
+
+  width: 100%;
+
+  padding-bottom: var(--space-03);
+
+  border-bottom: 1px solid color-mix(
+    in srgb,
+    var(--color-default-border) 40%,
+    transparent
+  );
+
+  box-sizing: border-box;
+}
+
+.page-heading h1 {
+  margin: 0;
+
+  font-size: var(--font-size-xl);
+  font-weight: 500;
+
+  color: var(--color-text-primary);
+}
+
+/* ========================================
+   Panel
+   ======================================== */
+
+.panel {
+  display: flex;
+  flex-direction: column;
+
+  gap: 0.75rem;
+
+  padding: 0.75rem 0;
+
+  width: 100%;
+  min-width: 0;
+
+  box-sizing: border-box;
+
+  border-radius: var(--border-radius-panel);
+}
+
+/* ========================================
+   Wizard Content
+   ======================================== */
+
+.wizard-content {
+  width: 100%;
+  min-width: 0;
+}
+
+/* ========================================
+   Actions
+   ======================================== */
+
+.actions {
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  flex-wrap: wrap;
+
+  gap: 0.5rem;
+
+  width: fit-content;
+  max-width: 100%;
+}
+
+.actions cxp-button {
+  flex-shrink: 0;
+}
+
+/* ========================================
+   Status Message
+   ======================================== */
+
+.status-message {
+  margin: 0;
+
+  font-size: var(--font-size-caption);
+
+  color: var(--color-text-secondary);
+
+  line-height: 1.5;
+}
+
+/* ========================================
+   Error Message
+   ======================================== */
+
+.message {
+  padding: 0.75rem;
+
+  border: 1px solid
+    var(--color-default-border);
+
+  border-radius: var(--border-radius-panel);
+
+  font-size: var(--font-size-caption);
+
+  color: var(--color-text-primary);
+
+  line-height: 1.5;
+}
+
+/* ========================================
+   Registration Confirmation
+   ======================================== */
+
+.registration-confirmation {
+  display: flex;
+  flex-direction: column;
+
+  gap: var(--space-02);
+
+  padding: var(--space-03) 0;
+
+  width: 100%;
+  min-width: 0;
+
+  box-sizing: border-box;
+}
+
+/* ========================================
+   Confirmation Heading
+   ======================================== */
+
+.confirmation-heading {
+  display: flex;
+  align-items: center;
+
+  gap: var(--space-03);
+
+  margin-bottom: var(--space-02);
+}
+
+.confirmation-heading h2 {
+  margin: 0;
+
+  font-size: var(--font-size-xl);
+  font-weight: var(--font-weight-normal);
+
+  color: var(--color-text-primary);
+}
+/* ========================================
+   Confirmation Icon
+   ======================================== */
+
+.confirmation-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+
+  flex-shrink: 0;
+
+  width: 30px;
+  height: 30px;
+
+  box-sizing: border-box;
+
+  border: 2px solid currentColor;
+  border-radius: 50%;
+
+  font-size: var(--font-size-lg);
+  font-weight: var(--font-weight-normal);
+
+  color: var(--color-badge-border-success);
+
+  line-height: 1;
+}
+
+/* ========================================
+   Registration Reference
+   ======================================== */
+
+.registration-reference {
+  display: flex;
+  flex-direction: column;
+
+  gap: var(--space-01);
+
+  width: fit-content;
+  max-width: 100%;
+
+  margin-bottom: var(--space-02);
+}
+
+.reference-label {
+  font-size: var(--font-size-sm);
+  font-weight: var(--font-weight-light);
+
+  color: var(--color-text-secondary);
+}
+
+.reference-value {
+  font-size: var(--font-size-lg);
+  font-weight: var(--font-weight-normal);
+
+  color: var(--color-text-primary);
+
+  font-variant-numeric: tabular-nums;
+
+  line-height: 1.4;
+
+  overflow-wrap: anywhere;
+
+  user-select: all;
+}
+
+/* ========================================
+   Confirmation Paragraphs
+   ======================================== */
+
+.registration-confirmation p {
+  margin: 0;
+
+  font-size: var(--font-size-md);
+  font-weight: var(--font-weight-light);
+
+  color: var(--color-text-secondary);
+
+  line-height: 1.4;
+
+  overflow-wrap: anywhere;
+}
+
+/* ========================================
+   Important Registration Values
+   ======================================== */
+
+.confirmation-value {
+  font-weight: var(--font-weight-normal);
+
+  color: var(--color-text-primary);
+}

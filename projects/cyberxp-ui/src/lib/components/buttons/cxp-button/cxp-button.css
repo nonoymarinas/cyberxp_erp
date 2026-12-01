@@ -1,3 +1,4 @@
+
 /* ========================================
    Host
    ======================================== */
@@ -5,6 +6,7 @@
 :host {
   display: inline-block;
 }
+
 
 /* ========================================
    Button
@@ -14,26 +16,36 @@
   display: inline-flex;
   justify-content: center;
   align-items: center;
+
   gap: 0.5rem;
+
   width: var(--cxp-button-width);
   min-width: 0;
+
   border-width: var(--width-line-04, 1px);
   border-style: solid;
   border-radius: var(--border-radius-button);
+
   margin: 0;
-  font-family: inherit;
-  font-weight: 500;
-  line-height: 1;
+
+  font-family: var(--font-family);
+  font-size: var(--font-size-button);
+  font-weight: var(--font-weight-button);
+  line-height: var(--line-height-compact);
+
   transition:
     background-color 0.2s,
     border-color 0.2s,
     color 0.2s,
     box-shadow 0.2s,
     transform 0.1s;
+
   cursor: pointer;
   user-select: none;
+
   -webkit-tap-highlight-color: transparent;
 }
+
 
 /* ========================================
    Label
@@ -43,18 +55,22 @@
   display: inline-flex;
   justify-content: center;
   align-items: center;
+
   min-width: 0;
+
   white-space: nowrap;
 }
 
+
 /* ========================================
-   Prefix and suffix
+   Prefix and Suffix
    ======================================== */
 
 .button__prefix,
 .button__suffix {
   display: inline-flex;
   flex: 0 0 auto;
+
   justify-content: center;
   align-items: center;
 }
@@ -63,6 +79,7 @@
 .button__suffix:empty {
   display: none;
 }
+
 
 /* ========================================
    Primary
@@ -90,6 +107,7 @@
   background-color: var(--color-button-primary-active-background);
 }
 
+
 /* ========================================
    Secondary
    ======================================== */
@@ -114,6 +132,7 @@
   border-color: var(--color-button-secondary-active-border);
   background-color: var(--color-button-secondary-active-background);
 }
+
 
 /* ========================================
    Ghost
@@ -140,6 +159,7 @@
   color: var(--color-button-ghost-hover-icon);
 }
 
+
 /* ========================================
    Focus
    ======================================== */
@@ -149,6 +169,7 @@
   outline: none;
 }
 
+
 /* ========================================
    Active
    ======================================== */
@@ -156,6 +177,7 @@
 .button:not(:disabled):active {
   transform: translateY(1px);
 }
+
 
 /* ========================================
    Disabled
@@ -165,6 +187,7 @@
   border-color: var(--color-button-disabled-border);
   color: var(--color-button-disabled-text);
   background-color: var(--color-button-disabled-background);
+
   opacity: 1;
   cursor: not-allowed;
 }
@@ -174,57 +197,103 @@
   color: var(--color-button-disabled-icon);
 }
 
+
 /* ========================================
    Sizes
    ======================================== */
 
+/* Extra Extra Small */
+
+.button--2xs {
+  gap: 4px;
+
+  min-width: 36px;
+  min-height: 22px;
+
+  padding-inline: 6px;
+
+  font-size: var(--font-size-2xs);
+}
+
+
+/* Extra Small */
+
 .button--xs {
   gap: 6px;
+
   min-width: 44px;
   min-height: 26px;
-  font-size: 12px;
+
   padding-inline: 8px;
+
+  font-size: var(--font-size-2xs);
 }
+
+
+/* Small */
 
 .button--sm {
   gap: 6px;
+
   min-width: 60px;
   min-height: 32px;
-  font-size: 12px;
+
   padding-inline: 8px;
+
+  font-size: var(--font-size-button);
 }
+
+
+/* Medium */
 
 .button--md {
   gap: 8px;
+
   min-width: 66px;
   min-height: 36px;
-  font-size: 14px;
+
   padding-inline: 10px;
+
+  font-size: var(--font-size-sm);
 }
+
+
+/* Large */
 
 .button--lg {
   gap: 10px;
+
   min-width: 76px;
   min-height: 40px;
-  font-size: 16px;
+
   padding-inline: 12px;
+
+  font-size: var(--font-size-md);
 }
+
+
+/* Extra Large */
 
 .button--xl {
   gap: 12px;
+
   min-width: 94px;
   min-height: 44px;
-  font-size: 18px;
+
   padding-inline: 14px;
+
+  font-size: 1rem;
 }
 
+
 /* ========================================
-   Full width
+   Full Width
    ======================================== */
 
 .button--full-width {
   width: 100%;
 }
+
 
 /* ========================================
    Loading
@@ -236,12 +305,15 @@
 
 .button__spinner {
   flex: 0 0 auto;
+
   width: 1em;
   height: 1em;
+
   border: 2px solid currentColor;
   border-radius: 50%;
-  animation: button-spin 0.7s linear infinite;
   border-right-color: transparent;
+
+  animation: button-spin 0.7s linear infinite;
 }
 
 @keyframes button-spin {
@@ -250,11 +322,13 @@
   }
 }
 
+
 /* ========================================
-   Reduced motion
+   Reduced Motion
    ======================================== */
 
 @media (prefers-reduced-motion: reduce) {
+
   .button {
     transition: none;
   }
@@ -262,4 +336,5 @@
   .button__spinner {
     animation-duration: 1.4s;
   }
+
 }

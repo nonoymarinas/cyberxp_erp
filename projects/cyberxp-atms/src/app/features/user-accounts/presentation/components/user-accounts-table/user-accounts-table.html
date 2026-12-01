@@ -1,0 +1,635 @@
+<section
+  class="user-accounts-table"
+  aria-label="User accounts"
+  [attr.aria-busy]="isLoading()"
+>
+
+  <!-- ================================== -->
+  <!-- Table Header                       -->
+  <!-- ================================== -->
+
+  <div class="table-header">
+
+    <div class="table-header__title">
+      User Accounts
+    </div>
+
+    @if (isLoaded() && !isLoading() && !error()) {
+
+      <div class="table-header__count">
+
+        {{ totalRecords() | number }} records
+
+      </div>
+
+    }
+
+  </div>
+
+
+  <!-- ================================== -->
+  <!-- Table Container                    -->
+  <!-- ================================== -->
+
+  <div class="table-container">
+
+    <table class="accounts-table">
+
+      <thead>
+
+        <tr>
+
+          <th scope="col">User</th>
+
+          <th scope="col">Email</th>
+
+          <th scope="col">Account</th>
+
+          <th scope="col">Membership</th>
+
+          <th scope="col">Password</th>
+
+          <th scope="col">MFA</th>
+
+          <th scope="col">Lock</th>
+
+          <th scope="col">Last Login</th>
+
+          <th
+            scope="col"
+            class="table-actions-column"
+          >
+            Actions
+          </th>
+
+        </tr>
+
+      </thead>
+
+
+      <tbody>
+
+        <!-- ============================ -->
+        <!-- No Tenant                    -->
+        <!-- ============================ -->
+
+        @if (!hasTenant()) {
+
+          <tr>
+
+            <td
+              colspan="9"
+              class="table-message"
+            >
+
+              Select a tenant to view user accounts.
+
+            </td>
+
+          </tr>
+
+        }
+
+
+        <!-- ============================ -->
+        <!-- Loading                      -->
+        <!-- ============================ -->
+
+        @else if (isLoading()) {
+
+          <tr>
+
+            <td
+              colspan="9"
+              class="table-message"
+              role="status"
+            >
+
+              <div class="table-loading">
+
+                <span
+                  class="loading-spinner"
+                  aria-hidden="true"
+                ></span>
+
+                Loading user accounts...
+
+              </div>
+
+            </td>
+
+          </tr>
+
+        }
+
+
+        <!-- ============================ -->
+        <!-- Error                        -->
+        <!-- ============================ -->
+
+        @else if (error(); as message) {
+
+          <tr>
+
+            <td
+              colspan="9"
+              class="table-message"
+            >
+
+              <div
+                class="table-error"
+                role="alert"
+              >
+
+                {{ message }}
+
+              </div>
+
+              <button
+                type="button"
+                class="table-button"
+                (click)="onRetry()"
+              >
+                Retry
+              </button>
+
+            </td>
+
+          </tr>
+
+        }
+
+
+        <!-- ============================ -->
+        <!-- Not Yet Loaded               -->
+        <!-- ============================ -->
+
+        @else if (!isLoaded()) {
+
+          <tr>
+
+            <td
+              colspan="9"
+              class="table-message"
+            >
+
+              User accounts have not been loaded.
+
+            </td>
+
+          </tr>
+
+        }
+
+
+        <!-- ============================ -->
+        <!-- Empty Result                 -->
+        <!-- ============================ -->
+
+        @else if (items().length === 0) {
+
+          <tr>
+
+            <td
+              colspan="9"
+              class="table-message"
+            >
+
+              No matching user accounts found.
+
+            </td>
+
+          </tr>
+
+        }
+
+
+        <!-- ============================ -->
+        <!-- User Account Records         -->
+        <!-- ============================ -->
+
+        @else {
+
+          @for (user of items(); track user.userGuid) {
+
+            <tr>
+
+              <!-- User -->
+
+              <td>
+
+                <button
+                  type="button"
+                  class="user-identity-button"
+                  [disabled]="!canNavigate()"
+                  [attr.aria-label]="
+                    'View account details for ' +
+                    user.displayName +
+                    ', ' +
+                    user.username
+                  "
+                  (click)="onViewUser(user)"
+                >
+
+                  <span
+                    class="table-primary-text user-identity-name"
+                  >
+
+                    {{ user.displayName }}
+
+                  </span>
+
+                  <span
+                    class="table-secondary-text user-identity-username"
+                  >
+
+                    {{ user.username }}
+
+                  </span>
+
+                </button>
+
+              </td>
+
+
+              <!-- Email -->
+
+              <td>
+
+                <div class="table-cell-stack">
+
+                  @if (user.email) {
+
+                    <span class="table-primary-text">
+
+                      {{ user.email }}
+
+                    </span>
+
+                    @if (user.isEmailVerified) {
+
+                      <span class="status status--positive">
+
+                        Verified
+
+                      </span>
+
+                    } @else {
+
+                      <span class="status status--neutral">
+
+                        Unverified
+
+                      </span>
+
+                    }
+
+                  } @else {
+
+                    <span class="table-secondary-text">
+
+                      Not set
+
+                    </span>
+
+                  }
+
+                </div>
+
+              </td>
+
+
+              <!-- Account Status -->
+
+              <td>
+
+                <span
+                  class="status"
+                  [class.status--positive]="user.isActive"
+                  [class.status--neutral]="!user.isActive"
+                >
+
+                  {{ user.isActive ? 'Active' : 'Inactive' }}
+
+                </span>
+
+              </td>
+
+
+              <!-- Tenant Membership -->
+
+              <td>
+
+                <span
+                  class="status"
+                  [class.status--positive]="
+                    user.isTenantMembershipActive
+                  "
+                  [class.status--neutral]="
+                    !user.isTenantMembershipActive
+                  "
+                >
+
+                  {{
+                    user.isTenantMembershipActive
+                      ? 'Active'
+                      : 'Inactive'
+                  }}
+
+                </span>
+
+              </td>
+
+
+              <!-- Password Status -->
+
+              <td>
+
+                @if (!user.hasPassword) {
+
+                  <span class="status status--warning">
+
+                    Not initialized
+
+                  </span>
+
+                } @else if (user.mustChangePassword) {
+
+                  <span class="status status--warning">
+
+                    Change required
+
+                  </span>
+
+                } @else {
+
+                  <span class="status status--positive">
+
+                    Initialized
+
+                  </span>
+
+                }
+
+              </td>
+
+
+              <!-- MFA Status -->
+
+              <td>
+
+                <span
+                  class="status"
+                  [class.status--positive]="
+                    user.twoFactorEnabled
+                  "
+                  [class.status--neutral]="
+                    !user.twoFactorEnabled
+                  "
+                >
+
+                  {{
+                    user.twoFactorEnabled
+                      ? 'Enabled'
+                      : 'Disabled'
+                  }}
+
+                </span>
+
+              </td>
+
+
+              <!-- Lock Status -->
+
+              <td>
+
+                <span
+                  class="status"
+                  [class.status--danger]="user.isLocked"
+                  [class.status--neutral]="!user.isLocked"
+                >
+
+                  {{ user.isLocked ? 'Locked' : 'Unlocked' }}
+
+                </span>
+
+              </td>
+
+
+              <!-- Last Login -->
+
+              <td>
+
+                @if (user.lastLoginAt) {
+
+                  <div class="table-cell-stack">
+
+                    <span class="table-primary-text">
+
+                      {{
+                        user.lastLoginAt
+                          | date: 'MMM d, yyyy'
+                      }}
+
+                    </span>
+
+                    <span class="table-secondary-text">
+
+                      {{
+                        user.lastLoginAt
+                          | date: 'h:mm a'
+                      }}
+
+                    </span>
+
+                  </div>
+
+                } @else {
+
+                  <span class="table-secondary-text">
+
+                    Not recorded
+
+                  </span>
+
+                }
+
+              </td>
+
+
+              <!-- Actions -->
+
+              <td class="table-actions-column">
+
+                @if (canManageUsers()) {
+
+                  <button
+                    type="button"
+                    class="table-action-button"
+                    [disabled]="!canNavigate()"
+                    [attr.aria-label]="
+                      'Manage ' + user.username
+                    "
+                    (click)="onManageUser(user)"
+                  >
+
+                    &#8942;
+
+                  </button>
+
+                } @else {
+
+                  <span class="table-secondary-text">
+
+                    —
+
+                  </span>
+
+                }
+
+              </td>
+
+            </tr>
+
+          }
+
+        }
+
+      </tbody>
+
+    </table>
+
+  </div>
+
+
+  <!-- ================================== -->
+  <!-- Pagination                         -->
+  <!-- ================================== -->
+
+  <div class="table-footer">
+
+    <!-- Record Information -->
+
+    <div class="table-footer__information">
+
+      @if (isLoaded() && !error() && !isLoading()) {
+
+        Showing
+
+        {{ firstRecord() | number }}
+
+        –
+
+        {{ lastRecord() | number }}
+
+        of
+
+        {{ totalRecords() | number }}
+
+      } @else {
+
+        —
+
+      }
+
+    </div>
+
+
+    <!-- Page Size -->
+
+    <div class="table-footer__page-size">
+
+      <span class="table-secondary-text">
+
+        Rows per page
+
+      </span>
+
+      <cxp-input-select
+        name="pageSize"
+        size="sm"
+        [options]="pageSizeOptions"
+        [value]="pageSize()"
+        [disabled]="!canNavigate()"
+        [allowCustomValue]="false"
+        (valueChange)="onPageSizeChange($event)"
+      />
+
+    </div>
+
+
+    <!-- Pagination Controls -->
+
+    <div
+      class="pagination"
+      role="group"
+      aria-label="Pagination"
+    >
+
+      <button
+        type="button"
+        class="pagination-button"
+        aria-label="First page"
+        [disabled]="!hasPreviousPage()"
+        (click)="onFirstPage()"
+      >
+        &laquo;
+      </button>
+
+
+      <button
+        type="button"
+        class="pagination-button"
+        aria-label="Previous page"
+        [disabled]="!hasPreviousPage()"
+        (click)="onPreviousPage()"
+      >
+        &lsaquo;
+      </button>
+
+
+      <span class="pagination__information">
+
+        @if (totalPages() > 0 && canNavigate()) {
+
+          {{ pageNumber() | number }}
+
+          /
+
+          {{ totalPages() | number }}
+
+        } @else {
+
+          —
+
+        }
+
+      </span>
+
+
+      <button
+        type="button"
+        class="pagination-button"
+        aria-label="Next page"
+        [disabled]="!hasNextPage()"
+        (click)="onNextPage()"
+      >
+        &rsaquo;
+      </button>
+
+
+      <button
+        type="button"
+        class="pagination-button"
+        aria-label="Last page"
+        [disabled]="!hasNextPage()"
+        (click)="onLastPage()"
+      >
+        &raquo;
+      </button>
+
+    </div>
+
+  </div>
+
+</section>

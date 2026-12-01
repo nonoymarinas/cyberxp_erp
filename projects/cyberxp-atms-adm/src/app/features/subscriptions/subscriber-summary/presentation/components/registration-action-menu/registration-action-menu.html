@@ -1,0 +1,63 @@
+<cxp-menu-dropdown
+  [isOpen]="isOpen()"
+  ariaLabel="Registration actions"
+  (closeRequested)="closeMenu()"
+>
+
+  <!-- ====================================
+       Ellipsis Trigger
+       ==================================== -->
+
+  <cxp-button
+    dropdownTrigger
+    variant="ghost"
+    size="xs"
+    ariaLabel="Registration actions"
+    [attr.aria-expanded]="isOpen()"
+    (clicked)="toggleMenu()"
+  >
+
+    <cxp-icon-ellipsis size="sm" />
+
+  </cxp-button>
+
+  <!-- ====================================
+       Registration Actions
+       ==================================== -->
+
+  <div class="registration-actions">
+
+    @for (item of actions(); track item.action) {
+
+      @if (item.action === 'CANCEL') {
+
+        <div
+          class="menu-divider"
+          role="separator"
+        ></div>
+
+      }
+
+      <cxp-button
+        class="registration-action"
+        variant="ghost"
+        size="sm"
+
+        [class.registration-action--danger]="
+          item.action === 'CANCEL'
+        "
+
+        [disabled]="item.disabled"
+
+        (clicked)="selectAction(item.action)"
+      >
+
+        {{ item.label }}
+
+      </cxp-button>
+
+    }
+
+  </div>
+
+</cxp-menu-dropdown>

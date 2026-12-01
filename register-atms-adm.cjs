@@ -1,0 +1,14 @@
+const fs = require('node:fs');
+const path = require('node:path');
+const file = path.resolve('angular.json');
+const project = 'cyberxp-atms-adm';
+const entry = JSON.parse(fs.readFileSync(path.join(__dirname,'angular-project-config.json'),'utf8'));
+const raw = fs.readFileSync(file,'utf8');
+const config = JSON.parse(raw);
+if (!config.projects || !config.projects['cyberxp-atms']) throw Error('Run from existing CyberXP workspace root');
+if (config.projects[project]) throw Error('Project already registered; no changes made');
+if (!fs.existsSync('projects/'+project+'/src/main.ts')) throw Error('Copy project folder first');
+fs.copyFileSync(file,file+'.before-atms-adm',fs.constants.COPYFILE_EXCL);
+config.projects[project]=entry;
+fs.writeFileSync(file,JSON.stringify(config,null,2)+'\n');
+console.log('Registered '+project+'; backup: angular.json.before-atms-adm');
