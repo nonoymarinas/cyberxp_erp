@@ -69,7 +69,7 @@ export const MENU: readonly AdminMenuGroup[] = [
         label: 'Plans',
         path: 'subscriptions/plans',
         permission: P.subscriptionPlans.manage,
-        enabled: false,
+        enabled: true,
       },
 
       {

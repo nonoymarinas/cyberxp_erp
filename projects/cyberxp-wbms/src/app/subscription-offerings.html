@@ -1,12 +1,14 @@
 <section class="offerings" aria-labelledby="offerings-title">
   <header class="offerings-heading">
     <h1 id="offerings-title">Select Your Subscription</h1>
-    <p>One subscription. Four integrated applications.</p>
+    @if (applications().length === 4) {
+      <p>One subscription. Four integrated applications.</p>
+    }
   </header>
 
   <ul class="suite" aria-label="CyberXP applications">
-    @for (application of applications; track application.kind) {
-      <li><cxp-icon-suite-application [kind]="application.kind" [size]="80" /><span>{{ application.label }}</span></li>
+    @for (application of applications(); track application.code) {
+      <li>@if (application.kind) { <cxp-icon-suite-application [kind]="application.kind" [size]="80" /> }<span>{{ application.label }}</span></li>
     }
   </ul>
 
@@ -79,6 +81,10 @@
     }
     @if (card.includesSuite) {
       <li><span class="capacity-check" aria-hidden="true"></span>All 4 Applications</li>
+    } @else {
+      @for (application of card.applications; track application.code) {
+        <li><span class="capacity-check" aria-hidden="true"></span>{{ application.label }}</li>
+      }
     }
   </ul>
   <div class="plan-action">

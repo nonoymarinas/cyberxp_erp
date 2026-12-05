@@ -76,3 +76,7 @@ Review the provider-independent database design and existing ledger before imple
 ## WBMS commercial design sequence
 
 Review the isolated three-offer UI before hosting. Configure an effective-dated Free MONTH/count 3 zero-price offer and align both public lookup and server input validation in an isolated rehearsal. Validate three calendar months at activation and preserve previously activated periods. Resolve expiry, repeated-trial identity, upgrade and retention rules separately. Paid plans remain unavailable until commercial and payment acceptance pass. Proposed prices and entitlements are preview-only.
+
+## Subscription catalog administration
+
+Complete catalog acceptance through the same isolated PostgreSQL and API release across ADM and WBMS. Keep paid configurations private and disabled until billing and commercial readiness are accepted. Prepare the existing IAM plan-management permission assignment for owner review. Keep Free release readiness independent of paid billing.

@@ -68,3 +68,7 @@ Use a common async C# payment provider abstraction with a Xendit Infrastructure 
 ## WBMS subscription selection
 
 The website Subscribe navigation opens /subscribe, then a single keyboard-accessible card link opens /subscribe/register with a catalog price reference. The dark theme, header and footer remain shared. The suite strip uses the shared outline icon component for HRMS, Attendance, Payroll and Employee App. Attendance is the display name; Timesheet remains an internal module. The entire available card shares hover and focus feedback. Registration rereads the catalog, keeps the selected price display-only, and retains a temporary route-scoped draft in memory for Change Plan. Browser storage contains no registration details. The published Gateway remains the sole Angular Platform API origin.
+
+## Subscription catalog administration
+
+Subscription plan versions, prices and typed entitlements remain authoritative in PostgreSQL. Explicit version-to-application assignments preserve purchased eligibility through existing price and version references. Application assignment does not grant IAM permissions. The plan management API requires a valid platform administrator session and the existing catalog management permission. WBMS reads only eligible offers through Gateway and presents the stored billing term and app inclusion.

@@ -25,7 +25,11 @@ export class SubscriptionOfferings {
   readonly expiredSelection = computed(() => this.params().get('selection') === 'unavailable');
   readonly loading = signal(false);
   readonly failed = signal(false);
-  readonly applications = suiteApplications;
+  readonly applications = computed(() => {
+    const offers = this.cards();
+    return (offers[0]?.applications ?? []).filter(application =>
+      offers.every(offer => offer.applications.some(included => included.code === application.code)));
+  });
   readonly commonSavings = computed(() => {
     const monthly = offeringPrices(this.plans(), 'MONTH').filter(price => price.price > 0);
     if (!monthly.length) return null;
@@ -45,7 +49,10 @@ export class SubscriptionOfferings {
       trial: isTrial(price),
       available: canRegister(price),
       capacities: offeringCapacities(price),
-      includesSuite: this.applications.every(app => price.includedApplications?.includes(app.code)),
+      applications: (price.includedApplications ?? []).map(code =>
+        suiteApplications.find(item => item.code === code) ?? { code, label: code.replaceAll('_', ' '), kind: null }),
+      includesSuite: price.includedApplications?.length === suiteApplications.length
+        && suiteApplications.every(app => price.includedApplications?.includes(app.code)),
       savings: annualSavings(price, monthly.find(plan => plan.planCode === price.planCode)),
     }));
   });

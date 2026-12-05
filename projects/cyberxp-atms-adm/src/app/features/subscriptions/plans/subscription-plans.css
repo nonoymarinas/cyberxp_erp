@@ -1,0 +1,10 @@
+:host { display: block; padding: 1rem; }
+section { margin-block: 1.5rem; }
+label, cxp-input-checkbox { display: block; margin-block: .5rem; }
+label { max-inline-size: 42rem; }
+label cxp-input-text, label cxp-input-select { display: block; }
+.actions { display: flex; flex-wrap: wrap; align-items: center; gap: .75rem; margin-block: 1rem; }
+.table-wrapper { overflow: auto; }
+table { border-collapse: collapse; inline-size: 100%; }
+th, td { padding: .5rem; text-align: start; }
+fieldset { margin-block: .75rem; }

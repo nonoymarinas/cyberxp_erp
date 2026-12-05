@@ -173,6 +173,12 @@ export const routes: Routes = [
       // New Subscriber
       // ==================================
 
+      ...['subscriptions/plans', 'subscriptions/plans/new', 'subscriptions/plans/:id'].map(path => ({
+        path,
+        data: { newPlan: path.endsWith('/new') },
+        canActivate: [platformPermissionGuard(P.subscriptionPlans.manage)],
+        loadComponent: () => import('./features/subscriptions/plans/subscription-plans').then(module => module.SubscriptionPlans),
+      })),
       {
         path: 'subscriptions/new-subscriber',
 

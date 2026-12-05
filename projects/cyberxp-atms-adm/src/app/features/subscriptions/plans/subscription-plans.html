@@ -1,0 +1,134 @@
+﻿<h1>Subscription Plans</h1>
+@if (error) { <p role="alert">{{ error }}</p> }
+@if (message) { <p role="status">{{ message }}</p> }
+@if (busy) { <p role="status">Loading subscription plans…</p> }
+
+@if (!id && !isNew) {
+  <div class="actions">
+    <cxp-input-text aria-label="Search plans" placeholder="Search plans" [(ngModel)]="search"
+      (keydown.enter)="page = 1; refresh()" />
+    <cxp-button variant="secondary" (clicked)="page = 1; refresh()">Search</cxp-button>
+    <cxp-button variant="secondary" (clicked)="refresh()">Refresh</cxp-button>
+    <a [routerLink]="[base, 'new']">New Plan</a>
+  </div>
+  @if (catalog; as records) {
+    <p>All Plans {{ records.total }} · Enabled Plans {{ records.enabled }} · Disabled Plans {{ records.total - records.enabled }}</p>
+    <div class="table-wrapper"><table>
+      <thead><tr><th>Plan name</th><th>Code</th><th>Version</th><th>Pricing and duration</th><th>Publication</th><th>Enabled</th><th>Order</th><th>Actions</th></tr></thead>
+      <tbody>
+        @for (item of records.items; track item.guid) {
+          <tr><td>{{ item.name }}</td><td>{{ item.code }}</td><td>{{ item.version ?? '—' }}</td>
+            <td>@for (price of item.pricing; track $index) { <div>{{ money(price) }} / {{ price.count }} {{ price.interval }}</div> }</td>
+            <td>{{ item.status ?? 'Draft' }}</td><td>{{ item.enabled ? 'Yes' : 'No' }}</td><td>{{ item.displayOrder }}</td>
+            <td><a [routerLink]="[base, item.guid]">View plan</a></td></tr>
+        } @empty { <tr><td colspan="8">No matching plans.</td></tr> }
+      </tbody>
+    </table></div>
+    @if (records.matched > 20) {
+      <div class="actions">
+        <cxp-button variant="secondary" [disabled]="page === 1 || busy" (clicked)="page = page - 1; refresh()">Previous</cxp-button>
+        <span>Page {{ page }}</span>
+        <cxp-button variant="secondary" [disabled]="page * 20 >= records.matched || busy" (clicked)="page = page + 1; refresh()">Next</cxp-button>
+      </div>
+    }
+  }
+} @else if (catalog && (isNew || detail)) {
+  <a [routerLink]="base">Back to Subscription Plans</a>
+  <h2>{{ isNew ? 'New Plan' : draft.name }}</h2>
+  @if (detail; as selected) {
+    <p>{{ selected.plan.enabled ? 'Enabled' : 'Disabled' }} · Revision {{ selected.plan.revision }}</p>
+    <div class="actions">
+      @if (!editable) { <cxp-button [disabled]="busy" (clicked)="action('new-version')">Create new version</cxp-button> }
+      <cxp-button variant="secondary" [disabled]="busy" (clicked)="action(selected.plan.enabled ? 'disable' : 'enable')">
+        {{ selected.plan.enabled ? 'Disable' : 'Enable' }}
+      </cxp-button>
+    </div>
+  }
+  <section>
+    <h3>Plan Information</h3>
+    <label>Plan code<cxp-input-text [(ngModel)]="draft.code" [readonly]="!isNew" /></label>
+    <label>Plan name<cxp-input-text [(ngModel)]="draft.name" [readonly]="!editable" /></label>
+    <label>Description<cxp-input-text [(ngModel)]="draft.description" [readonly]="!editable" /></label>
+    <label>Display order<cxp-input-text type="number" [ngModel]="draft.displayOrder" (ngModelChange)="draft.displayOrder = +$event" /></label>
+    @if (id) { <cxp-button variant="secondary" [disabled]="busy" (clicked)="action('reorder')">Save display order</cxp-button> }
+    <label>Version effective date<cxp-input-text [ngModel]="draft.effectiveDate" placeholder="YYYY-MM-DD"
+      (ngModelChange)="draft.effectiveDate = $event" [readonly]="!editable" /></label>
+    <cxp-input-checkbox label="Public visibility" [(ngModel)]="draft.public" [disabled]="!editable" />
+  </section>
+  <section>
+    <h3>Pricing</h3>
+    @for (price of draft.prices; track $index; let index = $index) {
+      <fieldset [disabled]="!editable">
+        <legend>Price {{ index + 1 }}</legend>
+        <label>Currency<cxp-input-select [options]="options(catalog.currencies)" [(ngModel)]="price.currency" /></label>
+        <label>Amount<cxp-input-text type="number" [ngModel]="price.amount" (ngModelChange)="price.amount = +$event" /></label>
+        <label>Billing interval<cxp-input-select [options]="options(catalog.intervals)" [(ngModel)]="price.interval" /></label>
+        <label>Interval count<cxp-input-text type="number" [ngModel]="price.count" (ngModelChange)="price.count = +$event" /></label>
+        <label>Effective start<cxp-input-text [(ngModel)]="price.effectiveDate" placeholder="YYYY-MM-DD" /></label>
+        <label>Effective end<cxp-input-text [ngModel]="price.endDate" (ngModelChange)="price.endDate = $event || null" placeholder="YYYY-MM-DD" /></label>
+        <cxp-input-checkbox label="Available price" [(ngModel)]="price.active" />
+        <cxp-input-checkbox label="Fixed-term presentation" [(ngModel)]="price.fixedTerm" />
+        @if (editable) { <cxp-button variant="secondary" (clicked)="draft.prices.splice(index, 1)">Remove draft price</cxp-button> }
+      </fieldset>
+    }
+    @if (editable) { <cxp-button variant="secondary" (clicked)="addPrice()">Add price</cxp-button> }
+  </section>
+  <section>
+    <h3>Entitlements</h3>
+    @for (definition of catalog.entitlementDefinitions; track definition.id) {
+      <cxp-input-checkbox [label]="definition.name" [ngModel]="!!entitlement(definition.id)" [disabled]="!editable"
+        (ngModelChange)="setEntitlement(definition.id, definition.type, $event)" />
+      @if (entitlement(definition.id); as value) {
+        <p>{{ definition.description }} {{ definition.unit }}</p>
+        @if (definition.type === 'BOOLEAN') {
+          <cxp-input-checkbox label="Enabled" [(ngModel)]="value.booleanValue" [disabled]="!editable" />
+        } @else {
+          <label>Limit<cxp-input-text type="number" [ngModel]="value.integerValue" [readonly]="!editable"
+            (ngModelChange)="value.integerValue = +$event" /></label>
+        }
+      }
+    }
+  </section>
+  <section>
+    <h3>Applications</h3>
+    @for (application of catalog.applicationDefinitions; track application.id) {
+      <cxp-input-checkbox [label]="application.name + (application.active ? '' : ' (Unavailable)')"
+        [disabled]="!editable || !application.active" [ngModel]="draft.applications.includes(application.id)"
+        (ngModelChange)="setApplication(application.id, $event)" />
+    }
+  </section>
+  <section>
+    <h3>Subscription Policies</h3>
+    <p>Registration approval: {{ detail?.plan?.approvalMode ?? 'Manual review' }}</p>
+    <p>Paid registration is unavailable. Fixed terms are configured on individual prices.</p>
+  </section>
+  <section>
+    <h3>Preview</h3>
+    <cxp-button variant="secondary" (clicked)="preview = !preview">{{ preview ? 'Close preview' : 'Preview offering' }}</cxp-button>
+    @if (preview) {
+      <h4>{{ draft.name }}</h4><p>{{ draft.description }}</p>
+      @for (price of draft.prices; track $index) { <p>{{ money(price) }} · {{ price.count }} {{ price.interval }}</p> }
+      @for (definition of catalog.entitlementDefinitions; track definition.id) {
+        @if (entitlement(definition.id); as value) { <p>{{ definition.name }} · {{ value.integerValue ?? value.booleanValue }} {{ definition.unit }}</p> }
+      }
+      @for (application of catalog.applicationDefinitions; track application.id) {
+        @if (draft.applications.includes(application.id)) { <p>{{ application.name }}</p> }
+      }
+      <p>{{ detail?.plan?.enabled ? 'Enabled' : 'Unavailable' }}</p>
+    }
+  </section>
+  <div class="actions">
+    @if (editable) { <cxp-button [disabled]="busy" (clicked)="action(isNew ? 'create' : 'save')">Save Draft</cxp-button> }
+    @if (id && editable) {
+      <cxp-button variant="secondary" [disabled]="busy" (clicked)="action('validate')">Validate saved draft</cxp-button>
+      <cxp-button variant="secondary" [disabled]="busy" (clicked)="action('publish')">Publish saved draft</cxp-button>
+    }
+    <a [routerLink]="base">Cancel</a>
+  </div>
+  @if (detail; as selected) {
+    <section><h3>History</h3>
+      @for (version of selected.versions; track version.number) { <p>Version {{ version.number }} · {{ version.status }} · {{ version.effectiveDate }}</p> }
+      @for (event of selected.history; track event.eventId) { <p>{{ event.at }} · {{ event.action }} · Actor {{ event.actorId }}</p> }
+    </section>
+  }
+}

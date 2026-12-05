@@ -183,3 +183,7 @@ Azure read-only evidence for CXP-SUB-REG-2026-000003 is recorded in [the approva
 ## WBMS final design acceptance scope
 
 Angular UI and WBMS builds and seven automated tests passed. The review includes Chromium viewport, billing, hover, keyboard, navigation, and draft checks on the compiled Angular UI with isolated offers. Candidate catalog projection ran forward and guarded reverse under the protected rehearsal non-superuser, exposing actual Free metadata through the restricted API role while preserving the deployed Free values. No new hosted email, Turnstile or account lifecycle test was performed. Public activation and paid plan rollout remain separately gated.
+
+## Subscription catalog administration
+
+For the revised Free offer, test actual activation, one calendar year from the business-local activation date, the exclusive end boundary, leap-day behavior, no payment, and preservation of earlier terms. For catalog administration, verify passwords and TOTP, permission and CSRF enforcement, draft isolation, publication, enable and disable, stale submission rejection and revision conflicts using a disposable database. Check dynamic WBMS rendering with an additional real database plan.

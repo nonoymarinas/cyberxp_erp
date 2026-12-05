@@ -43,3 +43,7 @@ The confirmed Free offer is for three calendar months, at PHP 0, with no payment
 ## Database-managed offerings and Free terms
 
 WBMS renders published catalog plan names, descriptions, display order, prices, capacities and duration. The Free term uses the selected price interval and count, independently of the paid billing toggle. Configure a different duration by listing a new effective-dated price and retiring the old listing. Preserve the historical price alongside existing registrations and subscription periods. Paid catalogue entries require an approved listing and remain non-selectable while paid registration is disabled.
+
+## Subscription catalog administration
+
+The confirmed Free offer is PHP 0 for one calendar year. The term is stored on the price as YEAR with interval count 1 and begins on activation. Previously activated periods and historical price references keep their original terms. Standard monthly PHP 1,699 is confirmed. The remaining commercial prices, replacement capacities, separate administrative and employee account limits, and renewal and upgrade policies require approval. The existing linked-account allowance keeps its existing meaning.

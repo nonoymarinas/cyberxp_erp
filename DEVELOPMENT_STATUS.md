@@ -831,3 +831,7 @@ Subscribe now opens the catalog before the registration form in the candidate. W
 ## WBMS final design visual checkpoint
 
 Built the dark offerings page, shared four suite icons, Monthly/Annually controls, single-control card hover and focus, and compact registration summary. Registration preserves an in-memory draft across plan changes and refresh clears it. The isolated fixtures demonstrate three months Free and both paid plans without calling Azure. Updated candidate 20270121 projects published plan version and interval count without changing hosted Free-only filters. No deployment or live catalog configuration was performed.
+
+## Subscription catalog administration
+
+Local catalog candidate adds application assignments, display order, independent registration intake and a revision token. Free uses the existing one-year zero-price record. The current deployed catalog and hosted pilot data remain in place until coordinated release approval. Account capacity distinctions and application enforcement remain separate work.
