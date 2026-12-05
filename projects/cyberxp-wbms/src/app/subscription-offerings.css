@@ -48,9 +48,11 @@
   --color-button-secondary-border: var(--color-border-primary);
 }
 .billing-cycle cxp-button:has([aria-pressed='true']) {
-  --color-button-secondary-background: var(--color-selected-background);
-  --color-button-secondary-border: var(--color-selected-border);
-  --color-button-secondary-text: var(--color-selected-text);
+  --color-button-secondary-background: var(--blue-600);
+  --color-button-secondary-border: var(--color-accent-border);
+  --color-button-secondary-text: var(--color-accent-text);
+  --color-button-secondary-hover-background: var(--blue-600);
+  --color-button-secondary-hover-border: var(--color-accent-border);
 }
 .offerings .annual-savings, .offerings .currency-note, .offerings .catalog-status { margin-block: var(--space-04); }
 .offerings-grid {
