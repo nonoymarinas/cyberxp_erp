@@ -95,6 +95,22 @@ describe('WBMS subscription offering routing', () => {
     expect(rendered.textContent).not.toContain('For 3 months');
   });
 
+  it.each(['MONTH', 'YEAR'])('shows a configured paid fixed term without enabling registration (%s)', async cycle => {
+    options.mockResolvedValueOnce({
+      submissionEnabled: false, botSiteKey: null,
+      catalog: { plans: [{
+        ...standard, planCode: 'catalog-fixed-term', planName: 'Fixed Package',
+        billingInterval: 'MONTH', billingIntervalCount: 6, fixedTerm: true, registrationAvailable: false,
+      }], genders: [], suffixes: [], termsVersion: 1 },
+    });
+    const view = await RouterTestingHarness.create('/subscribe?cycle=' + cycle);
+    const page = view.routeNativeElement!;
+    expect(page.textContent).toContain('For 6 months');
+    expect(page.textContent).toContain('Total for the selected term');
+    expect(page.textContent).not.toContain('No payment required');
+    expect(page.querySelector('a.offering-card')).toBeNull();
+  });
+
   it.each(['/subscribe/register', '/subscribe/register?price=999&cycle=YEAR', '/subscribe/register?price=5'])(
     'redirects unavailable registration links to the offerings page (%s)', async path => {
       const view = await RouterTestingHarness.create(path);

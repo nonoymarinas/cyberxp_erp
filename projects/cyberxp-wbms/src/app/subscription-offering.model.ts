@@ -20,15 +20,19 @@ export function billingCycle(value: string | null): BillingCycle {
   return value === 'YEAR' ? 'YEAR' : 'MONTH';
 }
 
+export function isFixedTerm(price: PlanPrice): boolean {
+  return price.fixedTerm ?? price.freeTerm ?? (price.price === 0 && (price.billingIntervalCount ?? 1) > 1);
+}
+
 export function isTrial(price: PlanPrice): boolean {
-  return price.price === 0 && (price.freeTerm ?? ((price.billingIntervalCount ?? 1) > 1));
+  return price.price === 0 && isFixedTerm(price);
 }
 
 export function intervalLabel(price: PlanPrice): string {
   const unit = { DAY: 'day', MONTH: 'month', YEAR: 'year' }[price.billingInterval];
   if (!unit) return '';
   const count = price.billingIntervalCount ?? 1;
-  if (isTrial(price) || count !== 1) return 'For ' + count + ' ' + unit + (count === 1 ? '' : 's');
+  if (isFixedTerm(price) || count !== 1) return 'For ' + count + ' ' + unit + (count === 1 ? '' : 's');
   return 'Per ' + unit;
 }
 
@@ -36,9 +40,9 @@ export function offeringPrices(plans: PlanPrice[], cycle: BillingCycle): PlanPri
   const publicPrices = plans.filter(price => price.publicAvailable !== false);
   return [...new Set(publicPrices.map(price => price.planCode))].flatMap(code => {
     const candidates = publicPrices.filter(price => price.planCode === code);
-    const trials = candidates.filter(isTrial);
+    const fixedTerms = candidates.filter(isFixedTerm);
     const free = candidates.every(price => price.price === 0);
-    const prices = trials.length ? trials : candidates.filter(price =>
+    const prices = fixedTerms.length ? fixedTerms : candidates.filter(price =>
       price.billingInterval === (free ? 'MONTH' : cycle) && (price.billingIntervalCount ?? 1) === 1);
     return prices.length === 1 ? prices : [];
   }).sort((left, right) => (left.displayOrder ?? Number.MAX_SAFE_INTEGER)

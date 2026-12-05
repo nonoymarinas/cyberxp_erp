@@ -1,4 +1,4 @@
-﻿<h1>Subscription Plans</h1>
+<h1>Subscription Plans</h1>
 @if (error) { <p role="alert">{{ error }}</p> }
 @if (message) { <p role="status">{{ message }}</p> }
 @if (busy) { <p role="status">Loading subscription plans…</p> }
@@ -128,7 +128,13 @@
   @if (detail; as selected) {
     <section><h3>History</h3>
       @for (version of selected.versions; track version.number) { <p>Version {{ version.number }} · {{ version.status }} · {{ version.effectiveDate }}</p> }
-      @for (event of selected.history; track event.eventId) { <p>{{ event.at }} · {{ event.action }} · Actor {{ event.actorId }}</p> }
+      @for (event of selected.history; track event.eventId) {
+        <details>
+          <summary>{{ event.at | date:'medium' }} · {{ event.action }} · Actor {{ event.actorId }}</summary>
+          @if (event.before) { <h4>Previous configuration</h4><pre>{{ event.before | json }}</pre> }
+          @if (event.after) { <h4>Saved configuration</h4><pre>{{ event.after | json }}</pre> }
+        </details>
+      }
     </section>
   }
 }

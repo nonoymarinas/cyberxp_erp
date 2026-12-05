@@ -68,6 +68,8 @@
     <p>{{ term(card.price) }}</p>
     @if (card.trial) {
       <p class="dim">No payment required</p>
+    } @else if (card.fixedTerm) {
+      <p class="dim">Total for the selected term</p>
     } @else if (card.price.billingInterval === 'YEAR') {
       <p class="dim">{{ money(card.price.price / 12, card.price.currencyCode, true) }}/month equivalent</p>
       @if (!commonSavings() && card.savings !== null) { <p class="dim">Save {{ percent(card.savings) }} annually</p> }

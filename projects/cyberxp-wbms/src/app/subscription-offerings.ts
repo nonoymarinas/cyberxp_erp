@@ -5,7 +5,7 @@ import { toSignal } from '@angular/core/rxjs-interop';
 import { CxpButton, CxpIconSuiteApplication } from 'cyberxp-ui';
 import { PublicSubscriptionApi, PlanPrice } from './public-subscription-api';
 import {
-  annualSavings, BillingCycle, billingCycle, canRegister, formatPrice, intervalLabel, isTrial,
+  annualSavings, BillingCycle, billingCycle, canRegister, formatPrice, intervalLabel, isFixedTerm, isTrial,
   offeringCapacities, offeringPrices, offeringReference, suiteApplications,
 } from './subscription-offering.model';
 
@@ -47,6 +47,7 @@ export class SubscriptionOfferings {
     return offeringPrices(this.plans(), this.cycle()).map(price => ({
       price,
       trial: isTrial(price),
+      fixedTerm: isFixedTerm(price),
       available: canRegister(price),
       capacities: offeringCapacities(price),
       applications: (price.includedApplications ?? []).map(code =>

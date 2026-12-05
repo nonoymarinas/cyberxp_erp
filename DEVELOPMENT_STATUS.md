@@ -835,3 +835,5 @@ Built the dark offerings page, shared four suite icons, Monthly/Annually control
 ## Subscription catalog administration
 
 Local catalog candidate adds application assignments, display order, independent registration intake and a revision token. Free uses the existing one-year zero-price record. The current deployed catalog and hosted pilot data remain in place until coordinated release approval. Account capacity distinctions and application enforcement remain separate work.
+
+Catalog completion adds purchased application validation for explicit packages, with legacy compatibility, full before-and-after configuration snapshots, and a fixed-term indicator for any price. Paid plans remain disabled drafts. See the subscription catalog final acceptance report for the isolated evidence and rollout gates.

@@ -1,3 +1,4 @@
+import { DatePipe, JsonPipe } from '@angular/common';
 import { HttpClient, HttpErrorResponse } from '@angular/common/http';
 import { ChangeDetectorRef, Component, inject } from '@angular/core';
 import { FormsModule } from '@angular/forms';
@@ -70,12 +71,13 @@ interface Catalog {
 interface PlanDetail {
   plan: Plan;
   versions: Version[];
-  history: { eventId: number; action: string; at: string; actorId: number }[];
+  history: { eventId: number; action: string; at: string; actorId: number;
+    before?: Record<string, unknown>; after?: Record<string, unknown> }[];
 }
 
 @Component({
   selector: 'app-subscription-plans',
-  imports: [FormsModule, RouterLink, CxpButton, CxpInputCheckbox, CxpInputSelect, CxpInputText],
+  imports: [DatePipe, JsonPipe, FormsModule, RouterLink, CxpButton, CxpInputCheckbox, CxpInputSelect, CxpInputText],
   templateUrl: './subscription-plans.html',
   styleUrl: './subscription-plans.css',
 })
