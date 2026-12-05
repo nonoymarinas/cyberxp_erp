@@ -1,1 +1,22 @@
-<h1>Platform Dashboard</h1><p>Illustrative platform operations · local preview</p><div class="metrics">@for(m of metrics;track m.key){<div class="metric">{{m.label}}<strong>{{store.list(m.key).length}}</strong></div>}</div><cxp-button routerLink="/app/subscriptions/new-subscriber">New Subscriber</cxp-button><div class="panel"><h2>Recent subscribers</h2>@for(r of store.list('subscribers');track r.id){<p>{{r.name}} · {{r.status}}</p>}</div>
+﻿<h1>Platform Dashboard</h1>
+<div class="metrics">
+  @for (metric of metrics(); track metric.label) {
+    <div class="metric">
+      {{ metric.label }}
+      <strong>{{ metric.value === undefined ? 'Loading…' : (metric.value ?? 'Unavailable') }}</strong>
+    </div>
+  }
+</div>
+<cxp-button routerLink="/app/subscriptions/new-subscriber">New Subscriber</cxp-button>
+<div class="panel">
+  <h2>Recent registrations</h2>
+  @if (registrations(); as result) {
+    @for (record of result.items; track record.registrationGuid) {
+      <p>{{ record.registrationReferenceCode }} · {{ record.subscriberName }} · {{ record.statusCode }}</p>
+    } @empty {
+      <p>No registrations.</p>
+    }
+  } @else {
+    <p>{{ registrations() === undefined ? 'Loading…' : 'Recent registrations unavailable.' }}</p>
+  }
+</div>

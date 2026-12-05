@@ -86,6 +86,7 @@ const EMPTY_SUMMARY:
     total: 0,
 
     completed: 0,
+  approved: 0,
 
     pending: 0,
 

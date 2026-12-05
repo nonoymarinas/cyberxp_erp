@@ -12,6 +12,8 @@ export interface SubscriberRegistrationCounts {
 
   readonly completed: number;
 
+  readonly approved: number;
+
   readonly pending: number;
 
   readonly expired: number;
