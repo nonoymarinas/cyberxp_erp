@@ -1,5 +1,5 @@
 import { HttpClient, HttpErrorResponse } from '@angular/common/http';
-import { Component, inject } from '@angular/core';
+import { ChangeDetectorRef, Component, inject } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { ActivatedRoute, Router, RouterLink } from '@angular/router';
 import { firstValueFrom } from 'rxjs';
@@ -80,6 +80,7 @@ interface PlanDetail {
   styleUrl: './subscription-plans.css',
 })
 export class SubscriptionPlans {
+  private readonly changeDetector = inject(ChangeDetectorRef);
   private readonly http = inject(HttpClient);
   private readonly route = inject(ActivatedRoute);
   private readonly router = inject(Router);
@@ -199,6 +200,7 @@ export class SubscriptionPlans {
         : error instanceof Error ? error.message : 'The catalog request failed.';
     } finally {
       this.busy = false;
+      this.changeDetector.markForCheck();
     }
   }
 }
