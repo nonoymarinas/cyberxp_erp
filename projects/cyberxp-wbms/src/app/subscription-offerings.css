@@ -63,9 +63,9 @@
 .offering-card, .select-plan { transition: background-color 180ms, border-color 180ms, color 180ms; }
 .offering-card.available:is(:hover, :focus-visible) {
   background: var(--color-surface-secondary);
-  border-color: var(--color-selected-border);
+  border-color: var(--color-accent-border);
 }
-.offering-card.available:focus-visible { outline: 2px solid var(--color-selected-border); outline-offset: 2px; }
+.offering-card.available:focus-visible { outline: 2px solid var(--color-accent-border); outline-offset: 2px; }
 .plan-heading, .plan-billing, .plan-capacities { border-block-end: 1px solid var(--color-border-primary); }
 .plan-heading { padding-block-end: var(--space-04); }
 .plan-heading h2 { font-size: var(--font-size-lg); font-weight: var(--font-weight-normal); }
@@ -95,9 +95,9 @@
   font-size: var(--font-size-sm);
 }
 .available:is(:hover, :focus-visible) .select-plan {
-  background: var(--color-selected-background);
-  border-color: var(--color-selected-border);
-  color: var(--color-selected-text);
+  background: var(--color-accent-background);
+  border-color: var(--color-accent-border);
+  color: var(--color-accent-text);
 }
 .offering-card[aria-disabled='true'] .select-plan { color: var(--color-text-secondary); }
 @media (width < 720px) {
