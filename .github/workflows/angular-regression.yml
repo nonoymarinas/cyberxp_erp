@@ -1,0 +1,29 @@
+﻿name: Angular regression checks
+
+on:
+  pull_request:
+  push:
+    branches:
+      - 'test/**'
+      - 'release/**'
+
+permissions:
+  contents: read
+
+jobs:
+  angular:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+          cache: npm
+      - run: npm ci
+      - run: npm run check:gateway-origin
+      - run: npx ng build cyberxp-ui && npx ng build cyberxp-iam
+      - name: Run Angular suites
+        run: |
+          for app in cyberxp-erp cyberxp-atms cyberxp-atms-adm cyberxp-wbms cyberxp-hrms cyberxp-iam cyberxp-ui; do
+            npx ng test "$app" --watch=false
+          done

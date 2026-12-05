@@ -1,23 +1,24 @@
+﻿import { Component } from '@angular/core';
 import { TestBed } from '@angular/core/testing';
+import { provideRouter, Router } from '@angular/router';
 import { App } from './app';
 
-describe('App', () => {
-  beforeEach(async () => {
-    await TestBed.configureTestingModule({
+@Component({ template: '<p>Routed application page</p>' })
+class RoutedPage {}
+
+describe('App shell', () => {
+  it('renders a route inside the application shell', async () => {
+    TestBed.configureTestingModule({
       imports: [App],
-    }).compileComponents();
-  });
-
-  it('should create the app', () => {
+      providers: [provideRouter([{ path: 'test-page', component: RoutedPage }])],
+    });
     const fixture = TestBed.createComponent(App);
-    const app = fixture.componentInstance;
-    expect(app).toBeTruthy();
-  });
+    fixture.detectChanges();
 
-  it('should render title', async () => {
-    const fixture = TestBed.createComponent(App);
+    expect(await TestBed.inject(Router).navigateByUrl('/test-page')).toBe(true);
+
     await fixture.whenStable();
-    const compiled = fixture.nativeElement as HTMLElement;
-    expect(compiled.querySelector('h1')?.textContent).toContain('Hello, cyberxp-atms');
+    fixture.detectChanges();
+    expect((fixture.nativeElement as HTMLElement).textContent).toContain('Routed application page');
   });
 });

@@ -356,7 +356,10 @@
           "defaultConfiguration": "development"
         },
         "test": {
-          "builder": "@angular/build:unit-test"
+          "builder": "@angular/build:unit-test",
+          "options": {
+            "tsConfig": "projects/cyberxp-atms-adm/tsconfig.spec.json"
+          }
         }
       }
     },
@@ -441,6 +444,12 @@
           },
           "options": { "port": 4220 },
           "defaultConfiguration": "development"
+        },
+        "test": {
+          "builder": "@angular/build:unit-test",
+          "options": {
+            "tsConfig": "projects/cyberxp-wbms/tsconfig.spec.json"
+          }
         }
       }
     }
