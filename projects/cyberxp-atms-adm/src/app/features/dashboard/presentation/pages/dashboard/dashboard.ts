@@ -28,6 +28,7 @@ export class Dashboard {
       total: validCount(summary.total),
       pending: validCount(summary.pending),
       approved: validCount(summary.approved),
+      activeSubscriptions: summary.activeSubscriptions == null ? null : validCount(summary.activeSubscriptions),
       items,
     })),
     catchError(() => of(null)),
@@ -47,8 +48,7 @@ export class Dashboard {
       { label: 'Pending registrations', value: registrations == null ? registrations : registrations.pending },
       { label: 'Approved registrations', value: registrations == null ? registrations : registrations.approved },
       { label: 'Registered subscribers', value: this.subscriberTotal() },
-      // The deployed list returns one selected subscription per subscriber, not a subscription total.
-      { label: 'Active subscriptions', value: null },
+      { label: 'Active subscriptions', value: registrations == null ? registrations : registrations.activeSubscriptions },
     ];
   });
 }

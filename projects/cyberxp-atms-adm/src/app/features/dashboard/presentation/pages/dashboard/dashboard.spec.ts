@@ -6,8 +6,8 @@ import { SubscriberSummaryService } from '../../../../subscriptions/subscriber-s
 import { Dashboard } from './dashboard';
 
 describe('Live administrator dashboard', () => {
-  function render(summary = of({
-    summary: { total: 0, pending: 0, approved: 0 },
+  function render(summary: import("rxjs").Observable<{ summary: { total: number; pending: number; approved: number; activeSubscriptions?: number | null }; items: { registrationGuid: string; registrationReferenceCode: string; subscriberName: string; statusCode: string }[] }> = of({
+    summary: { total: 0, pending: 0, approved: 0, activeSubscriptions: 0 },
     items: [] as { registrationGuid: string; registrationReferenceCode: string; subscriberName: string; statusCode: string }[],
   }), subscribers = of({ summary: { total: 0 } })) {
     TestBed.configureTestingModule({
@@ -29,17 +29,17 @@ describe('Live administrator dashboard', () => {
 
   it('renders authoritative zeroes and an empty recent list', () => {
     const view = render();
-    expect(view.values).toEqual(['0', '0', '0', '0', 'Unavailable']);
+    expect(view.values).toEqual(['0', '0', '0', '0', '0']);
     expect(view.recent).toContain('No registrations.');
   });
 
   it('keeps registration counts distinct from subscriber totals and renders API records', () => {
     const view = render(of({
-      summary: { total: 5, pending: 1, approved: 3 },
+      summary: { total: 5, pending: 1, approved: 3, activeSubscriptions: 4 },
       items: [{ registrationGuid: 'mock-id', registrationReferenceCode: 'REG-001',
         subscriberName: 'Synthetic customer', statusCode: 'PENDING' }],
     }), of({ summary: { total: 2 } }));
-    expect(view.values).toEqual(['5', '1', '3', '2', 'Unavailable']);
+    expect(view.values).toEqual(['5', '1', '3', '2', '4']);
     expect(view.recent).toContain('REG-001 · Synthetic customer · PENDING');
   });
 
@@ -51,6 +51,6 @@ describe('Live administrator dashboard', () => {
 
   it('shows unavailable subscribers if that endpoint fails', () => {
     expect(render(undefined, throwError(() => new Error('Unavailable'))).values)
-      .toEqual(['0', '0', '0', 'Unavailable', 'Unavailable']);
+      .toEqual(['0', '0', '0', 'Unavailable', '0']);
   });
 });

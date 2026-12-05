@@ -19,6 +19,7 @@ export interface SubscriberRegistrationCounts {
   readonly expired: number;
 
   readonly cancelled: number;
+  readonly activeSubscriptions?: number | null;
 
 }
 
