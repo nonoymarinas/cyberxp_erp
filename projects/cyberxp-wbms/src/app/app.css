@@ -3,7 +3,7 @@ main { flex: 1; position: relative; isolation: isolate; overflow: clip; }
 :host:has(app-new-subscriber, app-verify-public-subscription, app-subscription-terms) { block-size: 100dvh; }
 main:has(app-new-subscriber, app-verify-public-subscription, app-subscription-terms) { min-block-size: 0; overflow: auto; }
 main:has(app-verify-public-subscription) { background: var(--color-background-primary); }
-main:has(app-new-subscriber, app-verify-public-subscription, app-subscription-terms)::before { content: none; }
+main:has(app-subscription-offerings, app-new-subscriber, app-verify-public-subscription, app-subscription-terms)::before { content: none; }
 main:has(app-new-subscriber, app-subscription-terms) { padding: 0; }
 .site-header, .site-footer { flex-shrink: 0; }
 .site-footer { background: var(--color-background-primary); border-block: 1px solid var(--color-border-primary); }

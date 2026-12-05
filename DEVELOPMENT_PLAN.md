@@ -72,3 +72,7 @@ M04 owns centralized approval evaluation and transactional provisioning. M08 own
 ## Paid billing track
 
 Review the provider-independent database design and existing ledger before implementation. Then rehearse pending initial invoicing and payment evidence against an isolated database and a Xendit test merchant. Verify hosted checkout, concurrent charge protection, replay-safe webhooks and one-time activation before seeking any staging rollout approval. Visa, Mastercard, GCash, Maya and QR Ph are targets subject to merchant capability. Recurring billing, refunds, disputes and reconciliation follow approved Finance policy. Continue Free readiness independently. Do not gate the Free launch on Xendit or paid schema changes.
+
+## WBMS commercial design sequence
+
+Review the isolated three-offer UI before hosting. Configure an effective-dated Free MONTH/count 3 zero-price offer and align both public lookup and server input validation in an isolated rehearsal. Validate three calendar months at activation and preserve previously activated periods. Resolve expiry, repeated-trial identity, upgrade and retention rules separately. Paid plans remain unavailable until commercial and payment acceptance pass. Proposed prices and entitlements are preview-only.

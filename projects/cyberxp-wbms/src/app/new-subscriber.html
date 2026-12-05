@@ -1,6 +1,7 @@
 <section class="registration" aria-labelledby="registration-title">
   <div class="registration-content">
-  <h1 id="registration-title">New Subscriber</h1>
+    <a class="terms-link subscription-back" routerLink="/subscribe" [queryParams]="{ cycle: cycle() }">← Back to Subscription Plans</a>
+  <h1 id="registration-title">Subscriber Registration</h1>
   @if (loading()) { <p role="status">Loading subscription options…</p> }
   @if (lookupError()) {
     <p role="alert">Unable to load all subscription options.</p>
@@ -20,14 +21,13 @@
   } @else if (price(); as selected) {
     <section class="selected-subscription" aria-labelledby="selected-subscription-title">
       <h2 id="selected-subscription-title">Selected Subscription</h2>
-      <p><strong>{{ selected.planName }}</strong> · {{ cycle() === 'YEAR' ? 'Annually' : 'Monthly' }}
-        · {{ priceText() }} {{ cycle() === 'YEAR' ? 'annual payment' : 'per month' }}</p>
+      <p>{{ selected.planName }}</p><p>{{ priceText() }} — {{ intervalLabel() }}</p>
       @if (capacities().length) {
-        <dl>
+        <ul>
           @for (capacity of capacities(); track capacity.label) {
-            <div><dt>{{ capacity.label }}</dt><dd>{{ capacity.value }}</dd></div>
+            <li>{{ capacity.value }} {{ capacity.label }}</li>
           }
-        </dl>
+        </ul>
       }
       <a class="terms-link" routerLink="/subscribe" [queryParams]="{ cycle: cycle() }">Change Plan</a>
     </section>
@@ -37,7 +37,7 @@
       <div class="field">
         <cxp-label-field text="Subscriber Type" for="subscriberTypeId" size="md" required />
         <cxp-input-select wbmsFieldId="subscriberTypeId" name="subscriberTypeId" size="sm" [options]="typeOptions()"
-          [ngModel]="subscriberTypeId()" (ngModelChange)="subscriberTypeId.set($event)" placeholder="Select subscriber type" [disabled]="loading() || !typeOptions().length" [required]="true"/>
+          [ngModel]="subscriberTypeId()" (ngModelChange)="selectSubscriberType($event)" placeholder="Select subscriber type" [disabled]="loading() || !typeOptions().length" [required]="true"/>
       </div>
       <div class="field">
         <cxp-label-field [text]="nameLabel()" for="subscriberName" size="md" required />

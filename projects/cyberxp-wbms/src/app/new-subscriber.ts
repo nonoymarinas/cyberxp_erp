@@ -11,8 +11,9 @@ import { PublicSubscriptionApi, SubscriberType, SubscriptionOptions } from './pu
 import { PublicSubscriptionChallenge } from './public-subscription-challenge';
 import { WbmsFieldId } from './wbms-field-id';
 
+import { SubscriptionRegistrationDraft } from './subscription-registration-draft';
 import { subscriberNameLabel } from './subscriber-name-label';
-import { billingCycle, formatPrice, offeringCapacities, selectedOffering } from './subscription-offering.model';
+import { billingCycle, formatPrice, isTrial, offeringCapacities, offeringReference, selectedOffering } from './subscription-offering.model';
 
 @Component({
   selector: 'app-new-subscriber',
@@ -27,19 +28,25 @@ import { billingCycle, formatPrice, offeringCapacities, selectedOffering } from 
 export class NewSubscriber implements OnInit {
   private readonly api = inject(PublicSubscriptionApi);
   private readonly router = inject(Router);
+  private readonly draft = inject(SubscriptionRegistrationDraft);
   private readonly params = toSignal(inject(ActivatedRoute).queryParamMap, { requireSync: true });
   private requestKey = '';
   private submittedPayload = '';
   readonly types = signal<SubscriberType[]>([]);
   readonly options = signal<SubscriptionOptions | null>(null);
-  readonly subscriberTypeId = signal<number | null>(null);
+  readonly subscriberTypeId = signal(this.draft.subscriberTypeId);
   readonly typeOptions = computed(() => this.types().map(({ id, name }) => ({ value: id, label: name })));
   readonly nameLabel = computed(() => {
     const code = this.types().find(type => type.id === this.subscriberTypeId())?.code;
     return subscriberNameLabel(code);
   });
-  readonly price = computed(() => selectedOffering(this.options()?.catalog.plans ?? [], this.params().get('price')));
-  readonly cycle = computed(() => billingCycle(this.price()?.billingInterval ?? this.params().get('cycle')));
+  readonly price = computed(() => selectedOffering(this.options()?.catalog.plans ?? [], this.params().get('price'), this.params().get('offer')));
+  readonly cycle = computed(() => billingCycle(this.params().get('cycle') ?? this.price()?.billingInterval ?? null));
+  readonly intervalLabel = computed(() => {
+    const price = this.price();
+    if (!price) return '';
+    return isTrial(price) ? 'For 3 months' : price.billingInterval === 'YEAR' ? 'Per year' : 'Per month';
+  });
   readonly priceText = computed(() => {
     const price = this.price();
     return price ? formatPrice(price.price, price.currencyCode) : '';
@@ -59,15 +66,12 @@ export class NewSubscriber implements OnInit {
   readonly receipt = signal<string | null>(null);
   readonly challengeVersion = signal(0);
   readonly botToken = signal('');
-  readonly values = {
-    subscriberName: '', subscriberEmail: '', subscriberMobileNumber: '',
-    representativeFirstName: '', representativeMiddleName: '', representativeLastName: '',
-    representativeSuffixId: null as number | null, representativeGenderId: null as number | null,
-    representativeDesignation: '', representativeEmail: '', representativeMobileNumber: '',
-    representativeUsesSubscriberContact: false,
-    ownerIsRepresentative: true, ownerFirstName: '', ownerMiddleName: '', ownerLastName: '',
-    ownerSuffixId: null as number | null, legalRegistrationNumber: '', taxIdentificationNumber: '', reason: '', confirmed: false,
-  };
+  readonly values = this.draft.values;
+
+  selectSubscriberType(id: number | null): void {
+    this.draft.subscriberTypeId = id;
+    this.subscriberTypeId.set(id);
+  }
 
   ngOnInit(): void {
     if (!this.params().get('price')) {
@@ -84,7 +88,9 @@ export class NewSubscriber implements OnInit {
     if (types.status === 'fulfilled') this.types.set(types.value);
     if (options.status === 'fulfilled') {
       this.options.set(options.value);
-      if (!this.price()) this.redirectToOfferings();
+      const price = this.price();
+      if (price) this.draft.selectPrice(price.planPriceId);
+      else this.redirectToOfferings();
     }
     this.lookupError.set(types.status === 'rejected' || options.status === 'rejected');
     this.loading.set(false);
@@ -151,10 +157,12 @@ export class NewSubscriber implements OnInit {
 
   async submit(form: NgForm): Promise<void> {
     if (!this.canSubmit(form)) return;
+    const price = this.price();
+    if (!price) return;
     const termsVersion = this.options()?.catalog.termsVersion;
     const values = this.values;
     const application = {
-      ...values, subscriberTypeId: this.subscriberTypeId(), planPriceId: this.price()?.planPriceId, termsVersion,
+      ...values, subscriberTypeId: this.subscriberTypeId(), planPriceId: price.planPriceId, termsVersion,
       representativeEmail: values.representativeUsesSubscriberContact ? null : values.representativeEmail,
       representativeMobileNumber: values.representativeUsesSubscriberContact ? null : values.representativeMobileNumber,
     };
@@ -166,9 +174,22 @@ export class NewSubscriber implements OnInit {
     this.sending.set(true);
     this.feedback.set('');
     try {
+      const current = await this.api.getOptions();
+      const currentPrice = selectedOffering(current.catalog.plans, String(price.planPriceId), offeringReference(price));
+      if (!currentPrice) {
+        this.redirectToOfferings();
+        return;
+      }
+      if (!current.submissionEnabled || current.catalog.termsVersion !== termsVersion) {
+        this.values.confirmed = false;
+        this.options.set(current);
+        this.feedback.set('Registration availability or terms changed. Review the current terms before continuing.');
+        return;
+      }
       const result = await this.api.submit(application, this.botToken(), this.requestKey);
       this.receipt.set(result.receipt);
       this.accepted.set(true);
+      this.draft.clear();
       this.feedback.set('If your application is eligible, check your subscriber email for a verification link. To continue an earlier application, use the link already sent to that address. Existing subscribers should sign in for additional subscriptions.');
     } catch (error) {
       this.feedback.set(error instanceof Error ? error.message : 'Unable to submit the registration.');

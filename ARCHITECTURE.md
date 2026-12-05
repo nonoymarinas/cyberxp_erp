@@ -64,3 +64,7 @@ See [the approval matrix](SUBSCRIPTION_APPROVAL_MATRIX.md) for the live policy, 
 ## Provider-independent billing
 
 Use a common async C# payment provider abstraction with a Xendit Infrastructure adapter. Platform API coordinates hosted checkout, validates provider events and passes trusted evidence to PostgreSQL. PostgreSQL owns invoice and payment integrity, eligibility and transactional activation. Angular redirects to hosted checkout and reads authorized status. Gateway retains routing and security responsibilities. Reuse the existing billing ledger and invoice application model, preserving provider and merchant history on each financial transaction. Extend this boundary for recurring payments, renewals, refunds, disputes and reconciliation when approved.
+
+## WBMS subscription selection
+
+The website Subscribe navigation opens /subscribe, then a single keyboard-accessible card link opens /subscribe/register with a catalog price reference. The dark theme, header and footer remain shared. The suite strip uses the shared outline icon component for HRMS, Attendance, Payroll and Employee App. Attendance is the display name; Timesheet remains an internal module. The entire available card shares hover and focus feedback. Registration rereads the catalog, keeps the selected price display-only, and retains a temporary route-scoped draft in memory for Change Plan. Browser storage contains no registration details. The published Gateway remains the sole Angular Platform API origin.

@@ -6,12 +6,12 @@ import { PlanPrice, PublicSubscriptionApi, SubscriptionOptions } from './public-
 
 const free: PlanPrice = {
   planPriceId: 1, planCode: 'subscription-cyberxp-free', planName: 'CyberXP Free',
-  billingInterval: 'MONTH', price: 0, currencyCode: 'PHP',
+  billingInterval: 'MONTH', billingIntervalCount: 3, price: 0, currencyCode: 'PHP',
   capacities: { 'subscription.employees.max': { limit: 20, unlimited: false } },
 };
 const standard: PlanPrice = {
   ...free, planPriceId: 3, planCode: 'subscription-cyberxp-standard',
-  planName: 'CyberXP Standard', price: 1699, capacities: undefined,
+  planName: 'CyberXP Standard', billingIntervalCount: 1, price: 1699, registrationAvailable: true, capacities: undefined,
 };
 
 describe('WBMS subscription offering routing', () => {
@@ -52,15 +52,16 @@ describe('WBMS subscription offering routing', () => {
     expect(page.textContent).toContain('1,699');
     expect(page.textContent).not.toContain('Ultimate');
 
-    const annual = page.querySelectorAll<HTMLInputElement>('input[type=radio]')[1];
+    const annual = page.querySelectorAll<HTMLButtonElement>('.billing-cycle button')[1];
     annual.click();
     await view.fixture.whenStable();
     view.detectChanges();
     expect(page.querySelectorAll('a.offering-card')).toHaveLength(2);
     expect(page.textContent).toContain('16,990');
     expect(page.textContent).toContain('1,415.83');
-    expect(page.textContent).toContain('3,398');
-    expect(page.querySelectorAll('a.offering-card')[1].getAttribute('href')).toBe('/subscribe/register?price=4&cycle=YEAR');
+    expect(page.textContent).toContain('16.67%');
+    expect(page.textContent).toContain('For 3 months');
+    expect(page.querySelectorAll('a.offering-card')[1].getAttribute('href')).toContain('/subscribe/register?price=4&cycle=YEAR');
   });
 
   it('validates a selected price against a fresh catalog and shows only the existing form', async () => {
@@ -68,7 +69,7 @@ describe('WBMS subscription offering routing', () => {
     view.routeNativeElement!.querySelector<HTMLAnchorElement>('a.offering-card')!.click();
     await view.fixture.whenStable();
     view.detectChanges();
-    expect(TestBed.inject(Router).url).toBe('/subscribe/register?price=2&cycle=YEAR');
+    expect(TestBed.inject(Router).url).toContain('/subscribe/register?price=1&cycle=YEAR');
     expect(view.routeNativeElement!.querySelector('form')).not.toBeNull();
     expect(view.routeNativeElement!.textContent).toContain('Selected Subscription');
     expect(view.routeNativeElement!.textContent).toContain('20');

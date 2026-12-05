@@ -1,12 +1,17 @@
-﻿import { Component, computed, inject, signal } from '@angular/core';
+﻿import { NgTemplateOutlet } from '@angular/common';
+import { Component, computed, inject, signal } from '@angular/core';
 import { ActivatedRoute, Router, RouterLink } from '@angular/router';
 import { toSignal } from '@angular/core/rxjs-interop';
+import { CxpButton, CxpIconSuiteApplication } from 'cyberxp-ui';
 import { PublicSubscriptionApi, PlanPrice } from './public-subscription-api';
-import { annualSavings, BillingCycle, billingCycle, formatPrice, offeringCapacities, offeringPrices } from './subscription-offering.model';
+import {
+  annualSavings, BillingCycle, billingCycle, canRegister, formatPrice, isTrial,
+  offeringCapacities, offeringPrices, offeringReference, suiteApplications,
+} from './subscription-offering.model';
 
 @Component({
   selector: 'app-subscription-offerings',
-  imports: [RouterLink],
+  imports: [RouterLink, NgTemplateOutlet, CxpButton, CxpIconSuiteApplication],
   templateUrl: './subscription-offerings.html',
   styleUrl: './subscription-offerings.css',
 })
@@ -20,16 +25,36 @@ export class SubscriptionOfferings {
   readonly expiredSelection = computed(() => this.params().get('selection') === 'unavailable');
   readonly loading = signal(false);
   readonly failed = signal(false);
+  readonly applications = suiteApplications;
+  readonly commonSavings = computed(() => {
+    const monthly = offeringPrices(this.plans(), 'MONTH').filter(price => price.price > 0);
+    if (!monthly.length) return null;
+    const annual = offeringPrices(this.plans(), 'YEAR');
+    const rates = monthly.map(price => {
+      const annualPrice = annual.find(item => item.planCode === price.planCode);
+      return annualPrice ? annualSavings(annualPrice, price) : null;
+    });
+    const first = rates[0];
+    return first !== null && rates.every(rate => rate !== null && this.percent(rate) === this.percent(first))
+      ? first : null;
+  });
   readonly cards = computed(() => {
-    const plans = this.plans();
-    const monthly = offeringPrices(plans, 'MONTH');
-    return offeringPrices(plans, this.cycle()).map(price => ({
+    const monthly = offeringPrices(this.plans(), 'MONTH');
+    return offeringPrices(this.plans(), this.cycle()).map(price => ({
       price,
+      trial: isTrial(price),
+      available: canRegister(price),
       capacities: offeringCapacities(price),
+      includesSuite: this.applications.every(app => price.includedApplications?.includes(app.code)),
       savings: annualSavings(price, monthly.find(plan => plan.planCode === price.planCode)),
     }));
   });
+
   readonly money = formatPrice;
+  readonly reference = offeringReference;
+  readonly percent = (value: number) => new Intl.NumberFormat('en-PH', {
+    style: 'percent', maximumFractionDigits: 2,
+  }).format(value);
 
   constructor() {
     void this.load();

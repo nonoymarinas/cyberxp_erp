@@ -1,55 +1,109 @@
-﻿.offerings {
+.offerings {
   box-sizing: border-box;
-  max-inline-size: 1200px;
+  max-inline-size: 1080px;
   margin-inline: auto;
-  padding: var(--space-06) var(--space-05) var(--space-09);
+  padding: var(--space-06) min(var(--space-06), 4vw) var(--space-06);
   color: var(--color-text-primary);
-  text-align: start;
+  font-weight: var(--font-weight-normal);
 }
-.offerings h1, .offerings h2, .offerings h3, .offerings p { margin-block: 0 var(--space-03); }
-.billing-cycle {
-  display: flex;
-  flex-wrap: wrap;
-  gap: var(--space-05);
-  margin-block: var(--space-05);
-  padding: var(--space-04);
-  border: 1px solid var(--color-border-primary);
+.offerings h1, .offerings h2, .offerings p { margin: 0; }
+.offerings-heading, .annual-savings, .currency-note, .catalog-status { text-align: center; }
+.offerings-heading h1 {
+  font-size: var(--font-size-3xl);
+  font-weight: var(--font-weight-normal);
+  margin-block-end: var(--space-02);
 }
-.billing-cycle label { display: flex; align-items: center; gap: var(--space-02); cursor: pointer; }
-.offerings-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr)); gap: var(--space-05); }
+.offerings-heading p, .annual-savings, .currency-note, .dim, .plan-heading p {
+  color: var(--color-text-secondary);
+  font-size: var(--font-size-sm);
+}
+.suite {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: var(--space-04);
+  max-inline-size: 520px;
+  margin: var(--space-06) auto;
+  padding: 0;
+  list-style: none;
+}
+.suite li { display: grid; justify-items: center; gap: var(--space-02); text-align: center; font-size: var(--font-size-sm); }
+.suite cxp-icon-suite-application { color: var(--color-icon-primary); }
+.billing-cycle { display: flex; justify-content: center; gap: var(--space-02); }
+.billing-cycle cxp-button {
+  --color-button-secondary-background: var(--color-surface-primary);
+  --color-button-secondary-border: var(--color-border-primary);
+}
+.billing-cycle cxp-button:has([aria-pressed='true']) {
+  --color-button-secondary-background: var(--color-selected-background);
+  --color-button-secondary-border: var(--color-selected-border);
+  --color-button-secondary-text: var(--color-selected-text);
+}
+.offerings .annual-savings, .offerings .currency-note, .offerings .catalog-status { margin-block: var(--space-04); }
+.offerings-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  column-gap: var(--space-05);
+  margin-block-start: var(--space-05);
+}
 .offering-card {
-  display: flex;
-  flex-direction: column;
+  display: grid;
+  grid-row: span 4;
+  grid-template-rows: subgrid;
   min-inline-size: 0;
   padding: var(--space-05);
+  background: var(--color-surface-primary);
   border: 1px solid var(--color-border-primary);
   color: inherit;
   text-decoration: none;
 }
-.offering-card:hover { border-color: currentColor; }
-.offering-card:focus-visible, .select-plan:focus-visible {
-  outline: 2px solid currentColor;
-  outline-offset: 3px;
+.offering-card.available { cursor: pointer; }
+.offering-card, .select-plan { transition: background-color 180ms, border-color 180ms, color 180ms; }
+.offering-card.available:is(:hover, :focus-visible) {
+  background: var(--color-surface-secondary);
+  border-color: var(--color-selected-border);
 }
-.offering-card dt, .offering-card dd { margin: 0; }
-.offering-card dl > div {
-  display: flex;
-  justify-content: space-between;
-  gap: var(--space-03);
-  padding-block: var(--space-02);
-}
-.offering-price strong { font-size: 1.5em; }
-.select-plan {
+.offering-card.available:focus-visible { outline: 2px solid var(--color-selected-border); outline-offset: 2px; }
+.plan-heading, .plan-billing, .plan-capacities { border-block-end: 1px solid var(--color-border-primary); }
+.plan-heading { padding-block-end: var(--space-04); }
+.plan-heading h2 { font-size: var(--font-size-lg); font-weight: var(--font-weight-normal); }
+.plan-heading p { margin-block-start: var(--space-02); }
+.plan-billing, .plan-capacities { padding-block: var(--space-04); }
+.plan-billing .offering-price { font-size: calc(var(--font-size-3xl) + var(--space-02)); font-weight: var(--font-weight-normal); line-height: 1.2; }
+.plan-billing p + p { margin-block-start: var(--space-02); }
+.plan-capacities { margin: 0; padding-inline: 0; list-style: none; font-size: var(--font-size-sm); }
+.plan-capacities li { display: flex; align-items: baseline; gap: var(--space-03); }
+.plan-capacities li + li { margin-block-start: var(--space-02); }
+.capacity-check {
   display: inline-block;
-  align-self: flex-start;
-  margin-block-start: auto;
-  padding: var(--space-03) var(--space-04);
-  background: var(--color-text-primary);
-  color: var(--color-background-primary);
-  border: 1px solid var(--color-border-primary);
-  font: inherit;
-  cursor: pointer;
+  flex: none;
+  inline-size: .32em;
+  block-size: .58em;
+  border-inline-end: 1px solid var(--color-icon-primary);
+  border-block-end: 1px solid var(--color-icon-primary);
+  transform: translateY(-.1em) rotate(45deg);
 }
-@media (width < 768px) {
-  .offerings-grid { grid-template-columns: 1fr; }
+.plan-action { padding-block-start: var(--space-04); }
+.select-plan {
+  display: block;
+  text-align: center;
+  padding: var(--space-03) var(--space-02);
+  border: 1px solid var(--color-border-primary);
+  background: var(--color-surface-primary);
+  font-size: var(--font-size-sm);
+}
+.available:is(:hover, :focus-visible) .select-plan {
+  background: var(--color-selected-background);
+  border-color: var(--color-selected-border);
+  color: var(--color-selected-text);
+}
+.offering-card[aria-disabled='true'] .select-plan { color: var(--color-text-secondary); }
+@media (width < 720px) {
+  .offerings-grid { display: flex; flex-direction: column; gap: var(--space-05); }
+  .offering-card { display: block; }
+}
+@media (width < 480px) {
+  .suite { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .offering-card, .select-plan { transition: none; }
 }

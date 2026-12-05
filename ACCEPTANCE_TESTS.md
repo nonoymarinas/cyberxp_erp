@@ -179,3 +179,7 @@ ADM automated tests and Angular CI passed. The ATMS and ADM Logout rows matched 
 ## Centralized subscription verification acceptance
 
 Azure read-only evidence for CXP-SUB-REG-2026-000003 is recorded in [the approval matrix](SUBSCRIPTION_APPROVAL_MATRIX.md). A network-isolated restore accepted the Dashboard count and History migrations forward and reverse as a non-superuser with effective owner-role access. The restricted API identity could execute both functions but both rejected an invalid session. Direct subscription table SELECT remained unavailable to the runtime identity. This rehearsal does not establish positive browser acceptance, complete Azure-equivalent privilege parity or public launch readiness.
+
+## WBMS final design acceptance scope
+
+Angular UI and WBMS builds and seven automated tests passed. The review includes Chromium viewport, billing, hover, keyboard, navigation, and draft checks on the compiled Angular UI with isolated offers. Candidate catalog projection ran forward and guarded reverse under the protected rehearsal non-superuser, exposing actual Free metadata through the restricted API role while preserving the deployed Free values. No new hosted email, Turnstile or account lifecycle test was performed. Public activation and paid plan rollout remain separately gated.

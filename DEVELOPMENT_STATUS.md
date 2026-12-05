@@ -827,3 +827,7 @@ Free decisions distinguish self-declared eligibility from independently verified
 ## WBMS subscription offerings
 
 Subscribe now opens the catalog before the registration form in the candidate. WBMS stores the selected price reference in a shareable URL and reloads the catalog before rendering the existing registration. Current authoritative Free limits are 20 employees, 1 GB, one tenant, one company and a maximum of three applications. Preserve them. The recommended Standard monthly offer is the owner-confirmed PHP 1,699. Standard annual, Professional pricing, paid capacity limits and plan inclusion of the four product applications need final commercial and catalog approval. No paid offer is selectable in the current Azure catalog.
+
+## WBMS final design visual checkpoint
+
+Built the dark offerings page, shared four suite icons, Monthly/Annually controls, single-control card hover and focus, and compact registration summary. Registration preserves an in-memory draft across plan changes and refresh clears it. The isolated fixtures demonstrate three months Free and both paid plans without calling Azure. Updated candidate 20270121 projects published plan version and interval count without changing hosted Free-only filters. No deployment or live catalog configuration was performed.

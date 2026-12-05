@@ -1,62 +1,91 @@
 ﻿<section class="offerings" aria-labelledby="offerings-title">
-  <header>
-    <h1 id="offerings-title">Choose your subscription plan</h1>
-    <p>Four integrated applications. One subscription.</p>
-    <p>HRMS · Timesheet / Attendance · Payroll · Employee App</p>
+  <header class="offerings-heading">
+    <h1 id="offerings-title">Subscription Plans</h1>
+    <p>One subscription. Four integrated applications.</p>
   </header>
 
-  <fieldset class="billing-cycle">
-    <legend>Billing cycle</legend>
-    <label><input type="radio" name="offering-cycle" [checked]="cycle() === 'MONTH'"
-      (change)="selectCycle('MONTH')" /> Monthly</label>
-    <label><input type="radio" name="offering-cycle" [checked]="cycle() === 'YEAR'"
-      (change)="selectCycle('YEAR')" /> Annually</label>
-  </fieldset>
+  <ul class="suite" aria-label="CyberXP applications">
+    @for (application of applications; track application.kind) {
+      <li><cxp-icon-suite-application [kind]="application.kind" /><span>{{ application.label }}</span></li>
+    }
+  </ul>
+
+  <div class="billing-cycle" role="group" aria-label="Billing cycle">
+    <cxp-button variant="secondary" size="sm" [ariaPressed]="cycle() === 'MONTH'"
+      (clicked)="selectCycle('MONTH')">Monthly</cxp-button>
+    <cxp-button variant="secondary" size="sm" [ariaPressed]="cycle() === 'YEAR'"
+      (clicked)="selectCycle('YEAR')">Annually</cxp-button>
+  </div>
+
+  @if (commonSavings(); as savings) {
+    <p class="annual-savings">Save {{ percent(savings) }} with annual billing</p>
+  }
 
   @if (expiredSelection()) {
-    <p role="status">The selected offering is unavailable. Choose a current plan below.</p>
+    <p class="catalog-status" role="status">The selected offering changed or is unavailable. Choose a current plan.</p>
   }
   @if (loading()) {
-    <p role="status">Loading subscription offerings…</p>
+    <p class="catalog-status" role="status">Loading subscription plans…</p>
   } @else if (failed()) {
-    <p role="alert">Subscription offerings are temporarily unavailable.</p>
-    <button class="select-plan" type="button" (click)="load()">Try again</button>
+    <div class="catalog-status">
+      <p role="alert">Subscription plans are temporarily unavailable.</p>
+      <cxp-button variant="secondary" size="sm" (clicked)="load()">Try again</cxp-button>
+    </div>
   } @else {
     <div class="offerings-grid">
       @for (card of cards(); track card.price.planPriceId) {
-        <a class="offering-card" routerLink="/subscribe/register" [queryParams]="{ price: card.price.planPriceId, cycle: cycle() }"
-          [attr.aria-labelledby]="'offer-name-' + card.price.planPriceId + ' offer-action-' + card.price.planPriceId"
-          [attr.aria-describedby]="'offer-price-' + card.price.planPriceId">
-          <h2 [id]="'offer-name-' + card.price.planPriceId">{{ card.price.planName }}</h2>
-          @if (card.price.description) { <p>{{ card.price.description }}</p> }
-          <p class="offering-price" [id]="'offer-price-' + card.price.planPriceId">
-            <strong>{{ money(card.price.price, card.price.currencyCode) }}</strong>
-            {{ cycle() === 'YEAR' ? 'annual payment' : 'per month' }}
-          </p>
-          @if (cycle() === 'YEAR') {
-            <p>{{ money(card.price.price / 12, card.price.currencyCode) }} effective per month</p>
-            @if (card.savings !== null && card.savings > 0) {
-              <p>Save {{ money(card.savings, card.price.currencyCode) }} per year compared with monthly billing.</p>
-            }
-          }
-          @if (card.price.includedApplications?.length) {
-            <h3>Included applications</h3>
-            <ul>
-              @for (application of card.price.includedApplications; track application) { <li>{{ application }}</li> }
-            </ul>
-          }
-          @if (card.capacities.length) {
-            <dl>
-              @for (capacity of card.capacities; track capacity.label) {
-                <div><dt>{{ capacity.label }}</dt><dd>{{ capacity.value }}</dd></div>
-              }
-            </dl>
-          }
-          <span class="select-plan" [id]="'offer-action-' + card.price.planPriceId">Select Plan</span>
-        </a>
+        @if (card.available) {
+          <a class="offering-card available" routerLink="/subscribe/register"
+            [queryParams]="{ price: card.price.planPriceId, cycle: cycle(), offer: reference(card.price) }"
+            [attr.aria-labelledby]="'offer-name-' + card.price.planPriceId + ' offer-price-' + card.price.planPriceId">
+            <ng-container *ngTemplateOutlet="cardContents; context: { $implicit: card }" />
+          </a>
+        } @else {
+          <article class="offering-card" aria-disabled="true"
+            [attr.aria-labelledby]="'offer-name-' + card.price.planPriceId">
+            <ng-container *ngTemplateOutlet="cardContents; context: { $implicit: card }" />
+          </article>
+        }
       } @empty {
-        <p role="status">No plans are available for this billing cycle.</p>
+        <p class="catalog-status" role="status">No plans are available for this billing cycle.</p>
       }
     </div>
+    @if (cards().length) {
+      <p class="currency-note">Prices are in Philippine pesos (PHP).</p>
+    }
   }
 </section>
+
+<ng-template #cardContents let-card>
+  <div class="plan-heading">
+    <h2 [id]="'offer-name-' + card.price.planPriceId">{{ card.price.planName }}</h2>
+    @if (card.price.description) { <p>{{ card.price.description }}</p> }
+  </div>
+  <div class="plan-billing" [id]="'offer-price-' + card.price.planPriceId">
+    <p class="offering-price">{{ money(card.price.price, card.price.currencyCode) }}</p>
+    <p>{{ card.trial ? 'For 3 months' : card.price.billingInterval === 'YEAR' ? 'Per year' : 'Per month' }}</p>
+    @if (card.trial) {
+      <p class="dim">No payment required</p>
+    } @else if (card.price.billingInterval === 'YEAR') {
+      <p class="dim">{{ money(card.price.price / 12, card.price.currencyCode, true) }}/month equivalent</p>
+      @if (!commonSavings() && card.savings !== null) { <p class="dim">Save {{ percent(card.savings) }} annually</p> }
+    } @else {
+      <p class="dim">{{ card.price.price === 0 ? 'No payment required' : 'Billed monthly' }}</p>
+    }
+  </div>
+  <ul class="plan-capacities">
+    @for (capacity of card.capacities; track capacity.label) {
+      <li><span class="capacity-check" aria-hidden="true"></span>{{ capacity.value }} {{ capacity.label }}</li>
+    }
+    @if (card.includesSuite) {
+      <li><span class="capacity-check" aria-hidden="true"></span>All 4 Applications</li>
+    }
+  </ul>
+  <div class="plan-action">
+    <span class="select-plan">
+      @if (card.available) {
+        {{ card.trial ? 'Start Free Trial' : 'Select Plan' }} <span aria-hidden="true">→</span>
+      } @else { Coming Soon }
+    </span>
+  </div>
+</ng-template>

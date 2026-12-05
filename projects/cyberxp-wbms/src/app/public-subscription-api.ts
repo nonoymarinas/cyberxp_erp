@@ -16,6 +16,10 @@ export interface PlanPrice {
   price: number;
   currencyCode: string;
   description?: string | null;
+  planVersion?: number;
+  billingIntervalCount?: number;
+  publicAvailable?: boolean;
+  registrationAvailable?: boolean;
   capacities?: Record<string, { limit: number | null; unlimited: boolean }>;
   includedApplications?: string[];
 }
