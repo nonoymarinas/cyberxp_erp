@@ -69,6 +69,12 @@ export const IAM_ADMIN_PERMISSIONS = {
       reactivate:
         'admin.platform.subscribers.reactivate',
 
+      overrideVerification:
+        'admin.platform.subscribers.override.verification',
+
+      overrideApprove:
+        'admin.platform.subscribers.override.approve',
+
     },
 
     tenants: {

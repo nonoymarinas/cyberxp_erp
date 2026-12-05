@@ -64,3 +64,4 @@ export * from './icons/applications/index';
 
 export * from './steps/index';
 
+export * from './qr-code/cxp-qr-code';

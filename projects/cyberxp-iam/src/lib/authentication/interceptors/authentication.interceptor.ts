@@ -133,6 +133,10 @@ export const authenticationInterceptor: HttpInterceptorFn =
     // Prepare Browser Authentication
     // ====================================
 
+    if (isSafeMethod && relativePath.startsWith('/api/v1/public/legal/')) {
+      return next(request);
+    }
+
     let headers = request.headers;
 
     // ====================================

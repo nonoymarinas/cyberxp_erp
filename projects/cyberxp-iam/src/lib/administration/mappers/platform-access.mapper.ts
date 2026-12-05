@@ -13,7 +13,7 @@ import {
 export class PlatformAccessMapper {
 
   private static readonly permissionPattern =
-    /^admin\.platform\.[a-z0-9-]+\.[a-z0-9-]+$/;
+    /^admin\.platform\.(?:[a-z0-9-]+\.[a-z0-9-]+|subscribers\.override\.(?:verification|approve))$/;
 
   private static readonly rolePattern =
     /^platform\.[a-z0-9-]+$/;

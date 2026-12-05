@@ -1,30 +1,10 @@
-
-import {
-  Component,
-} from '@angular/core';
-
-import {
-  RouterOutlet,
-} from '@angular/router';
-
-// ========================================
-// Authentication Layout
-// ========================================
+﻿import { Component } from '@angular/core';
+import { RouterOutlet } from '@angular/router';
+import { AuthPageLayout } from 'cyberxp-iam';
 
 @Component({
-
   selector: 'app-auth-layout',
-
-  standalone: true,
-
-  imports: [
-    RouterOutlet,
-  ],
-
+  imports: [RouterOutlet, AuthPageLayout],
   templateUrl: './auth-layout.html',
-
-  styleUrl: './auth-layout.css',
-
 })
-export class AuthLayout {
-}
+export class AuthLayout {}

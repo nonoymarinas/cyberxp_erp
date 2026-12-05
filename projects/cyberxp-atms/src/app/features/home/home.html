@@ -1,11 +1,23 @@
-<div class="cxp-page home-page">
-
+﻿<div class="cxp-page home-page">
   <div class="home-page__content">
-
-    <h1 class="cxp-title cxp-title-md">
-      Development in Progress
-    </h1>
-
+    <h1 class="cxp-title cxp-title-md">Dashboard</h1>
+    @if (registrationStatusUnavailable()) {
+      <p role="status">Registration status is temporarily unavailable.</p>
+    }
+    @if (registrations().length) {
+      <section aria-labelledby="registration-status-title">
+        <h2 id="registration-status-title">Subscription registrations</h2>
+        <ul>
+          @for (registration of registrations(); track registration.reference) {
+            <li>
+              {{ registration.reference }} · {{ registration.statusCode }}
+              @if (registration.statusCode === 'PENDING' || registration.statusCode === 'COMPLIED') {
+                <p>Your registration is awaiting approval. Applications become available when your subscription grants access.</p>
+              }
+            </li>
+          }
+        </ul>
+      </section>
+    }
   </div>
-
 </div>

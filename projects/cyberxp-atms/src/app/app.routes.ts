@@ -70,18 +70,49 @@ import {
 
 import {
   TermsOfService,
-} from './components/legal/terms-of-service/terms-of-service';
+} from 'cyberxp-iam';
 
 import {
   PrivacyPolicy,
-} from './components/legal/privacy-policy/privacy-policy';
+} from 'cyberxp-iam';
 
 
 // ========================================
 // Application Routes
 // ========================================
 
+
 export const routes: Routes = [
+  {
+    path: 'reset-password',
+    component: AuthLayout,
+    children: [{
+      path: '',
+      loadComponent: () => import('./features/authentication/pages/reset-password/reset-password')
+        .then(module => module.ResetPassword),
+    }],
+  },
+  {
+    path: 'forgot-password',
+    component: AuthLayout,
+    children: [{ path: '', component: ForgotPassword, canActivate: [guestGuard] }],
+  },
+  {
+    path: 'create-password',
+    component: AuthLayout,
+    children: [{
+      path: '',
+      loadComponent: () => import('./features/authentication/pages/create-password/create-password')
+        .then(module => module.CreatePassword),
+    }],
+  },
+  {
+    path: 'verify-email',
+    component: AuthLayout,
+    children: [
+      { path: '', loadComponent: () => import('cyberxp-iam').then(module => module.VerifyEmail) },
+    ],
+  },
 
   // ======================================
   // Authentication Layout
@@ -116,19 +147,7 @@ export const routes: Routes = [
 
       // Forgot Password
 
-      {
 
-        path: 'forgot-password',
-
-        component: ForgotPassword,
-
-        canActivate: [
-
-          guestGuard,
-
-        ],
-
-      },
 
 
       // Terms of Service

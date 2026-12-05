@@ -1,0 +1,173 @@
+<div class="verification" role="region" [attr.aria-labelledby]="legalPage() ? null : 'verification-title'"
+  [attr.aria-label]="legalPage() ? 'Legal document' : null">
+  <section class="verification-panel">
+    <header class="brand">
+      <cxp-icon-cyberxp-app size="xs" fill="outline" aria-hidden="true" />
+      <span class="brand-text">CyberXP - Subscription Management</span>
+      @if (!legalPage()) {
+        <nav class="brand-contact" aria-label="CyberXP website and contact">
+          <a href="https://www.cyberxp.com" target="_blank" rel="noopener noreferrer">
+            <cxp-icon-contact kind="web" /> www.cyberxp.com
+          </a>
+          <a class="support-contact" href="mailto:support@cyberxp.ai">
+            <cxp-icon-contact kind="email" /> support@cyberxp.ai
+          </a>
+        </nav>
+      }
+    </header>
+    @if (legalPage(); as page) {
+      <section class="verification-content legal-page" aria-label="Legal document">
+        @if (page === 'privacy') {
+          <atms-privacy-policy [embedded]="true" />
+        } @else {
+          <ams-terms-of-service [embedded]="true" />
+        }
+      </section>
+    }
+    <div class="verification-content" [hidden]="legalPage() !== null">
+      <div class="page-heading"><cxp-icon-authorization size="lg" /><div><h1 id="verification-title">Verify Email and Details</h1><p>Review and confirm your registration information before proceeding.</p></div></div>
+      @if (!reviewPreview) {
+      <div role="status" aria-live="polite">
+        @switch (state()) {
+          @case ('INSPECTING') { <p>Checking your verification link…</p> }
+          @case ('INSPECTION_FAILED') { <p>System error. We could not check your verification link.</p> }
+          @case ('READY') {
+            @if (!review()) { <p>Online details review is unavailable. You can still verify your email address.</p> }
+          }
+          @case ('LOADING') { <p>Verifying your email address…</p> }
+          @case ('VERIFIED') {
+            <p>Your email address has been verified.</p>
+            @if (!review() && !reviewOutcome()) {
+              <p>Online registration review is not available for this link. CyberXP will continue processing your application.</p>
+            }
+          }
+          @case ('ALREADY_VERIFIED') { <p>Your email address was already verified. You can close this page.</p> }
+          @case ('INVALID') { <p>This verification link is invalid. Open the link from your most recent CyberXP verification email.</p> }
+          @case ('EXPIRED') { <p>This verification link has expired. Contact CyberXP support for a new link.</p> }
+          @case ('REGISTRATION_CLOSED') { <p>This subscriber registration has been cancelled or has expired.</p> }
+          @case ('UNAVAILABLE') { <p>Email verification is temporarily unavailable. Please try again.</p> }
+        }
+      </div>
+      }
+      @if (state() === 'INSPECTION_FAILED') {
+        <cxp-button type="button" variant="secondary" size="md" (clicked)="inspect()">Retry</cxp-button>
+      }
+      @if (!review() && (state() === 'READY' || state() === 'LOADING' || state() === 'UNAVAILABLE')) {
+        <cxp-button type="button" variant="primary" size="md"
+          [disabled]="state() === 'LOADING'" [loading]="state() === 'LOADING'"
+          (clicked)="confirm()">
+          {{ state() === 'UNAVAILABLE' ? 'Retry verification' : 'Verify Email Address' }}
+        </cxp-button>
+      }
+      @if (review(); as registration) {
+        @if (reviewEdits(); as edits) {
+          <section class="review-summary" aria-labelledby="details-to-confirm">
+            <h2 id="details-to-confirm">Registration Details</h2>
+            <dl class="review-details registration-reference">
+              <div><dt>Registration reference</dt><dd>{{ registration.registrationReference }}</dd></div>
+              <div><dt>Verification status</dt><dd>{{ mailboxVerified() ? 'Email verified' : registration.verificationStatus }}</dd></div>
+            </dl>
+            <div class="review-groups">
+              <section aria-labelledby="subscriber-details">
+                <h3 id="subscriber-details">01. Subscriber Information</h3>
+                <dl class="review-details">
+                  <div><dt>Subscriber name *</dt><dd>
+                    @if (editingReview()) {
+                      <cxp-input-text name="subscriberName" [value]="edits.subscriberName" [required]="true" [disabled]="submittingReview()" [invalid]="!!fieldErrors().subscriberName" (valueChange)="changeReviewField('subscriberName', $event)" />
+                      @if (fieldErrors().subscriberName; as error) { <span class="field-error" role="alert">{{ error }}</span> }
+                    } @else { {{ edits.subscriberName || '—' }} }
+                  </dd></div>
+                  <div><dt>Subscriber type</dt><dd>{{ registration.subscriberType }}</dd></div>
+                </dl>
+              </section>
+              <section aria-labelledby="representative-details">
+                <h3 id="representative-details">02. Authorized Representative</h3>
+                <dl class="review-details">
+                  <div><dt>First name *</dt><dd>
+                    @if (editingReview()) {
+                      <cxp-input-text name="representativeFirstName" [value]="edits.representativeFirstName" [required]="true" [disabled]="submittingReview()" [invalid]="!!fieldErrors().representativeFirstName" (valueChange)="changeReviewField('representativeFirstName', $event)" />
+                      @if (fieldErrors().representativeFirstName; as error) { <span class="field-error" role="alert">{{ error }}</span> }
+                    } @else { {{ edits.representativeFirstName || '—' }} }
+                  </dd></div>
+                  <div><dt>Middle name</dt><dd>
+                    @if (editingReview()) {
+                      <cxp-input-text name="representativeMiddleName" [value]="edits.representativeMiddleName" [required]="false" [disabled]="submittingReview()" [invalid]="!!fieldErrors().representativeMiddleName" (valueChange)="changeReviewField('representativeMiddleName', $event)" />
+                      @if (fieldErrors().representativeMiddleName; as error) { <span class="field-error" role="alert">{{ error }}</span> }
+                    } @else { {{ edits.representativeMiddleName || '—' }} }
+                  </dd></div>
+                  <div><dt>Last name *</dt><dd>
+                    @if (editingReview()) {
+                      <cxp-input-text name="representativeLastName" [value]="edits.representativeLastName" [required]="true" [disabled]="submittingReview()" [invalid]="!!fieldErrors().representativeLastName" (valueChange)="changeReviewField('representativeLastName', $event)" />
+                      @if (fieldErrors().representativeLastName; as error) { <span class="field-error" role="alert">{{ error }}</span> }
+                    } @else { {{ edits.representativeLastName || '—' }} }
+                  </dd></div>
+                  <div><dt>Designation</dt><dd>
+                    @if (editingReview()) {
+                      <cxp-input-text name="representativeDesignation" [value]="edits.representativeDesignation" [required]="false" [disabled]="submittingReview()" [invalid]="!!fieldErrors().representativeDesignation" (valueChange)="changeReviewField('representativeDesignation', $event)" />
+                      @if (fieldErrors().representativeDesignation; as error) { <span class="field-error" role="alert">{{ error }}</span> }
+                    } @else { {{ edits.representativeDesignation || '—' }} }
+                  </dd></div>
+                </dl>
+              </section>
+              <section aria-labelledby="subscription-details">
+                <h3 id="subscription-details">03. Subscription Plan</h3>
+                <dl class="review-details">
+                  <div><dt>Subscriptions Plan</dt><dd>{{ registration.planName }}</dd></div>
+                </dl>
+              </section>
+              <section aria-labelledby="administrator-details">
+                <h3 id="administrator-details">04. Administrator Account</h3>
+                <dl class="review-details">
+                  <div><dt>Owner</dt><dd>{{ registration.ownerName }}</dd></div>
+                  @if (registration.username) {
+                    <div><dt>Username</dt><dd>{{ registration.username }}</dd></div>
+                  }
+                  <div><dt>Registered email</dt><dd>{{ registration.maskedEmail }}</dd></div>
+                </dl>
+              </section>
+            </div>
+          </section>
+        }
+        <cxp-input-checkbox class="review-confirmation" size="lg"
+          label="I have reviewed my registration details and confirm they are accurate and complete."
+          [ngModel]="accuracyConfirmed()" (ngModelChange)="accuracyConfirmed.set($event)"
+          [disabled]="submittingReview() || editingReview()" required />
+        @if (reviewError(); as error) { <p class="field-error" role="alert">{{ error }}</p> }
+        <div class="review-actions">
+          <cxp-button type="button" variant="secondary" size="lg" [fullWidth]="true"
+            [disabled]="submittingReview() || (editingReview() && !reviewValid())"
+            (clicked)="editingReview.set(!editingReview())">
+            {{ editingReview() ? 'Done editing' : 'Edit details' }}
+          </cxp-button>
+          <cxp-button type="button" variant="primary" size="lg" [fullWidth]="true" [loading]="submittingReview()"
+            [disabled]="reviewPreview || editingReview() || !reviewValid() || !accuracyConfirmed() || submittingReview()"
+            (clicked)="submitReview()">
+            Verify Email and Details
+          </cxp-button>
+        </div>
+      }
+      @if (reviewOutcome(); as outcome) {
+        <div class="result-panel" role="status">
+          @switch (outcome) {
+            @case ('VERIFIED') { <p>Verification Successful. Your email and registration details have been confirmed.</p> }
+            @case ('ADMINISTRATIVE_REVIEW_REQUIRED') { <p>Administrative Review Required. CyberXP will review your submission.</p> }
+            @case ('ALREADY_COMPLETED') { <p>Already Completed. This verification has already been submitted.</p> }
+            @case ('INVALID') { <p>Invalid Verification Link. Open the most recent verification email.</p> }
+            @case ('EXPIRED') { <p>Expired Verification Link. Contact CyberXP support for a new link.</p> }
+            @case ('REGISTRATION_CLOSED') { <p>This registration is closed and cannot be verified.</p> }
+          }
+        </div>
+      }
+    </div>
+    <footer class="verification-footer">
+      <nav class="verification-legal" aria-label="Legal">
+        @if (legalPage()) {
+          <cxp-button type="button" variant="secondary" size="sm" (clicked)="showLegalPage(null)">Back</cxp-button>
+        }
+        <cxp-button type="button" variant="ghost" size="sm" (clicked)="showLegalPage('privacy')">Data Privacy</cxp-button>
+        <cxp-button type="button" variant="ghost" size="sm" (clicked)="showLegalPage('terms')">Terms and Conditions</cxp-button>
+      </nav>
+      <small>© {{ copyrightYear }} CyberXP. All rights reserved.</small>
+    </footer>
+  </section>
+</div>

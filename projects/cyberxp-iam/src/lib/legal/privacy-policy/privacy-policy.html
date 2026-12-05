@@ -1,0 +1,27 @@
+@if (embedded()) {
+  <ng-container [ngTemplateOutlet]="documentContent" />
+} @else {
+<cxp-modal
+  class="modal-section"
+  title="Privacy Policy"
+  [isOpen]="isOpen"
+  size="lg"
+  [showFooter]="true"
+  [closeOnOverlayClick]="false"
+  [closeOnEscape]="true"
+  (closed)="close()"
+>
+
+  <ng-container [ngTemplateOutlet]="documentContent" />
+  <div cxpModalFooter class="modal-accept-decline-box">
+    <div></div>
+    <cxp-button size="md" variant="ghost" (click)="accept()">Accept</cxp-button>
+  </div>
+</cxp-modal>
+}
+
+<ng-template #documentContent>
+  <cxp-public-legal-document slug="data-privacy">
+    <ng-content />
+  </cxp-public-legal-document>
+</ng-template>

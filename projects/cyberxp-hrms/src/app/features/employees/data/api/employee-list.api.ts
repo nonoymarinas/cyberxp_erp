@@ -1,6 +1,7 @@
 import { HttpClient } from '@angular/common/http';
 import { Injectable, inject } from '@angular/core';
 import { Observable } from 'rxjs';
+import { platformApiOrigin } from 'cyberxp-iam';
 import { EmployeeListApiResponseDto } from '../../models/employee-list/employee-list.model';
 
 @Injectable({
@@ -10,7 +11,7 @@ export class EmployeeListApi {
   private readonly http = inject(HttpClient);
 
   private readonly apiUrl =
-    'https://api-hrms-employee-dev.azurewebsites.net/api/v1/employees';
+    platformApiOrigin + '/api/v1/employees';
 
   // ========================================
   // Get Employees

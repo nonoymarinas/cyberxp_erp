@@ -1,0 +1,99 @@
+<header class="site-header">
+  <div class="shell header-row">
+    <a class="brand" routerLink="/" fragment="home">
+      <cxp-icon-cyberxp-app size="xs" fill="filled" aria-hidden="true" />
+      <span>CyberXP - An AI Company</span>
+    </a>
+    <nav aria-label="Main navigation">
+      <a routerLink="/" fragment="home">Home</a>
+      <a routerLink="/" fragment="platform">Platform</a>
+      <a href="mailto:support@cyberxp.ai">Contact</a>
+    </nav>
+  </div>
+</header>
+
+<main id="home">
+  @if (!page.isActivated) {
+  <section class="hero" aria-labelledby="home-title">
+    <div class="shell hero-content">
+      <div>
+        <h1 id="home-title">An AI Powered Business<br /><span class="headline-secondary">One Powerful Platform.</span></h1>
+        <p class="intro">Simplified business. Unified operations.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="platform" class="shell offer-section" aria-labelledby="offer-title">
+    <div class="offer-layout">
+    <div class="offer">
+      <div class="offer-heading">
+        <h2 id="offer-title">Basic Package</h2>
+        <p>Free for 3 Months</p>
+      </div>
+      <div class="offer-modules">
+        <h3 id="offer-apps-title">Included in this package</h3>
+        <ul class="offer-apps" aria-labelledby="offer-apps-title">
+          <li>
+            <span class="module-icon" aria-hidden="true">
+              <svg width="28" height="28" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round" focusable="false">
+                <rect x="3" y="7" width="26" height="20" rx="3" />
+                <path d="M12 7V4h8v3m0 8h5m-5 5h5" />
+                <circle cx="11" cy="14" r="2.5" />
+                <path d="M6.5 22a4.5 4.5 0 0 1 9 0" />
+              </svg>
+            </span>
+            <span>Human<br />Resource</span>
+          </li>
+          <li>
+            <span class="module-icon" aria-hidden="true">
+              <svg width="28" height="28" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round" focusable="false">
+                <path d="M17 28H7a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h12l6 6v6M19 4v6h6M10 11h4m-4 5h8m-8 5h5" />
+                <circle cx="23" cy="23" r="6" />
+                <path d="m20.5 23 1.5 1.5 3-3" />
+              </svg>
+            </span>
+            <span>Payroll<br />System</span>
+          </li>
+          <li>
+            <span class="module-icon" aria-hidden="true">
+              <svg width="28" height="28" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round" focusable="false">
+                <path d="M15 24H6a3 3 0 0 1-3-3V8a3 3 0 0 1 3-3h16a3 3 0 0 1 3 3v6M3 11h22M9 3v4m10-4v4M8 16h3m-3 4h3" />
+                <circle cx="22" cy="22" r="7" />
+                <path d="M22 18v4l3 1.5" />
+              </svg>
+            </span>
+            <span>Time keeper<br />Apps</span>
+          </li>
+          <li>
+            <span class="module-icon" aria-hidden="true">
+              <svg width="28" height="28" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round" focusable="false">
+                <rect x="6.5" y="2.5" width="19" height="27" rx="4" />
+                <path d="M14 6h4m-4 20h4" />
+                <rect x="10.5" y="10" width="4" height="4" rx="1" />
+                <rect x="17.5" y="10" width="4" height="4" rx="1" />
+                <rect x="10.5" y="17" width="4" height="4" rx="1" />
+                <rect x="17.5" y="17" width="4" height="4" rx="1" />
+              </svg>
+            </span>
+            <span>Employee<br />Apps</span>
+          </li>
+        </ul>
+        <a class="primary-link" routerLink="/subscribe">Subscribe for Free</a>
+      </div>
+      <p class="offer-description">Your free 3-month Basic Package includes 1 GB of storage and supports up to 20 employees, one tenant, and one company. It’s designed to help you run a small business.</p>
+      <p>Enjoy 3 months free without adding a payment method. Your free period ends without an automatic charge. If you choose to continue, you can add a payment method then.</p>
+    </div>
+    <app-workflow-slides />
+    </div>
+    <p class="offer-notice">Limited time offer only!<br /><span>Get your slot now</span></p>
+  </section>
+
+  }
+  <router-outlet #page="outlet" />
+</main>
+
+<footer class="site-footer">
+  <div class="shell footer-row">
+    <small>© {{ year }} CyberXP. All rights reserved.</small>
+  </div>
+</footer>

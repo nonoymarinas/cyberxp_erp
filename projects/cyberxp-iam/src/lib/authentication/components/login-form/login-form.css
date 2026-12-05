@@ -1,0 +1,209 @@
+﻿:host {
+  display: block;
+  min-width: 0;
+}
+.login-title {
+  margin: 0 0 var(--space-06);
+  color: var(--color-text-primary);
+  font-size: var(--font-size-2xl);
+  font-weight: var(--font-weight-normal);
+  text-align: center;
+}
+
+@keyframes spin-fast {
+  to { transform: rotate(360deg); }
+}
+.label-username, .label-password {
+  color: var(--color-text-primary);
+  margin-block-end: var(--space-03);
+}
+
+@media (max-width: 360px) {
+  .login-box__create-forget__box { grid-template-columns: 1fr; }
+}
+.login-form {
+
+  display: flex;
+
+  flex-direction: column;
+
+  width: 100%;
+
+  min-width: 0;
+
+}
+
+.button-login {
+
+  display: block;
+
+  --cxp-button-width: 100%;
+
+}
+
+.button-label-signin {
+
+  font-weight: 600;
+
+}
+
+.login-box__username__box {
+
+  display: flex;
+
+  flex-direction: column;
+
+  width: 100%;
+
+  padding-bottom: 1.5rem;
+
+  max-height: max-content;
+
+}
+
+.login-box__password__box {
+
+  display: flex;
+
+  flex-direction: column;
+
+  width: 100%;
+
+  padding-bottom: 1.5rem;
+
+  max-height: max-content;
+
+}
+
+.login-box__error__box {
+
+  display: flex;
+
+  align-items: center;
+
+  width: 100%;
+
+  box-sizing: border-box;
+
+  padding: 0.75rem 1rem;
+
+  margin-bottom: 0.5rem;
+
+  border: 1px solid
+    var(--color-border-danger, #ef4444);
+
+  border-radius: 4px;
+
+  background:
+    var(
+      --color-background-danger-subtle,
+      rgba(239, 68, 68, 0.08)
+    );
+
+}
+
+.login-error-message {
+
+  margin: 0;
+
+  font-family: var(--font-family, inherit);
+
+  font-size: var(--font-size-md, 1rem);
+
+  font-weight: 400;
+
+  color: #f87171;
+
+  line-height: 1.5;
+
+  overflow-wrap: anywhere;
+
+}
+
+.login-box__button__box {
+
+  width: 100%;
+
+  padding-block: var(--space-05) var(--space-02);
+
+}
+
+.login-box__create-forget__box {
+
+  display: grid;
+
+  grid-template-columns: 1fr 1fr;
+
+  gap: 0.5rem;
+
+  width: 100%;
+
+  padding-block: var(--space-03) var(--space-05);
+
+}
+
+.create-account-label {
+
+  font-family: var(--font-family, inherit);
+
+  color: var(--login-text-secondary);
+
+  text-decoration: none;
+
+}
+
+.forget-password-label {
+
+  justify-self: self-end;
+
+}
+
+.agreement-notes-label {
+
+  font-size: var(--text-size-05, 0.875rem);
+
+  font-family: var(--font-family, inherit);
+
+  color: var(--login-text-tertiary);
+
+  letter-spacing: 0.5px;
+
+  font-weight: 400;
+
+  line-height: 1.6;
+
+  text-align: justify;
+
+  margin: 1rem 0;
+
+}
+
+.terms-of-service-a {
+
+  color: inherit;
+
+  text-decoration: underline;
+
+  text-underline-offset: 2px;
+
+}
+
+.loader-spinner {
+
+  display: inline-block;
+
+  width: 25px;
+
+  height: 25px;
+
+  box-sizing: border-box;
+
+  border-radius: 999px;
+
+  border: 4px solid currentColor;
+
+  border-right-color: transparent;
+
+  animation: spin-fast 0.8s linear infinite;
+
+}

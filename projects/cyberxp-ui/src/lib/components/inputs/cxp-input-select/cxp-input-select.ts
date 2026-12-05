@@ -1,16 +1,18 @@
 import {
+  booleanAttribute,
   ChangeDetectorRef,
   Component,
   ElementRef,
   EventEmitter,
   forwardRef,
   HostListener,
+  Injector,
   Input,
   Output,
   ViewChild,
 } from '@angular/core';
 
-import { ControlValueAccessor, NG_VALUE_ACCESSOR } from '@angular/forms';
+import { ControlValueAccessor, NgControl, NG_VALUE_ACCESSOR, Validators } from '@angular/forms';
 
 /* =========================================================
    Select models
@@ -25,6 +27,9 @@ export interface CxpSelectOption {
   label: string;
   disabled?: boolean;
 }
+
+type CxpSelectListOption = CxpSelectOption | { value: null; label: string; disabled?: false };
+const NONE_OPTION: CxpSelectListOption = { value: null, label: 'None' };
 
 export type CxpSelectSize = 'sm' | 'md' | 'lg' | 'xl';
 
@@ -93,7 +98,7 @@ export class CxpInputSelect implements ControlValueAccessor {
    */
   @Input()
   set value(value: CxpSelectValue) {
-    this._value = value;
+    this._value = value ?? null;
 
     this.syncSearchTextWithValue();
     this.cdr.markForCheck();
@@ -118,7 +123,7 @@ export class CxpInputSelect implements ControlValueAccessor {
   @Input()
   readonly = false;
 
-  @Input()
+  @Input({ transform: booleanAttribute })
   required = false;
 
   @Input()
@@ -169,13 +174,23 @@ export class CxpInputSelect implements ControlValueAccessor {
   constructor(
     private readonly elementRef: ElementRef<HTMLElement>,
     private readonly cdr: ChangeDetectorRef,
+    private readonly injector: Injector,
   ) {}
 
   /* =======================================================
      Computed properties
      ======================================================= */
 
-  get filteredOptions(): CxpSelectOption[] {
+  get isRequired(): boolean {
+    if (this.required) {
+      return true;
+    }
+    // Resolve the forms directive lazily because it injects this value accessor.
+    const control = this.injector.get(NgControl, null, { self: true })?.control;
+    return control?.hasValidator(Validators.required) === true;
+  }
+
+  get filteredOptions(): CxpSelectListOption[] {
     const search = this.searchText.trim().toLowerCase();
 
     const selectedOption = this.getSelectedOption();
@@ -184,15 +199,11 @@ export class CxpInputSelect implements ControlValueAccessor {
      * When the selected option label is already displayed,
      * opening the dropdown should display all options.
      */
-    if (selectedOption && selectedOption.label === this.searchText) {
-      return this.options;
-    }
+    const matches = !search || selectedOption?.label === this.searchText
+      ? this.options
+      : this.options.filter((option) => option.label.toLowerCase().includes(search));
 
-    if (!search) {
-      return this.options;
-    }
-
-    return this.options.filter((option) => option.label.toLowerCase().includes(search));
+    return this.isRequired ? matches : [NONE_OPTION, ...matches];
   }
 
   get selectedOption(): CxpSelectOption | null {
@@ -308,7 +319,7 @@ export class CxpInputSelect implements ControlValueAccessor {
      Option selection
      ======================================================= */
 
-  selectOption(option: CxpSelectOption, event?: MouseEvent): void {
+  selectOption(option: CxpSelectListOption, event?: MouseEvent): void {
     event?.preventDefault();
     event?.stopPropagation();
 
@@ -316,9 +327,9 @@ export class CxpInputSelect implements ControlValueAccessor {
       return;
     }
 
-    this.searchText = option.label;
+    this.searchText = option.value === null ? '' : option.label;
 
-    this.setValue(option.value, option);
+    this.setValue(option.value, option.value === null ? null : option);
 
     this.closeDropdown();
 
@@ -407,7 +418,7 @@ export class CxpInputSelect implements ControlValueAccessor {
      Angular template tracking
      ======================================================= */
 
-  trackOption(_index: number, option: CxpSelectOption): CxpSelectPrimitive {
+  trackOption(_index: number, option: CxpSelectListOption): CxpSelectValue {
     return option.value;
   }
 
@@ -416,7 +427,7 @@ export class CxpInputSelect implements ControlValueAccessor {
      ======================================================= */
 
   writeValue(value: CxpSelectValue): void {
-    this._value = value;
+    this._value = value ?? null;
 
     this.syncSearchTextWithValue();
     this.cdr.markForCheck();

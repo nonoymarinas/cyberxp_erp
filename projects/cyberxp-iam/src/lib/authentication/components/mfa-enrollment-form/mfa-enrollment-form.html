@@ -1,0 +1,44 @@
+﻿<form class="login-form mfa-form" [formGroup]="form" (ngSubmit)="submit()">
+      <div class="login-box__mfa-heading">
+        <h1 class="mfa-title">Set Up Two-Factor Authentication</h1>
+        <div class="enrollment-guide">
+          <p class="mfa-description authenticator-install">Install one of these authenticator apps on your phone.</p>
+          <ul class="authenticator-options">
+            <li>
+              <a href="https://www.microsoft.com/en-US/security/mobile-authenticator-app" target="_blank" rel="noopener noreferrer">
+                <img src="/authenticator/microsoft-authenticator.png" width="48" height="48" alt="">
+                <span>Microsoft Authenticator</span>
+              </a>
+            </li>
+            <li>
+              <a href="https://support.google.com/accounts/answer/1066447?hl=en" target="_blank" rel="noopener noreferrer">
+                <img src="/authenticator/google-authenticator.png" width="48" height="48" alt="">
+                <span>Google Authenticator</span>
+              </a>
+            </li>
+          </ul>
+          <p class="mfa-description">Open your authenticator app, choose the QR code scanning option, and scan the code below to add your account.</p>
+        </div>
+      </div>
+      @if (uri(); as uri) {
+        <cxp-qr-code class="enrollment-qr" [value]="uri" label="CyberXP authenticator setup QR code"></cxp-qr-code>
+        <p id="enrollment-code-help" class="mfa-description">
+          After adding CyberXP to your authenticator app, enter the six-digit code shown in the app.
+          If the code expires, use the next code.
+        </p>
+        <div class="login-box__mfa-code__box">
+          <label class="label-mfa-code" for="enrollment-code">Enter your authenticator code</label>
+          <input id="enrollment-code" class="mfa-code-input" type="text" inputmode="numeric"
+            aria-describedby="enrollment-code-help"
+            autocomplete="one-time-code" maxlength="6" placeholder="000000" formControlName="code"
+            [readOnly]="busy()">
+        </div>
+        <cxp-button class="button-login" variant="primary" size="xl" [fullWidth]="true" [disabled]="preview() || busy() || form.invalid"
+          (clicked)="submit()">Verify and Activate</cxp-button>
+      } @else {
+        <p class="mfa-description" role="status">Preparing your QR code…</p>
+      }
+      @if (error(); as message) {
+        <div class="login-box__error__box" role="alert"><p class="login-error-message">{{ message }}</p></div>
+      }
+    </form>

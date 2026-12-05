@@ -1,0 +1,94 @@
+:host { display: block; font-family: var(--font-family); }
+.verification { box-sizing: border-box; color: var(--color-text-primary); background: var(--color-background-primary); }
+.verification-panel { display: flex; flex-direction: column; block-size: 100dvh; border: 1px solid var(--color-border-primary); }
+.brand, .verification-footer {
+  display: flex;
+  flex: 0 0 auto;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: var(--space-03) var(--space-05);
+  padding: var(--space-05);
+  background: var(--color-background-secondary);
+}
+.brand {
+  align-items: center;
+  padding-block: var(--space-03);
+  border-bottom: 1px solid var(--color-border-primary);
+}
+.brand-text { font-size: var(--font-size-lg); font-weight: 400; }
+.brand-contact {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-03) var(--space-05);
+  margin-inline-start: auto;
+}
+.brand-contact a {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-03);
+  color: inherit;
+  text-decoration: none;
+}
+.brand-contact .support-contact { color: var(--color-text-secondary); }
+.verification-footer small { color: var(--color-text-secondary); }
+.verification-footer {
+  justify-content: space-between;
+  margin-block-start: auto;
+  border-top: 1px solid var(--color-border-primary);
+}
+.verification-legal {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-03) var(--space-05);
+}
+.verification-content[hidden] { display: none; }
+.verification-content { box-sizing: border-box; width: min(100%, 640px); margin: 0 auto; padding: var(--space-07); display: grid; gap: var(--space-05); background: var(--color-background-secondary); border: 1px solid var(--color-border-primary); border-radius: var(--border-radius-panel); font-size: var(--font-size-md); line-height: 1.5; }
+.page-heading { display: flex; align-items: center; gap: var(--space-04); }
+.page-heading {
+  align-items: flex-start;
+  padding-block-end: var(--space-04);
+  border-block-end: 1px solid var(--color-border-primary);
+}
+.review-confirmation {
+  margin-block-start: var(--space-05);
+  --cxp-checkbox-label-font-size: var(--font-size-sm);
+}
+.review-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-04);
+  padding-block-start: var(--space-05);
+  border-block-start: 1px solid var(--color-border-primary);
+}
+.review-actions cxp-button { inline-size: min(100%, 14rem); }
+h1,h2,h3,p { margin: 0; }
+h1 { font-size: var(--font-size-2xl); font-weight: 600; line-height: 1.25; }
+h2 { font-size: var(--font-size-lg); font-weight: 600; }
+h3 { font-size: var(--font-size-md); font-weight: 600; }
+p { color: var(--color-text-secondary); }
+.review-summary,.review-groups,.review-details { display: grid; gap: var(--space-04); margin: 0; min-width: 0; }
+.registration-reference,.result-panel { display: grid; gap: var(--space-02); padding: var(--space-05); background: var(--color-background-primary); border: 1px solid var(--color-border-primary); }
+.registration-reference strong { font-size: var(--font-size-lg); overflow-wrap: anywhere; }
+.registration-reference span,.review-details dt { color: var(--color-text-secondary); }
+.status-label { justify-self: start; border: 1px solid currentColor; padding: var(--space-02) var(--space-03); font-size: var(--font-size-sm); }
+.review-groups > section { display: grid; gap: var(--space-04); border-top: 1px solid var(--color-border-primary); padding-top: var(--space-05); }
+.review-details > div {
+  display: grid;
+  grid-template-columns: min(36%, 10rem) minmax(0, 1fr);
+  align-items: center;
+  column-gap: var(--space-02);
+  padding-inline: var(--space-03);
+}
+.review-details dd { margin: 0; min-width: 0; overflow-wrap: anywhere; font-weight: 500; }
+.review-details cxp-input-text { display: block; width: 100%; }
+.field-error { display: block; color: var(--color-form-error); margin-top: var(--space-02); }
+
+/* Full-width, single-column registration review. */
+:host, .verification, .verification-panel { width: 100%; min-width: 0; box-sizing: border-box; }
+.verification-content { flex: 1; min-block-size: 0; overflow-y: auto; align-content: start; width: 100%; max-width: none; margin: 0; padding: clamp(var(--space-06), 4vw, var(--space-07)); border: 0; border-radius: 0; background: var(--color-background-primary); }
+.review-groups { grid-template-columns: minmax(0, 1fr); }
+.review-groups > section { border: 0; padding: 0; gap: var(--space-03); }
+.review-groups h3 { background: var(--color-background-secondary); padding: var(--space-03); }
+.registration-reference { padding: 0; border: 0; background: transparent; }

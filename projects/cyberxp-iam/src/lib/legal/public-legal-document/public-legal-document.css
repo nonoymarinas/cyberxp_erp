@@ -1,0 +1,25 @@
+.policy-document {
+  color: var(--color-text-secondary);
+  font-size: var(--public-legal-font-size, var(--font-size-md));
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+}
+
+h1, h2, h3 {
+  color: var(--color-text-primary);
+  font-weight: 600;
+  margin: var(--space-05) 0 var(--space-03);
+}
+
+h1 {
+  display: flex;
+  align-items: center;
+  gap: var(--space-03);
+  font-size: var(--font-size-2xl);
+  border-block-end: var(--public-legal-title-border, none);
+  padding-block-end: var(--public-legal-title-padding, 0);
+}
+h2 { font-size: var(--font-size-lg); }
+h3 { font-size: var(--font-size-md); }
+p { margin: 0 0 var(--space-04); white-space: pre-wrap; }
+.policy-bullet { display: list-item; margin-inline-start: var(--space-07); list-style: disc; }

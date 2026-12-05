@@ -80,6 +80,11 @@ const P =
 // ========================================
 
 export const routes: Routes = [
+  // Customer review uses a registration-scoped credential after mailbox confirmation.
+  {
+    path: 'verify-email',
+    loadComponent: () => import('cyberxp-iam').then(module => module.VerifyEmail),
+  },
 
   // ======================================
   // Authentication Layout

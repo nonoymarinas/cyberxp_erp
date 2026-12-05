@@ -23,6 +23,7 @@ export interface LoginResult {
   // Authentication Requirements
   // ========================================
 
+  readonly requiresMfaEnrollment?: boolean;
   readonly requiresPasswordChange: boolean;
 
   readonly requiresEmailVerification: boolean;

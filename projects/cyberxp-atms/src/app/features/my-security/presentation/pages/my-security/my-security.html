@@ -65,10 +65,21 @@
         </span>
 
       </div>
-
-      <div class="security-section__placeholder">
-        Development in Progress
-      </div>
+      @if (enrollment(); as setup) {
+        <cxp-mfa-enrollment-form [uri]="setup.enrollmentUri" [busy]="busy()" [error]="error()"
+          (verify)="confirmEnrollment($event)" />
+        <cxp-button variant="ghost" [disabled]="busy()" (clicked)="cancelEnrollment()">Start again</cxp-button>
+      } @else {
+        <form (ngSubmit)="beginEnrollment()">
+          <cxp-label-field text="Current Password" for="optional-mfa-password" required />
+          <cxp-input-text id="optional-mfa-password" type="password" autocomplete="current-password"
+            [formControl]="password" />
+          <cxp-button variant="primary" [disabled]="busy() || password.invalid" (clicked)="beginEnrollment()">
+            Set up two-factor authentication
+          </cxp-button>
+          @if (error(); as message) { <p role="alert">{{ message }}</p> }
+        </form>
+      }
 
     </section>
 

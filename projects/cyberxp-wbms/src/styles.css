@@ -1,0 +1,44 @@
+@import '../../../dist/cyberxp-ui/styles/cyberxp-ui.css';
+
+:root { color-scheme: dark; }
+
+body {
+  margin: 0;
+  background: var(--color-background-primary);
+  color: var(--color-text-primary);
+  font-family: var(--font-family);
+}
+
+/* The shared small controls have fixed dimensions. Adjust their shells only on /subscribe. */
+app-new-subscriber .registration :is(cxp-input-text .input, cxp-input-select .select.select--sm .select__control) {
+  box-sizing: border-box;
+  min-block-size: var(--registration-input-height);
+}
+
+app-new-subscriber .registration :is(.input__field, .select__field) {
+  font-size: var(--registration-mobile-input-font, inherit);
+}
+
+app-new-subscriber .registration .select__panel {
+  box-sizing: border-box;
+  max-inline-size: 100%;
+}
+
+app-new-subscriber .registration-submit button:not(:disabled):hover {
+  box-shadow: 0 0 0 2px var(--color-focus-ring);
+}
+
+app-subscription-terms .policy-document h1 {
+  margin-block: calc(-1 * var(--registration-panel-padding)) var(--space-05);
+  padding-block: var(--space-07) var(--space-03);
+  padding-inline-end: 4.5rem;
+  border-block-end: 1px solid var(--color-border-primary);
+  font-weight: var(--font-weight-normal);
+}
+
+app-subscription-terms .policy-document h2 {
+  padding: var(--space-02) var(--space-03);
+  background: var(--color-background-secondary);
+  font-size: var(--font-size-xl);
+  font-weight: var(--font-weight-normal);
+}

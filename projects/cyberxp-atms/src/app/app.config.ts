@@ -12,6 +12,7 @@ import {
 // ========================================
 
 import {
+  platformApiOrigin,
   provideIam,
 } from 'cyberxp-iam';
 
@@ -45,7 +46,7 @@ export const appConfig: ApplicationConfig = {
 
     provideIam({
 
-      apiBaseUrl: 'https://localhost:7293',
+      apiBaseUrl: platformApiOrigin,
 
       loginUrl: '/',
 

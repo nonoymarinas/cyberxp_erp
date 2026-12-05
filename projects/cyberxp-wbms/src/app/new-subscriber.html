@@ -1,0 +1,182 @@
+<section class="registration" aria-labelledby="registration-title">
+  <div class="registration-content">
+  <h1 id="registration-title">New Subscriber</h1>
+  @if (loading()) { <p role="status">Loading subscription options…</p> }
+  @if (lookupError()) {
+    <p role="alert">Unable to load all subscription options.</p>
+    <cxp-button type="button" variant="secondary" (clicked)="loadOptions()">Retry</cxp-button>
+  }
+  @if (accepted()) {
+    <p role="status">{{ feedback() }}</p>
+    @if (receipt() && options()?.botSiteKey; as siteKey) {
+      @for (version of [challengeVersion()]; track version) {
+        <app-public-subscription-challenge [siteKey]="siteKey" action="wbms_resend"
+          (proof)="botToken.set($event)" (failed)="feedback.set('Unable to load the security check.')" />
+      }
+      <cxp-button type="button" variant="secondary" [loading]="sending()" [disabled]="!botToken()" (clicked)="resend()">
+        <cxp-icon-document-requirements prefix size="sm" aria-hidden="true" />Resend Verification Email
+      </cxp-button>
+    }
+  } @else {
+  <form #registration="ngForm" (ngSubmit)="submit(registration)">
+    <fieldset>
+      <legend><span><cxp-icon-new-subscriber size="sm" aria-hidden="true" />Subscriber Information</span></legend>
+      <div class="field">
+        <cxp-label-field text="Subscriber Type" for="subscriberTypeId" size="md" required />
+        <cxp-input-select wbmsFieldId="subscriberTypeId" name="subscriberTypeId" size="sm" [options]="typeOptions()"
+          [ngModel]="subscriberTypeId()" (ngModelChange)="subscriberTypeId.set($event)" placeholder="Select subscriber type" [disabled]="loading() || !typeOptions().length" [required]="true"/>
+      </div>
+      <div class="field">
+        <cxp-label-field [text]="nameLabel()" for="subscriberName" size="md" required />
+        <cxp-input-text wbmsFieldId="subscriberName" name="subscriberName" size="sm" [(ngModel)]="values.subscriberName" [placeholder]="nameLabel()" [required]="true" />
+      </div>
+      <div class="field">
+        <cxp-label-field text="Subscriber Email Address" for="subscriberEmail" size="md" required />
+        <cxp-input-text wbmsFieldId="subscriberEmail" name="subscriberEmail" size="sm" [(ngModel)]="values.subscriberEmail"
+          #subscriberEmail="ngModel" type="email" email autocomplete="email" [required]="true" />
+        @if (subscriberEmail.touched && subscriberEmail.invalid) {
+          <p role="alert">{{ subscriberEmail.hasError('required') ? 'Enter the Subscriber Email Address.' : 'Enter a valid Subscriber Email Address.' }}</p>
+        }
+        <p class="field-note">Note: This email address will serve as your official login to CyberXP.</p>
+      </div>
+      <div class="field">
+        <cxp-label-field text="Subscriber Mobile Number" for="subscriberMobileNumber" size="md" />
+        <cxp-input-text wbmsFieldId="subscriberMobileNumber" name="subscriberMobileNumber" size="sm" [(ngModel)]="values.subscriberMobileNumber" type="tel" autocomplete="tel" />
+      </div>
+      <div class="field">
+        <cxp-label-field text="Legal Registration Number" for="legalRegistrationNumber" size="md" />
+        <cxp-input-text wbmsFieldId="legalRegistrationNumber" name="legalRegistrationNumber" size="sm" [(ngModel)]="values.legalRegistrationNumber" />
+      </div>
+      <div class="field">
+        <cxp-label-field text="Tax Identification Number" for="taxIdentificationNumber" size="md" />
+        <cxp-input-text wbmsFieldId="taxIdentificationNumber" name="taxIdentificationNumber" size="sm" [(ngModel)]="values.taxIdentificationNumber" />
+      </div>
+    </fieldset>
+    <fieldset>
+      <legend><span><cxp-icon-my-account size="sm" aria-hidden="true" />Authorized Representative</span></legend>
+      <div class="field">
+        <cxp-label-field text="First Name" for="representativeFirstName" size="md" required />
+        <cxp-input-text wbmsFieldId="representativeFirstName" name="representativeFirstName" size="sm" [(ngModel)]="values.representativeFirstName" [required]="true" />
+      </div>
+      <div class="field">
+        <cxp-label-field text="Middle Name" for="representativeMiddleName" size="md" />
+        <cxp-input-text wbmsFieldId="representativeMiddleName" name="representativeMiddleName" size="sm" [(ngModel)]="values.representativeMiddleName" />
+      </div>
+      <div class="field">
+        <cxp-label-field text="Last Name" for="representativeLastName" size="md" required />
+        <cxp-input-text wbmsFieldId="representativeLastName" name="representativeLastName" size="sm" [(ngModel)]="values.representativeLastName" [required]="true" />
+      </div>
+      <div class="field">
+        <cxp-label-field text="Suffix" for="representativeSuffixId" size="md" />
+        <cxp-input-select wbmsFieldId="representativeSuffixId" name="representativeSuffixId" size="sm" [options]="suffixOptions()"
+          [(ngModel)]="values.representativeSuffixId" placeholder="Select suffix" />
+      </div>
+      <div class="field">
+        <cxp-label-field text="Gender" for="representativeGenderId" size="md" required />
+        <cxp-input-select wbmsFieldId="representativeGenderId" name="representativeGenderId" size="sm" [options]="genderOptions()"
+          [(ngModel)]="values.representativeGenderId" placeholder="Select gender" [required]="true" />
+      </div>
+      <div class="field">
+        <cxp-label-field text="Designation" for="representativeDesignation" size="md" required />
+        <cxp-input-text wbmsFieldId="representativeDesignation" name="representativeDesignation" size="sm" [(ngModel)]="values.representativeDesignation" [required]="true" />
+      </div>
+      <div class="field check-field">
+        <cxp-input-checkbox inputId="representativeUsesSubscriberContact" name="representativeUsesSubscriberContact" size="lg" [(ngModel)]="values.representativeUsesSubscriberContact" />
+        <cxp-label-field text="Same as Subscriber Contact Details" for="representativeUsesSubscriberContact" size="md"/>
+      </div>
+      @if (values.representativeUsesSubscriberContact) {
+        <div class="field"><cxp-label-field text="Representative Email Address" size="md" /><cxp-display-value size="sm" [value]="values.subscriberEmail" /></div>
+        <div class="field"><cxp-label-field text="Representative Mobile Number" size="md" /><cxp-display-value size="sm" [value]="values.subscriberMobileNumber" /></div>
+      } @else {
+      <div class="field">
+        <cxp-label-field text="Representative Email Address" for="representativeEmail" size="md" required />
+        <cxp-input-text wbmsFieldId="representativeEmail" name="representativeEmail" size="sm" [(ngModel)]="values.representativeEmail" type="email" [required]="true" />
+      </div>
+      <div class="field">
+        <cxp-label-field text="Representative Mobile Number" for="representativeMobileNumber" size="md" />
+        <cxp-input-text wbmsFieldId="representativeMobileNumber" name="representativeMobileNumber" size="sm" [(ngModel)]="values.representativeMobileNumber" type="tel" />
+      </div>
+      }
+    </fieldset>
+    <fieldset>
+      <legend><span><cxp-icon-subscription-plans size="sm" aria-hidden="true" />Subscription Plan</span></legend>
+      <div class="field">
+        <cxp-label-field text="Subscription Plan" for="planCode" size="md" required />
+        <cxp-input-select wbmsFieldId="planCode" name="planCode" size="sm" [options]="planOptions()" placeholder="Select subscription plan" [disabled]="loading() || !planOptions().length"
+          [ngModel]="planCode()" (ngModelChange)="selectPlan($event)" [required]="true"/>
+      </div>
+      <div class="field">
+        <cxp-label-field text="Billing Cycle" for="billingCycle" size="md" required />
+        <cxp-input-select wbmsFieldId="billingCycle" name="billingCycle" size="sm" [options]="cycleOptions()" placeholder="Select billing cycle" [disabled]="loading() || !cycleOptions().length"
+          [ngModel]="interval()" (ngModelChange)="interval.set($event)" [required]="true"/>
+      </div>
+      <div class="field">
+        <cxp-label-field text="Subscription Price" size="md" />
+        <cxp-display-value size="sm" [value]="priceText()" />
+      </div>
+    </fieldset>
+    <fieldset>
+      <legend><span><cxp-icon-my-account size="sm" aria-hidden="true" />Subscription Owner</span></legend>
+      <div class="field check-field">
+        <cxp-input-checkbox inputId="ownerIsRepresentative" name="ownerIsRepresentative" size="lg" [(ngModel)]="values.ownerIsRepresentative" />
+        <cxp-label-field text="Same as authorized representative" for="ownerIsRepresentative" size="md"/>
+      </div>
+      @if (!values.ownerIsRepresentative) {
+      <div class="field">
+        <cxp-label-field text="First Name" for="ownerFirstName" size="md" required />
+        <cxp-input-text wbmsFieldId="ownerFirstName" name="ownerFirstName" size="sm" [(ngModel)]="values.ownerFirstName" [required]="true" />
+      </div>
+      <div class="field">
+        <cxp-label-field text="Middle Name" for="ownerMiddleName" size="md" />
+        <cxp-input-text wbmsFieldId="ownerMiddleName" name="ownerMiddleName" size="sm" [(ngModel)]="values.ownerMiddleName" />
+      </div>
+      <div class="field">
+        <cxp-label-field text="Last Name" for="ownerLastName" size="md" required />
+        <cxp-input-text wbmsFieldId="ownerLastName" name="ownerLastName" size="sm" [(ngModel)]="values.ownerLastName" [required]="true" />
+      </div>
+      <div class="field">
+        <cxp-label-field text="Suffix" for="ownerSuffixId" size="md" />
+        <cxp-input-select wbmsFieldId="ownerSuffixId" name="ownerSuffixId" size="sm" [options]="suffixOptions()"
+          [(ngModel)]="values.ownerSuffixId" placeholder="Select suffix" />
+      </div>
+      }
+    </fieldset>
+    <fieldset>
+      <legend><span><cxp-icon-document-requirements size="sm" aria-hidden="true" />Registration Information</span></legend>
+      <div class="field">
+        <cxp-label-field text="Purpose" for="reason" size="md" required />
+        <textarea id="reason" name="reason" rows="3" maxlength="1000" [(ngModel)]="values.reason" required></textarea>
+      </div>
+      <div class="field check-field">
+        <cxp-input-checkbox inputId="confirmed" name="confirmed" size="lg" [(ngModel)]="values.confirmed" required />
+        <cxp-label-field text="I confirm that the information provided is accurate and accept the Terms and Conditions." for="confirmed" size="md" required/>
+      </div>
+    </fieldset>
+    @if (options()?.submissionEnabled && options()?.botSiteKey; as siteKey) {
+      @for (version of [challengeVersion()]; track version) {
+        <app-public-subscription-challenge [siteKey]="siteKey" action="wbms_submit"
+          (proof)="acceptSubmissionProof($event)" (failed)="feedback.set('Unable to load the security check.')" />
+      }
+    }
+    @if (feedback()) { <p role="alert">{{ feedback() }}</p> }
+    <div class="registration-actions">
+      <div class="registration-policies">
+        <a class="terms-link" routerLink="/subscribe/data-privacy" target="_blank" rel="noopener">Data Privacy</a>
+        @if (options()?.catalog?.termsVersion) {
+          <a class="terms-link" routerLink="/subscribe/terms-and-conditions" target="_blank" rel="noopener">Terms and Conditions</a>
+        }
+      </div>
+      <div class="registration-submit">
+        <p class="field-note">Filled up all required field with * to enable submit button</p>
+        @if (submissionValidationMessage(registration); as message) {
+          <p class="field-note" role="status">{{ message }}</p>
+        }
+        <cxp-button type="submit" variant="primary" [loading]="sending()" [disabled]="!canSubmit(registration)">
+          <cxp-icon-new-subscriber prefix size="sm" aria-hidden="true" />Submit Registration
+        </cxp-button>
+      </div>
+    </div>
+  </form>
+  }
+  </div>
+</section>

@@ -14,7 +14,6 @@ import {
 
 import {
   Router,
-  RouterLink,
 } from '@angular/router';
 
 import {
@@ -27,6 +26,9 @@ import {
 
 import {
   finalize,
+  Subject,
+  takeUntil,
+  timer,
 } from 'rxjs';
 
 
@@ -37,7 +39,6 @@ import {
 import {
   CxpInputText,
   CxpIconCyberxpApp,
-  CxpIconEyePassword,
   CxpButton,
 } from 'cyberxp-ui';
 
@@ -48,8 +49,11 @@ import {
 
 import {
   AuthenticationService,
+  createLoginCredentialsForm,
   AuthenticationState,
   LoginResult,
+  LoginForm,
+  MfaEnrollmentForm,
 } from 'cyberxp-iam';
 
 
@@ -59,6 +63,8 @@ import {
 
 type LoginStage =
   | 'CREDENTIALS'
+  | 'PASSWORD_CHANGE'
+  | 'INITIAL_MFA_ENROLLMENT'
   | 'MFA_VERIFICATION';
 
 
@@ -73,19 +79,12 @@ type LoginStage =
   standalone: true,
 
   imports: [
-
-    RouterLink,
-
     CxpInputText,
-
     CxpIconCyberxpApp,
-
-    CxpIconEyePassword,
-
     ReactiveFormsModule,
-
     CxpButton,
-
+    LoginForm,
+    MfaEnrollmentForm,
   ],
 
   templateUrl: './login.html',
@@ -161,37 +160,28 @@ export class Login {
   readonly errorMessage =
     signal<string | null>(null);
 
-  passwordVisible = false;
 
 
   // ======================================
   // Login Form
   // ======================================
 
-  readonly form = this.fb.nonNullable.group({
-
-    email: [
-
-      '',
-
-      [
-        Validators.required,
-        Validators.email,
-      ],
-
-    ],
-
-    password: [
-
-      '',
-
-      [
-        Validators.required,
-      ],
-
-    ],
-
+  readonly passwordChanged = signal(false);
+  readonly initialMfaCompleted = signal(false);
+  readonly enrollmentUri = signal<string | null>(null);
+  readonly enrollmentAccount = signal('');
+  private readonly enrollmentCancelled = new Subject<void>();
+  private enrollmentExpiresAt = 0;
+  private initialMfaToken: string | null = null;
+  private enrollmentGuid: string | null = null;
+  readonly passwordChangeForm = this.fb.nonNullable.group({
+    newPassword: ['', [Validators.required, Validators.minLength(15), Validators.maxLength(128)]],
+    confirmPassword: ['', [Validators.required, Validators.maxLength(128)]],
   });
+  private passwordChangeToken: string | null = null;
+
+  readonly createAccountUrl = location.hostname === 'localhost' ? 'https://localhost:4249/subscribe' : 'https://www-staging.cyberxp.ai/subscribe';
+  readonly form = createLoginCredentialsForm(this.fb);
 
 
   // ======================================
@@ -227,6 +217,8 @@ export class Login {
     this.destroyRef.onDestroy(() => {
 
       this.challengeToken = null;
+      this.clearPasswordChange();
+      this.clearInitialMfa();
 
       this.form.controls.password.reset();
 
@@ -238,38 +230,12 @@ export class Login {
 
 
   // ======================================
-  // Password Visibility
-  // ======================================
-
-  get passwordHidden(): boolean {
-
-    return !this.passwordVisible;
-
-  }
-
-
-  togglePasswordVisibility(): void {
-
-    if (
-      this.isSaving() ||
-      !this.isCredentialsStage()
-    ) {
-
-      return;
-
-    }
-
-    this.passwordVisible =
-      !this.passwordVisible;
-
-  }
-
-
-  // ======================================
   // Sign In
   // ======================================
 
   signIn(): void {
+    this.passwordChanged.set(false);
+    this.initialMfaCompleted.set(false);
 
     // ====================================
     // Prevent Invalid Submission
@@ -297,36 +263,6 @@ export class Login {
     // ====================================
 
     this.clearMfaChallenge();
-
-
-    // ====================================
-    // Normalize Email
-    // ====================================
-
-    this.form.controls.email.setValue(
-
-      this.form.controls.email.value.trim(),
-
-    );
-
-
-    // ====================================
-    // Validate Login Form
-    // ====================================
-
-    if (this.form.invalid) {
-
-      this.form.markAllAsTouched();
-
-      this.errorMessage.set(
-
-        'Please enter a valid email and password.',
-
-      );
-
-      return;
-
-    }
 
 
     // ====================================
@@ -581,19 +517,40 @@ export class Login {
 
 
       // ==================================
-      // Password Change Required
+      // Initial MFA Enrollment and Required Password Change
       // ==================================
 
-      case 'PASSWORD_CHANGE_REQUIRED':
-
+      case 'MFA_ENROLLMENT_REQUIRED':
         this.form.controls.password.reset();
 
-        this.errorMessage.set(
+        if (!result.requiresMfaEnrollment || result.challengeToken?.length !== 43) {
+          this.returnToCredentials('Authenticator setup is unavailable. Please sign in again.');
+          return;
+        }
 
-          'You must change your password before signing in.',
+        this.clearInitialMfa();
+        this.initialMfaToken = result.challengeToken;
+        this.enrollmentAccount.set(this.form.controls.email.value.trim());
+        this._stage.set('INITIAL_MFA_ENROLLMENT');
+        // Begin after the sign-in request has released the pending state.
+        queueMicrotask(() => {
+          if (!this.destroyRef.destroyed && this.stage() === 'INITIAL_MFA_ENROLLMENT') {
+            this.beginInitialMfa();
+          }
+        });
+        return;
 
-        );
+      case 'PASSWORD_CHANGE_REQUIRED':
+        this.form.controls.password.reset();
 
+        if (!result.challengeToken || result.challengeToken.length !== 43) {
+          this.returnToCredentials('The password change challenge is unavailable. Please sign in again.');
+          return;
+        }
+
+        this.clearPasswordChange();
+        this.passwordChangeToken = result.challengeToken;
+        this._stage.set('PASSWORD_CHANGE');
         return;
 
 
@@ -680,7 +637,6 @@ export class Login {
 
     this.form.controls.password.reset();
 
-    this.passwordVisible = false;
 
     this.mfaForm.reset();
 
@@ -804,7 +760,6 @@ export class Login {
 
     this.form.controls.password.reset();
 
-    this.passwordVisible = false;
 
 
     // ====================================
@@ -879,17 +834,140 @@ export class Login {
   // Return to Credential Authentication
   // ======================================
 
+  private beginInitialMfa(): void {
+    const token = this.initialMfaToken;
+    if (!token || this.enrollmentGuid) return;
+
+    this.errorMessage.set(null);
+    this.isSaving.set(true);
+    this.authenticationService.beginInitialMfaEnrollment(token)
+      .pipe(takeUntil(this.enrollmentCancelled), takeUntilDestroyed(this.destroyRef),
+        finalize(() => this.isSaving.set(false)))
+      .subscribe({
+        next: setup => {
+          let uri: URL;
+          try {
+            uri = new URL(setup.enrollmentUri);
+          } catch {
+            this.returnToCredentials('Authenticator setup is unavailable. Please sign in again.');
+            return;
+          }
+
+          const key = uri.searchParams.get('secret');
+          const account = this.enrollmentAccount();
+          const expires = Date.parse(setup.expiresAt);
+          if (uri.protocol !== 'otpauth:' || uri.hostname !== 'totp' || !key || !account ||
+              !setup.authenticatorGuid || !Number.isFinite(expires) || expires <= Date.now()) {
+            this.returnToCredentials('Authenticator setup is unavailable or expired. Please sign in again.');
+            return;
+          }
+
+          // The API supplies the secret and TOTP parameters. Only the authenticator label changes.
+          uri.pathname = '/CyberXP:' + encodeURIComponent(account);
+          uri.searchParams.set('issuer', 'CyberXP');
+          this.enrollmentGuid = setup.authenticatorGuid;
+          this.enrollmentExpiresAt = expires;
+          this.enrollmentUri.set(uri.toString());
+          this.updateEnrollmentTime();
+          timer(250, 250).pipe(takeUntil(this.enrollmentCancelled), takeUntilDestroyed(this.destroyRef))
+            .subscribe(() => this.updateEnrollmentTime());
+        },
+        error: () => this.returnToCredentials('Authenticator setup could not start. Please sign in again.'),
+      });
+  }
+
+  private updateEnrollmentTime(): void {
+    if (Date.now() >= this.enrollmentExpiresAt) {
+      this.returnToCredentials('Authenticator setup expired. Sign in again to generate a new QR code.');
+    }
+  }
+
+  confirmInitialMfa(code: string): void {
+    const token = this.initialMfaToken;
+    const factor = this.enrollmentGuid;
+    if (this.isSaving() || !token || !factor) return;
+    if (Date.now() >= this.enrollmentExpiresAt) {
+      this.updateEnrollmentTime();
+      return;
+    }
+
+    this.errorMessage.set(null);
+    this.isSaving.set(true);
+    this.authenticationService.confirmInitialMfaEnrollment(token, factor, code)
+      .pipe(takeUntil(this.enrollmentCancelled), takeUntilDestroyed(this.destroyRef),
+        finalize(() => this.isSaving.set(false)))
+      .subscribe({
+        next: requiresLogin => {
+          this.returnToCredentials(requiresLogin ? null : 'Please sign in again to continue.');
+          this.initialMfaCompleted.set(requiresLogin);
+        },
+        error: () => {
+          this.mfaForm.reset();
+          this.errorMessage.set('That code could not be verified. Try a current code or sign in again if setup expired.');
+        },
+      });
+  }
+
+  private clearInitialMfa(): void {
+    this.enrollmentCancelled.next();
+    this.initialMfaToken = null;
+    this.enrollmentGuid = null;
+    this.enrollmentExpiresAt = 0;
+    this.enrollmentUri.set(null);
+    this.enrollmentAccount.set('');
+    this.mfaForm.reset();
+  }
+
+  changePassword(): void {
+    if (this.isSaving()) {
+      return;
+    }
+
+    const challenge = this.passwordChangeToken;
+    if (!challenge) {
+      this.returnToCredentials('Please sign in again to change your password.');
+      return;
+    }
+
+    const { newPassword, confirmPassword } = this.passwordChangeForm.getRawValue();
+    if (this.passwordChangeForm.invalid || newPassword !== confirmPassword) {
+      this.errorMessage.set('Enter matching passwords between 15 and 128 characters.');
+      return;
+    }
+
+    this.errorMessage.set(null);
+    this.isSaving.set(true);
+    this.authenticationService.changeRequiredPassword(challenge, newPassword, confirmPassword)
+      .pipe(takeUntilDestroyed(this.destroyRef), finalize(() => this.isSaving.set(false)))
+      .subscribe({
+        next: requiresLogin => {
+          this.returnToCredentials(requiresLogin ? null : 'Please sign in again to continue.');
+          this.passwordChanged.set(requiresLogin);
+        },
+        error: () => this.returnToCredentials(
+          'Your password could not be changed. Sign in again to get a new challenge.',
+        ),
+      });
+  }
+
+  private clearPasswordChange(): void {
+    this.passwordChangeToken = null;
+    this.passwordChangeForm.reset();
+  }
+
+
   private returnToCredentials(
 
     message: string | null = null,
 
   ): void {
 
+    this.clearPasswordChange();
+    this.clearInitialMfa();
     this.clearMfaChallenge();
 
     this.form.controls.password.reset();
 
-    this.passwordVisible = false;
 
     this._stage.set(
       'CREDENTIALS',

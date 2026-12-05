@@ -657,3 +657,32 @@
   }
 
 }
+.login-box--enrollment {
+  max-width: 32rem;
+  margin-block: clamp(var(--space-03), 3dvh, var(--space-08));
+  padding: clamp(var(--space-05), 4vw, var(--space-08));
+  padding-block-end: calc(clamp(var(--space-05), 4vw, var(--space-08)) + var(--space-04));
+  --login-text-primary: var(--color-text-primary);
+  --login-text-secondary: var(--color-text-secondary);
+  --login-text-tertiary: var(--color-text-muted);
+  --login-input-background: var(--color-background-primary);
+  --login-input-border: var(--color-border-primary);
+  --login-input-focus: var(--color-focus-border);
+
+  background: var(--color-background-primary);
+  border-color: var(--color-border-primary);
+  color-scheme: inherit;
+}
+
+.login-box--credentials {
+  border-color: color-mix(in srgb, var(--color-border-primary) 65%, var(--color-app-background));
+}
+
+.login-box__logo__box--credentials {
+  padding-block-end: var(--space-06);
+}
+
+.login-box--enrollment .login-box__logo__box {
+  padding-block-end: var(--space-04);
+  opacity: 0.55;
+}

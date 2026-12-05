@@ -1,0 +1,37 @@
+<section class="registration" aria-labelledby="verification-title">
+  <div class="registration-content">
+    <h1 id="verification-title">Verify Email</h1>
+    @if (verified()) {
+      <p role="status">Your email address is verified.</p>
+    } @else if (loading()) {
+      <p role="status">Loading email verification…</p>
+    } @else {
+      @if (review(); as registration) {
+        <div class="verification-details">
+          <p>Select Verify Email to confirm ownership of this email address.</p>
+          <div class="field">
+            <cxp-label-field text="Registration Reference" size="md" />
+            <cxp-display-value [value]="registration.reference" size="sm" />
+          </div>
+          <div class="field">
+            <cxp-label-field text="Subscriber Email Address" size="md" />
+            <cxp-display-value [value]="registration.maskedEmail" size="sm" />
+          </div>
+          <section class="next-steps" aria-labelledby="next-steps-title">
+            <h2 id="next-steps-title">What happens next?</h2>
+            <ol>
+              <li><cxp-icon-document-requirements aria-hidden="true" /><div><h3>Verify your email address</h3><p>Confirm that this email address belongs to you by clicking the Verify Email button below.</p></div></li>
+              <li><cxp-icon-lock-nav aria-hidden="true" /><div><h3>{{ registration.authenticationGuidance?.nextAuthenticationAction === 'SIGN_IN' || registration.authenticationGuidance?.mfaRequired || registration.authenticationGuidance?.mfaEnrolled ? 'Sign in to your account' : 'Create your password' }}</h3><p>If you’re new to CyberXP, you’ll be directed to create your password. If you already have an account, sign in with your existing credentials.</p></div></li>
+              <li><cxp-icon-my-security aria-hidden="true" /><div><h3>{{ guidance().title }}</h3><p>{{ guidance().text }}</p></div></li>
+              <li><cxp-icon-dashboard aria-hidden="true" /><div><h3>Start using CyberXP</h3><p>After activating a new account, you’ll be signed in and taken to your dashboard. You can track your registration and manage your subscription there. Applications become available when your subscription grants access.</p></div></li>
+            </ol>
+          </section>
+          <div class="verification-action">
+            <cxp-button type="button" [disabled]="!!preview" [fullWidth]="true" [loading]="busy()" (clicked)="verifyEmail()">Verify Email</cxp-button>
+          </div>
+        </div>
+      }
+      @if (error()) { <p role="alert">{{ error() }}</p> }
+    }
+  </div>
+</section>

@@ -207,10 +207,10 @@
 .button--2xs {
   gap: 4px;
 
-  min-width: 36px;
-  min-height: 22px;
+  min-width: var(--cxp-button-min-width, 36px);
+  min-height: var(--cxp-button-min-height, 22px);
 
-  padding-inline: 6px;
+  padding-inline: var(--cxp-button-padding-inline, 6px);
 
   font-size: var(--font-size-2xs);
 }
@@ -247,12 +247,12 @@
 /* Medium */
 
 .button--md {
-  gap: 8px;
+  gap: var(--cxp-button-gap, 8px);
 
   min-width: 66px;
   min-height: 36px;
 
-  padding-inline: 10px;
+  padding-inline: var(--cxp-button-padding-inline, 10px);
 
   font-size: var(--font-size-sm);
 }
@@ -278,7 +278,7 @@
   gap: 12px;
 
   min-width: 94px;
-  min-height: 44px;
+  min-height: var(--cxp-button-min-height, 44px);
 
   padding-inline: 14px;
 

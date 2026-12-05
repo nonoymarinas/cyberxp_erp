@@ -1,3 +1,4 @@
+import { SubscriberAuthenticationGuidance } from '../models/subscriber-authentication-guidance';
 import {
   Injectable,
   inject,
@@ -121,6 +122,68 @@ export class AuthenticationService {
   // Login
   // ========================================
 
+  getPasswordResetPolicy(token: string): Observable<{
+    minimumLength: number;
+    maximumLength: number;
+    mfaRequired: boolean;
+    mfaEnrolled: boolean;
+  }> {
+    return this.http.post<ApiResponse<{
+      minimumLength: number;
+      maximumLength: number;
+      mfaRequired: boolean;
+      mfaEnrolled: boolean;
+    }>>(`${this.authenticationUrl}/password-recovery/details`, { token }, {
+      headers: this.createCsrfHeaders(), withCredentials: true,
+    }).pipe(map(response => this.extractData(response)));
+  }
+
+  completePasswordReset(token: string, password: string, confirmPassword: string, code?: string): Observable<void> {
+    return this.http.post<ApiResponse<unknown>>(
+      `${this.authenticationUrl}/password-recovery/complete`,
+      { token, password, confirmPassword, code },
+      { headers: this.createCsrfHeaders(), withCredentials: true },
+    ).pipe(map(response => {
+      if (!response.success) throw new Error('Password reset failed.');
+    }));
+  }
+
+  requestPasswordReset(identifier: string): Observable<void> {
+    return this.http.post<ApiResponse<unknown>>(
+      `${this.authenticationUrl}/password-recovery/request`,
+      { identifier },
+      { headers: this.createCsrfHeaders(), withCredentials: true },
+    ).pipe(map(response => {
+      if (!response.success) throw new Error('Password recovery request failed.');
+    }));
+  }
+
+  getSubscriberRegistrations(): Observable<ReadonlyArray<{ reference: string; statusCode: string }>> {
+    return this.http.get<ApiResponse<ReadonlyArray<{ reference: string; statusCode: string }>>>(
+      `${this.authenticationUrl}/subscriber-registrations`,
+      { withCredentials: true },
+    ).pipe(map(response => this.extractData(response)));
+  }
+
+  getSubscriberActivation(grant: string): Observable<{ email: string; authenticationGuidance?: SubscriberAuthenticationGuidance | null }> {
+    return this.http.post<ApiResponse<{ email: string; authenticationGuidance?: SubscriberAuthenticationGuidance | null }>>(
+      `${this.authenticationUrl}/subscriber-activation/details`,
+      { grant },
+      { headers: this.createCsrfHeaders(), withCredentials: true },
+    ).pipe(map(response => this.extractData(response)));
+  }
+
+  activateSubscriber(grant: string, password: string, confirmPassword: string): Observable<LoginResult> {
+    return this.http.post<ApiResponse<LoginResult>>(
+      `${this.authenticationUrl}/subscriber-activation/complete`,
+      { grant, password, confirmPassword, clientInstanceId: this.clientInstanceService.getClientInstanceId() },
+      { headers: this.createCsrfHeaders(), withCredentials: true },
+    ).pipe(
+      map(response => this.extractData(response)),
+      switchMap(result => this.processAuthenticationResult(result, true)),
+    );
+  }
+
   login(
 
     email: string,
@@ -188,6 +251,69 @@ export class AuthenticationService {
     );
 
   }
+
+
+  beginOptionalMfaEnrollment(currentPassword: string) {
+    return this.http.post<ApiResponse<{ authenticatorGuid: string; enrollmentUri: string }>>(
+      `${this.authenticationUrl}/mfa/enroll`,
+      { currentPassword, authenticatorName: 'Authenticator app' },
+      { headers: this.createCsrfHeaders(), withCredentials: true },
+    ).pipe(map(response => this.extractData(response)));
+  }
+
+  confirmOptionalMfaEnrollment(authenticatorGuid: string, code: string) {
+    return this.http.post<ApiResponse<boolean>>(
+      `${this.authenticationUrl}/mfa/confirm-enrollment`,
+      { authenticatorGuid, code },
+      { headers: this.createCsrfHeaders(), withCredentials: true },
+    ).pipe(
+      map(response => this.extractData(response)),
+      tap(confirmed => {
+        if (confirmed) this.clearAuthentication();
+      }),
+    );
+  }
+
+
+  beginInitialMfaEnrollment(challengeToken: string) {
+    return this.http.post<ApiResponse<{
+      authenticatorGuid: string;
+      enrollmentUri: string;
+      expiresAt: string;
+    }>>(
+      `${this.authenticationUrl}/mfa/initial-enrollment/begin`,
+      { challengeToken, clientInstanceId: this.clientInstanceService.getClientInstanceId() },
+      { headers: this.createCsrfHeaders(), withCredentials: true },
+    ).pipe(map(response => this.extractData(response)));
+  }
+
+  confirmInitialMfaEnrollment(challengeToken: string, authenticatorGuid: string, code: string) {
+    return this.http.post<ApiResponse<{ requiresLogin: boolean }>>(
+      `${this.authenticationUrl}/mfa/initial-enrollment/confirm`,
+      { challengeToken, authenticatorGuid, code, clientInstanceId: this.clientInstanceService.getClientInstanceId() },
+      { headers: this.createCsrfHeaders(), withCredentials: true },
+    ).pipe(map(response => this.extractData(response).requiresLogin));
+  }
+
+  changeRequiredPassword(
+    challengeToken: string,
+    newPassword: string,
+    confirmPassword: string,
+  ): Observable<boolean> {
+    return defer(() => this.http.post<ApiResponse<{ requiresLogin: boolean }>>(
+      `${this.authenticationUrl}/change-required-password`,
+      {
+        challengeToken,
+        clientInstanceId: this.clientInstanceService.getClientInstanceId(),
+        newPassword,
+        confirmPassword,
+      },
+      { headers: this.createCsrfHeaders(), withCredentials: true },
+    )).pipe(
+      map(response => this.extractData(response).requiresLogin),
+    );
+  }
+
 
 
   // ========================================
@@ -398,6 +524,7 @@ export class AuthenticationService {
 
       case 'INVALID_CREDENTIALS':
 
+      case 'MFA_ENROLLMENT_REQUIRED':
       case 'PASSWORD_CHANGE_REQUIRED':
 
       case 'EMAIL_VERIFICATION_REQUIRED':

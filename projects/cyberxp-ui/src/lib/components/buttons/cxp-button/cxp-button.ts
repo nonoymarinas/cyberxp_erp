@@ -56,6 +56,7 @@ export class CxpButton {
   @Input() fullWidth = false;
 
   @Input() ariaLabel: string | null = null;
+  @Input() ariaPressed: boolean | null = null;
 
   @Output() clicked = new EventEmitter<MouseEvent>();
 

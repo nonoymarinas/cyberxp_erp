@@ -1,0 +1,155 @@
+<h1 class="login-title">CXP-{{ applicationCode() }} LOGIN</h1>
+<form
+      class="login-form"
+      [formGroup]="form()"
+      (ngSubmit)="requestSignIn()"
+    >
+
+
+      <div class="login-box__username__box">
+
+        <label
+          class="label-username"
+          for="email"
+        >
+          Email Address
+        </label>
+
+        <cxp-input-text
+          id="email"
+          theme="dark"
+          size="lg"
+          placeholder="Email address"
+          autocomplete="username"
+          formControlName="email"
+        ></cxp-input-text>
+
+      </div>
+
+
+
+      <div class="login-box__password__box">
+
+        <label
+          class="label-password"
+          for="password"
+        >
+          Password
+        </label>
+
+        <cxp-input-text
+          id="password"
+          theme="dark"
+          size="lg"
+          placeholder="Password"
+          autocomplete="current-password"
+          formControlName="password"
+          [type]="passwordVisible() ? 'text' : 'password'"
+        >
+
+          <cxp-button suffix type="button" variant="ghost" size="xs" [disabled]="busy()"
+            [ariaLabel]="passwordVisible() ? 'Hide password' : 'Show password'"
+            (clicked)="passwordVisible.set(!passwordVisible())">{{ passwordVisible() ? 'Hide' : 'Show' }}</cxp-button>
+
+        </cxp-input-text>
+
+      </div>
+
+
+
+      @if (validationError() ?? error(); as message) {
+
+        <div
+          class="login-box__error__box"
+          role="alert"
+        >
+
+          <p class="login-error-message">
+            {{ message }}
+          </p>
+
+        </div>
+
+      }
+
+
+
+      <div class="login-box__button__box">
+
+        <cxp-button
+          class="button-login"
+          variant="primary"
+          size="xl"
+          type="submit"
+          [disabled]="busy()"
+        >
+
+          @if (busy()) {
+
+            <span
+              class="loader-spinner"
+              role="status"
+              aria-label="Signing in"
+            ></span>
+
+          } @else {
+
+            <span class="button-label-signin">
+              Sign-in
+            </span>
+
+          }
+
+        </cxp-button>
+
+      </div>
+
+
+
+      <div class="login-box__create-forget__box">
+
+        <a
+          [href]="createAccountUrl()"
+          class="create-account-label"
+        >
+          Subscribe
+        </a>
+
+        <a
+          [href]="accountPortalUrl() + forgotPasswordRoute()"
+          class="forget-password-label"
+        >
+          Forgot password?
+        </a>
+
+      </div>
+
+
+
+      <div class="login-box__agreement__box">
+
+        <p class="agreement-notes-label">
+
+          By signing in, you agree to our
+
+          <a
+            class="terms-of-service-a"
+            [href]="accountPortalUrl() + termsRoute()"
+          >
+            Terms of Service
+          </a>
+
+          and
+
+          <a
+            class="privacy-policy-a"
+            [href]="accountPortalUrl() + privacyRoute()"
+          >
+            Privacy Policy
+          </a>.
+
+        </p>
+
+      </div>
+
+    </form>

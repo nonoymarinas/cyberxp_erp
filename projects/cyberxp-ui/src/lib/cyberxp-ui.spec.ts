@@ -1,22 +1,20 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 
-import { CyberxpUi } from './cyberxp-ui';
+import { CxpInputSelect } from '../public-api';
 
-describe('CyberxpUi', () => {
-  let component: CyberxpUi;
-  let fixture: ComponentFixture<CyberxpUi>;
+describe('cyberxp-ui public exports', () => {
+  let fixture: ComponentFixture<CxpInputSelect>;
 
   beforeEach(async () => {
     await TestBed.configureTestingModule({
-      imports: [CyberxpUi],
+      imports: [CxpInputSelect],
     }).compileComponents();
 
-    fixture = TestBed.createComponent(CyberxpUi);
-    component = fixture.componentInstance;
+    fixture = TestBed.createComponent(CxpInputSelect);
     await fixture.whenStable();
   });
 
-  it('should create', () => {
-    expect(component).toBeTruthy();
+  it('renders the exported select component', () => {
+    expect(fixture.nativeElement.querySelector('[role="combobox"]')).toBeTruthy();
   });
 });

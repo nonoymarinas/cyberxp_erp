@@ -1,0 +1,11 @@
+<section class="cxp-carousel" aria-label="Basic Package workflow demonstrations">
+  <div class="stage-frame">
+    <div class="stage" #stage></div>
+  </div>
+  <div class="controls">
+    <cxp-button type="button" size="sm" variant="ghost" (clicked)="toggle()">
+      {{ paused() ? 'Play' : 'Pause' }}
+    </cxp-button>
+    <cxp-button type="button" size="sm" variant="ghost" (clicked)="restart()">Restart</cxp-button>
+  </div>
+</section>

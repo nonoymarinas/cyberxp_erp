@@ -20,181 +20,15 @@
 
   @if (isCredentialsStage()) {
 
-    <form
-      class="login-form"
-      [formGroup]="form"
-      (ngSubmit)="signIn()"
-    >
+    @if (initialMfaCompleted()) {
+      <p class="mfa-description" role="status">Authenticator enabled. Sign in again with your password and a fresh code.</p>
+    }
+    @if (passwordChanged()) {
+      <p class="mfa-description" role="status">Password changed. Sign in with your new password.</p>
+    }
 
-      <!-- ============================== -->
-      <!-- Email Address                  -->
-      <!-- ============================== -->
-
-      <div class="login-box__username__box">
-
-        <label
-          class="label-username"
-          for="email"
-        >
-          Email Address
-        </label>
-
-        <cxp-input-text
-          id="email"
-          theme="dark"
-          size="md"
-          placeholder="Email address"
-          formControlName="email"
-        ></cxp-input-text>
-
-      </div>
-
-
-      <!-- ============================== -->
-      <!-- Password                       -->
-      <!-- ============================== -->
-
-      <div class="login-box__password__box">
-
-        <label
-          class="label-password"
-          for="password"
-        >
-          Password
-        </label>
-
-        <cxp-input-text
-          id="password"
-          theme="dark"
-          size="md"
-          placeholder="Password"
-          formControlName="password"
-          [type]="passwordVisible ? 'text' : 'password'"
-        >
-
-          <cxp-icon-eye-password
-            suffix
-            theme="dark"
-            fill="outline"
-            size="sm"
-            [slashed]="passwordHidden"
-            (click)="togglePasswordVisibility()"
-          ></cxp-icon-eye-password>
-
-        </cxp-input-text>
-
-      </div>
-
-
-      <!-- ============================== -->
-      <!-- Authentication Error           -->
-      <!-- ============================== -->
-
-      @if (errorMessage(); as message) {
-
-        <div
-          class="login-box__error__box"
-          role="alert"
-        >
-
-          <p class="login-error-message">
-            {{ message }}
-          </p>
-
-        </div>
-
-      }
-
-
-      <!-- ============================== -->
-      <!-- Sign In Button                 -->
-      <!-- ============================== -->
-
-      <div class="login-box__button__box">
-
-        <cxp-button
-          class="button-login"
-          variant="primary"
-          size="md"
-          [disabled]="isSaving()"
-          (clicked)="signIn()"
-        >
-
-          @if (isSaving()) {
-
-            <span
-              class="loader-spinner"
-              role="status"
-              aria-label="Signing in"
-            ></span>
-
-          } @else {
-
-            <span class="button-label-signin">
-              Sign-in
-            </span>
-
-          }
-
-        </cxp-button>
-
-      </div>
-
-
-      <!-- ============================== -->
-      <!-- Account and Password Recovery  -->
-      <!-- ============================== -->
-
-      <div class="login-box__create-forget__box">
-
-        <a
-          href="#"
-          class="create-account-label"
-        >
-          Create account?
-        </a>
-
-        <a
-          routerLink="/forgot-password"
-          class="forget-password-label"
-        >
-          Forgot password?
-        </a>
-
-      </div>
-
-
-      <!-- ============================== -->
-      <!-- Terms and Privacy              -->
-      <!-- ============================== -->
-
-      <div class="login-box__agreement__box">
-
-        <p class="agreement-notes-label">
-
-          By signing in, you agree to our
-
-          <a
-            class="terms-of-service-a"
-            routerLink="/atms-terms-of-service"
-          >
-            Terms of Service
-          </a>
-
-          and
-
-          <a
-            class="privacy-policy-a"
-            routerLink="/atms-privacy-policy"
-          >
-            Privacy Policy
-          </a>.
-
-        </p>
-
-      </div>
-
-    </form>
+    <cxp-login-form applicationCode="ATMS" [form]="form" [busy]="isSaving()"
+      [error]="errorMessage()" [createAccountUrl]="createAccountUrl" (signIn)="signIn()" />
 
   }
 
@@ -202,6 +36,40 @@
   <!-- ================================== -->
   <!-- MFA Verification                   -->
   <!-- ================================== -->
+
+  @else if (stage() === 'PASSWORD_CHANGE') {
+    <form class="login-form" [formGroup]="passwordChangeForm" (ngSubmit)="changePassword()">
+      <div class="login-box__mfa-heading">
+        <h1 class="mfa-title">Change your password</h1>
+        <p class="mfa-description">Choose a new password with 15 to 128 characters.</p>
+      </div>
+      <div class="login-box__password__box">
+        <label class="label-password" for="new-password">New Password</label>
+        <cxp-input-text id="new-password" theme="dark" size="md" type="password"
+          autocomplete="new-password" formControlName="newPassword"></cxp-input-text>
+      </div>
+      <div class="login-box__password__box">
+        <label class="label-password" for="confirm-password">Confirm New Password</label>
+        <cxp-input-text id="confirm-password" theme="dark" size="md" type="password"
+          autocomplete="new-password" formControlName="confirmPassword"></cxp-input-text>
+      </div>
+      @if (errorMessage(); as message) {
+        <div class="login-box__error__box" role="alert"><p class="login-error-message">{{ message }}</p></div>
+      }
+      <cxp-button class="button-login" variant="primary" size="md" [disabled]="isSaving()"
+        (clicked)="changePassword()">Change Password</cxp-button>
+      <div class="login-box__mfa-back__box">
+        <button type="button" class="mfa-back-button" [disabled]="isSaving()" (click)="backToSignIn()">
+          Back to Sign-in
+        </button>
+      </div>
+    </form>
+  }
+
+  @else if (stage() === 'INITIAL_MFA_ENROLLMENT') {
+    <cxp-mfa-enrollment-form [uri]="enrollmentUri()" [busy]="isSaving()"
+      [error]="errorMessage()" (verify)="confirmInitialMfa($event)" />
+  }
 
   @else if (isMfaStage()) {
 

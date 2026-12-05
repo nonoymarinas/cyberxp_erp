@@ -1,0 +1,11 @@
+﻿<header class="auth-header">
+  <cxp-icon-cyberxp-app size="xs" fill="outline" aria-hidden="true" />
+  <span>CXP - {{ applicationCode() }}</span>
+</header>
+<div class="auth-content">
+  <ng-content />
+</div>
+<footer class="auth-footer">
+  <span>© 2026 CyberXP ERP. All rights reserved.</span>
+  @if (footerNotice(); as notice) { <span>{{ notice }}</span> }
+</footer>

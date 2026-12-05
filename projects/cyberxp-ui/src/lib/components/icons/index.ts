@@ -28,6 +28,7 @@ export * from './cxp-icon-menu-employees/cxp-icon-menu-employees';
 export * from './cxp-icon-menu-rehire/cxp-icon-menu-rehire';
 export * from './misc-icons/cxp-icon-my-applications';
 export * from './misc-icons/cxp-icon-my-account';
+export * from './misc-icons/cxp-icon-pencil';
 export * from './misc-icons/cxp-icon-my-security';
 export * from './misc-icons/cxp-icon-accounts';
 export * from './misc-icons/cxp-icon-authentication';
@@ -85,5 +86,6 @@ export * from './misc-icons/cxp-icon-security-policies';
 export * from './misc-icons/cxp-icon-platform-configuration';
 
 export * from './misc-icons/cxp-icon-home';
+export * from './misc-icons/cxp-icon-contact';
 
 

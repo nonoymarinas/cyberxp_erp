@@ -1,0 +1,18 @@
+@if (loading()) {
+  <p role="status">Loading policy…</p>
+} @else if (error()) {
+  <p role="alert">The published policy is temporarily unavailable.</p>
+  <cxp-button type="button" size="sm" variant="secondary" (clicked)="load()">Retry</cxp-button>
+} @else if (policy(); as document) {
+  <article class="policy-document">
+    <h1><ng-content />{{ document.title }}</h1>
+    @for (block of document.blocks; track $index) {
+      @switch (block.kind) {
+        @case ('heading') { <h2>{{ block.text }}</h2> }
+        @case ('subheading') { <h3>{{ block.text }}</h3> }
+        @case ('bullet') { <p class="policy-bullet">{{ block.text }}</p> }
+        @default { <p>{{ block.text }}</p> }
+      }
+    }
+  </article>
+}

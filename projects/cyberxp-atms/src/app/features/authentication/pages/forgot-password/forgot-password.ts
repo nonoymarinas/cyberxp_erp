@@ -1,26 +1,43 @@
-import { Component } from '@angular/core';
-import { Router } from '@angular/router';
-import { CxpModal, CxpButton, CxpInputText, CxpIconLockNav } from 'cyberxp-ui';
+﻿import { Component, inject, signal } from '@angular/core';
+import { FormBuilder, ReactiveFormsModule, Validators } from '@angular/forms';
+import { RouterLink } from '@angular/router';
+import { firstValueFrom } from 'rxjs';
+import { AuthenticationService } from 'cyberxp-iam';
+import { CxpButton, CxpIconCyberxpApp, CxpInputText, CxpLabelField } from 'cyberxp-ui';
 
 @Component({
   selector: 'forgot-password',
-  standalone: true,
-  imports: [CxpModal, CxpButton, CxpInputText,CxpIconLockNav],
+  imports: [ReactiveFormsModule, RouterLink, CxpButton, CxpIconCyberxpApp, CxpInputText, CxpLabelField],
   templateUrl: './forgot-password.html',
   styleUrl: './forgot-password.css',
 })
 export class ForgotPassword {
-  isOpen = true;
-  constructor(private router: Router) {}
+  private readonly authentication = inject(AuthenticationService);
+  private submittedIdentifier = '';
 
-  close(): void {
-    this.isOpen = false;
-    this.router.navigate(['/']);
-  }
+  readonly busy = signal(false);
+  readonly sent = signal(false);
+  readonly error = signal('');
+  readonly form = inject(FormBuilder).nonNullable.group({
+    identifier: ['', [Validators.required, Validators.maxLength(255), Validators.pattern(/^[^\s@]+(?:@[^\s@]+\.[^\s@]+)?$/)]],
+  });
 
-  submit(): void {
-    // Save acceptance if needed
+  async requestReset(): Promise<void> {
+    if (this.busy() || (!this.sent() && this.form.invalid)) return;
 
-    this.router.navigate(['/']);
+    const identifier = this.sent() ? this.submittedIdentifier : this.form.controls.identifier.value.trim();
+    if (!identifier) return;
+
+    this.busy.set(true);
+    this.error.set('');
+    try {
+      await firstValueFrom(this.authentication.requestPasswordReset(identifier));
+      this.submittedIdentifier = identifier;
+      this.sent.set(true);
+    } catch {
+      this.error.set('We couldn’t process your request right now. Please try again later.');
+    } finally {
+      this.busy.set(false);
+    }
   }
 }

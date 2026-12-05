@@ -5,6 +5,7 @@
 export * from './lib/configuration/iam-config.model';
 export * from './lib/configuration/iam-config.token';
 export * from './lib/configuration/provide-iam';
+export * from './lib/configuration/platform-api-origin';
 
 // ========================================
 // Shared Models
@@ -128,3 +129,12 @@ export * from './lib/administration/facades/platform-access.facade';
 // ========================================
 
 export * from './lib/administration/guards/platform-permission.guard';
+export * from './lib/authentication/pages/verify-email/verify-email';
+export * from './lib/legal/privacy-policy/privacy-policy';
+export * from './lib/legal/terms-of-service/terms-of-service';
+export { PUBLIC_LEGAL_FALLBACK } from './lib/legal/public-legal-document/public-legal-document';
+export * from './lib/authentication/models/subscriber-authentication-guidance';
+export * from './lib/authentication/components/mfa-enrollment-form/mfa-enrollment-form';
+export * from './lib/authentication/components/login-form/login-form';
+export * from './lib/authentication/components/auth-page-layout/auth-page-layout';
+export * from './lib/authentication/components/reset-password-form/reset-password-form';
