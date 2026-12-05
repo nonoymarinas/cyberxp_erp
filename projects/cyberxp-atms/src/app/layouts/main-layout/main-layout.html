@@ -194,35 +194,10 @@
       </cxp-menu-sidebar-item>
 
 
-      <!-- Logout -->
-
-      <cxp-menu-sidebar-item
-        (clicked)="logout()"
-        [disabled]="isLoggingOut()"
-        [ariaLabel]="isLoggingOut() ? 'Signing out' : 'Logout'"
-      >
-
-        <cxp-icon-logout-nav
-          start
-          size="xs"
-          fill="outline"
-        ></cxp-icon-logout-nav>
-
-        <span label>
-
-          @if (isLoggingOut()) {
-
-            Signing out...
-
-          } @else {
-
-            Logout
-
-          }
-
-        </span>
-
-      </cxp-menu-sidebar-item>
+      <cxp-logout-menu-item
+        [isLoggingOut]="isLoggingOut()"
+        (logoutRequested)="logout()"
+      />
 
     </div>
 

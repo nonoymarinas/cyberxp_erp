@@ -34,6 +34,9 @@ export * from './lib/authentication/state/authentication.state';
 // ========================================
 
 export * from './lib/authentication/services/authentication.service';
+export * from './lib/authentication/services/logout-action';
+export * from './lib/authentication/components/logout-menu-item';
+export * from './lib/authentication/components/header-user-icon/header-user-icon';
 
 // ========================================
 // Authentication Guards

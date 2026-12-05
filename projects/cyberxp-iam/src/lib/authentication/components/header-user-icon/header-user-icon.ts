@@ -11,7 +11,9 @@ import {
 
 import {
   AuthenticationState,
-} from 'cyberxp-iam';
+} from '../../state/authentication.state';
+
+import { CxpLogoutMenuItem } from '../logout-menu-item';
 
 // ========================================
 // CyberXP UI Components
@@ -19,7 +21,6 @@ import {
 
 import {
   CxpMenuSidebarItem,
-  CxpIconLogoutNav,
   CxpModalMenu,
   CxpButton,
   CxpIconUserCircle,
@@ -37,7 +38,7 @@ import {
 
   imports: [
     CxpMenuSidebarItem,
-    CxpIconLogoutNav,
+    CxpLogoutMenuItem,
     CxpModalMenu,
     CxpButton,
     CxpIconUserCircle,
@@ -63,6 +64,8 @@ export class HeaderUserIcon {
 
   readonly isLoggingOut =
     input(false);
+
+  readonly settingsRoute = input<string | null>('/app/settings');
 
   // ======================================
   // Outputs

@@ -9,6 +9,9 @@ import {
 // ========================================
 
 import {
+  CxpLogoutMenuItem,
+  HeaderUserIcon,
+  LogoutAction,
   PlatformAccessFacade,
 } from 'cyberxp-iam';
 
@@ -100,6 +103,8 @@ import {
 
     // Layout
     CxpLayoutMain,
+    HeaderUserIcon,
+    CxpLogoutMenuItem,
     CxpMenuSidebarItem,
 
     // Input Components
@@ -162,8 +167,18 @@ import {
 
   styleUrl: './main-layout.css',
 
+  providers: [LogoutAction],
+
 })
 export class MainLayout {
+  private readonly logoutAction = inject(LogoutAction);
+  readonly isLoggingOut = this.logoutAction.isLoggingOut;
+  readonly logoutError = this.logoutAction.logoutError;
+
+  logout(): void {
+    this.logoutAction.logout(() => { this.sidebarOpen = false; });
+  }
+
 
   // ======================================
   // Platform Access

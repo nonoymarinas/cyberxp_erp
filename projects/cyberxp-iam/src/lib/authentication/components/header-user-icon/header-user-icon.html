@@ -86,50 +86,17 @@
 
       <div class="user-profile__menu">
 
-        <!-- Settings -->
+        @if (settingsRoute(); as route) {
+          <cxp-menu-sidebar-item [route]="route">
+            <cxp-icon-settings-nav start size="xs" fill="outline" />
+            <span label>Settings</span>
+          </cxp-menu-sidebar-item>
+        }
 
-        <cxp-menu-sidebar-item
-          route="/app/settings"
-        >
-
-          <cxp-icon-settings-nav
-            start
-            size="xs"
-            fill="outline"
-          ></cxp-icon-settings-nav>
-
-          <span label>Settings</span>
-
-        </cxp-menu-sidebar-item>
-
-        <!-- Logout -->
-
-        <cxp-menu-sidebar-item
-          (clicked)="requestLogout()"
-          [disabled]="isLoggingOut()"
-        >
-
-          <cxp-icon-logout-nav
-            start
-            size="xs"
-            fill="outline"
-          ></cxp-icon-logout-nav>
-
-          <span label>
-
-            @if (isLoggingOut()) {
-
-              Signing out...
-
-            } @else {
-
-              Logout
-
-            }
-
-          </span>
-
-        </cxp-menu-sidebar-item>
+        <cxp-logout-menu-item
+          [isLoggingOut]="isLoggingOut()"
+          (logoutRequested)="requestLogout()"
+        />
 
       </div>
 
