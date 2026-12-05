@@ -53,3 +53,9 @@ The corrected ADM build and 23 tests passed. Dashboard tests cover zero, a posit
 ## Owner decision on offered paid plans
 
 Paid registrations submitted for a plan offered by the system follow automatic system approval when the applicable requirements are satisfied. Selecting that plan expresses intent and establishes the selected catalog offer. Verified payment, ownership, email, screening and other applicable requirements remain separate. The current deployment has no paid offer, no integrated trusted payment source and a nonzero-price hold in the transactional provisioner. Keep that hold until the accepted evidence source and integrated paid workflow are ready. Do not require a separate human approval merely because a plan is paid.
+
+## Recorded payments in staging
+
+Azure already has subscription.subscription_payments for payment records, subscription.subscription_invoices for invoices, and subscription.subscription_payment_allocations to reconcile them by subscription and currency. Read-only inspection found zero rows in each table. Payment records contain amount, currency, status, provider and external reference, plus a verification method, verifier and timestamp.
+
+Reuse these tables for the paid workflow. A payment must reference an existing subscription, while the current public provisioner creates the subscription only after approval and holds all nonzero prices. Paid activation therefore needs a reviewed sequence for linking verified payment to the registration before granting active status or entitlements. The presence of a payment table does not establish a verified payment or an integrated approval workflow.
