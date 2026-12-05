@@ -19,6 +19,8 @@ export interface SubscriberInformation {
 
   subscriberName: string;
 
+  subscriberEmail: string;
+
 }
 
 // ========================================
@@ -212,6 +214,8 @@ export interface SubscriberRegistrationRequest {
   subscriberTypeCode: string;
 
   subscriberName: string;
+
+  subscriberEmail: string;
 
   subscriberCode: string;
 

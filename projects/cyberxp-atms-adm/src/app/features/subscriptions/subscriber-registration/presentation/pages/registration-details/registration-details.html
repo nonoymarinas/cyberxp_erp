@@ -81,6 +81,9 @@
               <div><dt>Subscriber Type</dt><dd><cxp-display-value size="md" [value]="details?.subscriberTypeName" /></dd></div>
               <div><dt>Subscriber Name</dt><dd><cxp-display-value size="md" [value]="details?.subscriberName" /></dd></div>
               <div><dt>Subscriber Code</dt><dd><cxp-display-value size="md" [value]="details?.subscriberCode ?? (details?.registrationSource === 'PUBLIC_WEB' ? 'Pending assignment' : null)" /></dd></div>
+              @if (details?.officialEmailConflict) {
+                <div><dt>Official Subscriber Email</dt><dd>Conflict requires authorized ownership review.</dd></div>
+              }
               @if (details?.registrationSource; as source) {
                 <div><dt>Registration Source</dt><dd><cxp-display-value size="md" [value]="source === 'PUBLIC_WEB' ? 'Public Website' : 'Platform Administrator'" /></dd></div>
               }

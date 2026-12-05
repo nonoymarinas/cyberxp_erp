@@ -22,6 +22,7 @@ export interface SubscriberRegistrationDetails {
   entitlements: Record<string, string | null>;
   ownerFullName: string;
   ownerEmail: string;
+  officialEmailConflict?: boolean;
   ownerIsRepresentative: boolean;
   ownerAccountLinked?: boolean | null;
   reason: string | null;

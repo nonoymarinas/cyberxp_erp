@@ -23,6 +23,7 @@ function createInitialDraft(): SubscriberRegistrationDraft {
     subscriber: {
       subscriberTypeCode: '',
       subscriberName: '',
+      subscriberEmail: '',
     },
 
     representative: {
@@ -144,6 +145,8 @@ export class SubscriberRegistrationState {
     return (
       this.references()?.subscriberTypes.some((type) => type.code === value.subscriberTypeCode) ===
         true && this.validRequired(value.subscriberName, 200)
+        && this.validRequired(value.subscriberEmail, 255)
+        && /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(value.subscriberEmail.trim())
     );
   });
 
@@ -417,6 +420,7 @@ export class SubscriberRegistrationState {
       subscriberTypeCode: draft.subscriber.subscriberTypeCode,
 
       subscriberName: draft.subscriber.subscriberName.trim(),
+      subscriberEmail: draft.subscriber.subscriberEmail.trim(),
 
       subscriberCode: draft.review.subscriberCode.trim().toUpperCase(),
 

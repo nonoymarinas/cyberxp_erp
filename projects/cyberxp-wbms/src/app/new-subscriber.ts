@@ -176,7 +176,7 @@ export class NewSubscriber implements OnInit {
       const result = await this.api.submit(application, this.botToken(), this.requestKey);
       this.receipt.set(result.receipt);
       this.accepted.set(true);
-      this.feedback.set('If your application is eligible, a verification link will be sent to the Subscriber Email Address.');
+      this.feedback.set('If your application is eligible, check your subscriber email for a verification link. To continue an earlier application, use the link already sent to that address. Existing subscribers should sign in for additional subscriptions.');
     } catch (error) {
       this.feedback.set(error instanceof Error ? error.message : 'Unable to submit the registration.');
     } finally {

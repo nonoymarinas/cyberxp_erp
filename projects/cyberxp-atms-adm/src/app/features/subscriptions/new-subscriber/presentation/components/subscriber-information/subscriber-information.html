@@ -92,6 +92,18 @@
 
     </div>
 
+    <div class="field">
+      <cxp-label-field text="Official Subscriber Email" size="md" required />
+      <cxp-input-text
+        name="subscriberEmail"
+        type="email"
+        size="sm"
+        [required]="true"
+        [value]="state.subscriber().subscriberEmail"
+        (valueChange)="state.updateSubscriber({ subscriberEmail: $event })"
+      />
+    </div>
+
   </section>
 
 </section>
