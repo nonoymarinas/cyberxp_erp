@@ -25,6 +25,7 @@
       [readOnly]="readonly"
       [required]="isRequired"
       [attr.autocomplete]="'off'"
+      [attr.aria-label]="accessibleLabel || null"
       [attr.aria-expanded]="isOpen"
       [attr.aria-controls]="listboxId"
       [attr.aria-activedescendant]="activeOptionId"

@@ -90,6 +90,13 @@ describe('ADM sign out', () => {
     http.verify();
   });
 
+  it('gives the display theme control a native accessible name', () => {
+    const { fixture } = setup();
+    const root: HTMLElement = fixture.nativeElement;
+    const theme = root.querySelector('header cxp-input-select input[role="combobox"]');
+    expect(theme?.getAttribute('aria-label')).toBe('Display theme');
+  });
+
   it('retains the shared icon and label in every supported ADM theme', () => {
     const { fixture } = setup();
     const root: HTMLElement = fixture.nativeElement;

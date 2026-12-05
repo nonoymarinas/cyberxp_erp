@@ -75,6 +75,8 @@ export class CxpInputSelect implements ControlValueAccessor {
      Inputs
      ======================================================= */
 
+  @Input() accessibleLabel = '';
+
   @Input()
   set options(options: CxpSelectOption[] | null | undefined) {
     this._options = options ?? [];
