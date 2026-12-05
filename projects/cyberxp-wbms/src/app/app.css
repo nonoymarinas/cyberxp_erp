@@ -8,6 +8,7 @@ main:has(app-new-subscriber, app-subscription-terms) { padding: 0; }
 main:has(app-subscription-offerings) { display: flex; flex-direction: column; flex-shrink: 0; padding-block: 0; background: var(--grey-900); }
 .site-header, .site-footer { flex-shrink: 0; }
 .site-footer { background: var(--color-background-primary); border-block: 1px solid var(--color-border-primary); }
+:host:has(app-subscription-offerings) .site-footer { border-block: 0; }
 .footer-row { padding-block: var(--space-03); color: var(--color-text-secondary); }
 .shell { --shell-gutter: clamp(var(--space-05), 5vw, var(--space-12)); margin-inline: var(--shell-gutter); }
 .site-header { background: var(--color-background-primary); }
