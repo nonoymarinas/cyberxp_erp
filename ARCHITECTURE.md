@@ -60,3 +60,7 @@ PostgreSQL owns requirement evaluation, trusted evidence state, official email c
 The published Free policy accepts specified self-declared information for eligibility while retaining its recorded evidence state. Mailbox verification cannot independently prove identity or representative authority. An administrative override is a distinct audited decision. Reuse the deployed override authorization and preserve the separate communication hold until trusted mailbox evidence exists.
 
 See [the approval matrix](SUBSCRIPTION_APPROVAL_MATRIX.md) for the live policy, pilot evidence and policy gaps.
+
+## Provider-independent billing
+
+Use a common async C# payment provider abstraction with a Xendit Infrastructure adapter. Platform API coordinates hosted checkout, validates provider events and passes trusted evidence to PostgreSQL. PostgreSQL owns invoice and payment integrity, eligibility and transactional activation. Angular redirects to hosted checkout and reads authorized status. Gateway retains routing and security responsibilities. Reuse the existing billing ledger and invoice application model, preserving provider and merchant history on each financial transaction. Extend this boundary for recurring payments, renewals, refunds, disputes and reconciliation when approved.

@@ -68,3 +68,7 @@ Develop locally, build, test, commit, push, publish only the accepted Azure rele
 ## Subscription verification and approval continuation
 
 M04 owns centralized approval evaluation and transactional provisioning. M08 owns the existing ADM verification and approval views. Reconcile the recorded and reconstructed matrix before adding new approval rules. Complete authorized workflow and exact Linux acceptance before publication review. M09 requires a fresh, bounded public beta plan and the owner-approved activation settings.
+
+## Paid billing track
+
+Review the provider-independent database design and existing ledger before implementation. Then rehearse pending initial invoicing and payment evidence against an isolated database and a Xendit test merchant. Verify hosted checkout, concurrent charge protection, replay-safe webhooks and one-time activation before seeking any staging rollout approval. Visa, Mastercard, GCash, Maya and QR Ph are targets subject to merchant capability. Recurring billing, refunds, disputes and reconciliation follow approved Finance policy. Continue Free readiness independently. Do not gate the Free launch on Xendit or paid schema changes.

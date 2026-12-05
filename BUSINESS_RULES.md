@@ -29,3 +29,9 @@ See [the approval matrix](SUBSCRIPTION_APPROVAL_MATRIX.md). Unresolved ownership
 ## Owner decision on offered paid plans
 
 Paid registrations submitted for a plan offered by the system follow automatic system approval when the applicable requirements are satisfied. Selecting that plan expresses intent and establishes the selected catalog offer. Verified payment, ownership, email, screening and other applicable requirements remain separate. The current deployment has no paid offer, no integrated trusted payment source and a nonzero-price hold in the transactional provisioner. Keep that hold until the accepted evidence source and integrated paid workflow are ready. Do not require a separate human approval merely because a plan is paid.
+
+## Paid subscription payment policy
+
+Xendit is the initial provider within a provider-independent payment architecture. Initial Philippines checkout targets Visa, Mastercard, GCash, Maya and QR Ph, subject to enabled merchant channels. Payment details are entered in provider-hosted checkout. CyberXP stores no card numbers, CVV or plaintext provider credentials.
+
+The centralized eligibility engine consumes authenticated server-side payment evidence. An offered paid plan is automatically approved by the system only when payment is confirmed and other applicable requirements are met. Free subscriptions bypass all payment processing. Invoice, payment, registration and subscription each retain their own status and history. Idempotency must protect charge creation, webhook processing and subscription provisioning.
