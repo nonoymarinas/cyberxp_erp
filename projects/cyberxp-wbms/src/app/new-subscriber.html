@@ -17,7 +17,20 @@
         <cxp-icon-document-requirements prefix size="sm" aria-hidden="true" />Resend Verification Email
       </cxp-button>
     }
-  } @else {
+  } @else if (price(); as selected) {
+    <section class="selected-subscription" aria-labelledby="selected-subscription-title">
+      <h2 id="selected-subscription-title">Selected Subscription</h2>
+      <p><strong>{{ selected.planName }}</strong> · {{ cycle() === 'YEAR' ? 'Annually' : 'Monthly' }}
+        · {{ priceText() }} {{ cycle() === 'YEAR' ? 'annual payment' : 'per month' }}</p>
+      @if (capacities().length) {
+        <dl>
+          @for (capacity of capacities(); track capacity.label) {
+            <div><dt>{{ capacity.label }}</dt><dd>{{ capacity.value }}</dd></div>
+          }
+        </dl>
+      }
+      <a class="terms-link" routerLink="/subscribe" [queryParams]="{ cycle: cycle() }">Change Plan</a>
+    </section>
   <form #registration="ngForm" (ngSubmit)="submit(registration)">
     <fieldset>
       <legend><span><cxp-icon-new-subscriber size="sm" aria-hidden="true" />Subscriber Information</span></legend>
@@ -97,23 +110,6 @@
         <cxp-input-text wbmsFieldId="representativeMobileNumber" name="representativeMobileNumber" size="sm" [(ngModel)]="values.representativeMobileNumber" type="tel" />
       </div>
       }
-    </fieldset>
-    <fieldset>
-      <legend><span><cxp-icon-subscription-plans size="sm" aria-hidden="true" />Subscription Plan</span></legend>
-      <div class="field">
-        <cxp-label-field text="Subscription Plan" for="planCode" size="md" required />
-        <cxp-input-select wbmsFieldId="planCode" name="planCode" size="sm" [options]="planOptions()" placeholder="Select subscription plan" [disabled]="loading() || !planOptions().length"
-          [ngModel]="planCode()" (ngModelChange)="selectPlan($event)" [required]="true"/>
-      </div>
-      <div class="field">
-        <cxp-label-field text="Billing Cycle" for="billingCycle" size="md" required />
-        <cxp-input-select wbmsFieldId="billingCycle" name="billingCycle" size="sm" [options]="cycleOptions()" placeholder="Select billing cycle" [disabled]="loading() || !cycleOptions().length"
-          [ngModel]="interval()" (ngModelChange)="interval.set($event)" [required]="true"/>
-      </div>
-      <div class="field">
-        <cxp-label-field text="Subscription Price" size="md" />
-        <cxp-display-value size="sm" [value]="priceText()" />
-      </div>
     </fieldset>
     <fieldset>
       <legend><span><cxp-icon-my-account size="sm" aria-hidden="true" />Subscription Owner</span></legend>

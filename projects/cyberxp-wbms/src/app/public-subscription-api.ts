@@ -15,6 +15,9 @@ export interface PlanPrice {
   billingInterval: string;
   price: number;
   currencyCode: string;
+  description?: string | null;
+  capacities?: Record<string, { limit: number | null; unlimited: boolean }>;
+  includedApplications?: string[];
 }
 export interface SubscriptionOptions {
   submissionEnabled: boolean;

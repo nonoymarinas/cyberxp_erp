@@ -1,9 +1,10 @@
 import { Component, computed, inject, OnInit, signal } from '@angular/core';
 import { FormsModule, NgForm } from '@angular/forms';
-import { RouterLink } from '@angular/router';
+import { ActivatedRoute, Router, RouterLink } from '@angular/router';
+import { toSignal } from '@angular/core/rxjs-interop';
 import {
   CxpButton, CxpDisplayValue, CxpIconDocumentRequirements, CxpIconMyAccount,
-  CxpIconNewSubscriber, CxpIconSubscriptionPlans, CxpInputCheckbox, CxpInputSelect,
+  CxpIconNewSubscriber, CxpInputCheckbox, CxpInputSelect,
   CxpInputText, CxpLabelField,
 } from 'cyberxp-ui';
 import { PublicSubscriptionApi, SubscriberType, SubscriptionOptions } from './public-subscription-api';
@@ -11,12 +12,13 @@ import { PublicSubscriptionChallenge } from './public-subscription-challenge';
 import { WbmsFieldId } from './wbms-field-id';
 
 import { subscriberNameLabel } from './subscriber-name-label';
+import { billingCycle, formatPrice, offeringCapacities, selectedOffering } from './subscription-offering.model';
 
 @Component({
   selector: 'app-new-subscriber',
   imports: [
     FormsModule, CxpButton, CxpDisplayValue, CxpIconDocumentRequirements, CxpIconMyAccount,
-    CxpIconNewSubscriber, CxpIconSubscriptionPlans, CxpInputCheckbox, CxpInputSelect, CxpInputText,
+    CxpIconNewSubscriber, CxpInputCheckbox, CxpInputSelect, CxpInputText,
     CxpLabelField, PublicSubscriptionChallenge, WbmsFieldId, RouterLink,
   ],
   templateUrl: './new-subscriber.html',
@@ -24,32 +26,27 @@ import { subscriberNameLabel } from './subscriber-name-label';
 })
 export class NewSubscriber implements OnInit {
   private readonly api = inject(PublicSubscriptionApi);
+  private readonly router = inject(Router);
+  private readonly params = toSignal(inject(ActivatedRoute).queryParamMap, { requireSync: true });
   private requestKey = '';
   private submittedPayload = '';
   readonly types = signal<SubscriberType[]>([]);
   readonly options = signal<SubscriptionOptions | null>(null);
   readonly subscriberTypeId = signal<number | null>(null);
-  readonly planCode = signal<string | null>(null);
-  readonly interval = signal<string | null>(null);
   readonly typeOptions = computed(() => this.types().map(({ id, name }) => ({ value: id, label: name })));
   readonly nameLabel = computed(() => {
     const code = this.types().find(type => type.id === this.subscriberTypeId())?.code;
     return subscriberNameLabel(code);
   });
-  readonly planOptions = computed(() => [...new Map((this.options()?.catalog.plans ?? [])
-    .map(plan => [plan.planCode, plan.planName])).entries()]
-    .map(([value, label]) => ({ value, label })));
-  readonly cycleOptions = computed(() => (this.options()?.catalog.plans ?? [])
-    .filter(plan => plan.planCode === this.planCode())
-    .map(plan => plan.billingInterval)
-    .filter((cycle, index, all) => all.indexOf(cycle) === index)
-    .map(value => ({ value, label: value === 'MONTH' ? 'Monthly' : value === 'YEAR' ? 'Yearly' : value })));
-  readonly price = computed(() => (this.options()?.catalog.plans ?? []).find(
-    plan => plan.planCode === this.planCode() && plan.billingInterval === this.interval(),
-  ));
+  readonly price = computed(() => selectedOffering(this.options()?.catalog.plans ?? [], this.params().get('price')));
+  readonly cycle = computed(() => billingCycle(this.price()?.billingInterval ?? this.params().get('cycle')));
   readonly priceText = computed(() => {
     const price = this.price();
-    return price ? new Intl.NumberFormat(undefined, { style: 'currency', currency: price.currencyCode }).format(price.price) : '';
+    return price ? formatPrice(price.price, price.currencyCode) : '';
+  });
+  readonly capacities = computed(() => {
+    const price = this.price();
+    return price ? offeringCapacities(price) : [];
   });
   readonly suffixOptions = computed(() => (this.options()?.catalog.suffixes ?? []).map(({ id, name }) => ({ value: id, label: name })));
   readonly genderOptions = computed(() => (this.options()?.catalog.genders ?? []).map(({ id, name }) => ({ value: id, label: name })));
@@ -73,6 +70,10 @@ export class NewSubscriber implements OnInit {
   };
 
   ngOnInit(): void {
+    if (!this.params().get('price')) {
+      this.redirectToOfferings();
+      return;
+    }
     void this.loadOptions();
   }
 
@@ -83,25 +84,17 @@ export class NewSubscriber implements OnInit {
     if (types.status === 'fulfilled') this.types.set(types.value);
     if (options.status === 'fulfilled') {
       this.options.set(options.value);
-      const plans = options.value.catalog.plans;
-      if (!this.price()) {
-        const freePrices = plans.filter(plan => plan.planCode === 'subscription-cyberxp-free');
-        const defaultPrice = freePrices.find(plan => plan.billingInterval === 'MONTH')
-          ?? freePrices[0] ?? plans[0];
-        this.planCode.set(defaultPrice?.planCode ?? null);
-        this.interval.set(defaultPrice?.billingInterval ?? null);
-      }
+      if (!this.price()) this.redirectToOfferings();
     }
     this.lookupError.set(types.status === 'rejected' || options.status === 'rejected');
     this.loading.set(false);
   }
 
-  selectPlan(code: string | null): void {
-    this.planCode.set(code);
-    const cycles = this.cycleOptions();
-    if (!cycles.some(cycle => cycle.value === this.interval())) {
-      this.interval.set(cycles.find(cycle => cycle.value === 'MONTH')?.value ?? cycles[0]?.value ?? null);
-    }
+  private redirectToOfferings(): void {
+    void this.router.navigate(['/subscribe'], {
+      queryParams: { cycle: this.cycle(), selection: this.params().get('price') ? 'unavailable' : null },
+      replaceUrl: true,
+    });
   }
 
   canSubmit(form: NgForm): boolean {

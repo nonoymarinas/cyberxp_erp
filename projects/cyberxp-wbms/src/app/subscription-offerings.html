@@ -1,0 +1,62 @@
+﻿<section class="offerings" aria-labelledby="offerings-title">
+  <header>
+    <h1 id="offerings-title">Choose your subscription plan</h1>
+    <p>Four integrated applications. One subscription.</p>
+    <p>HRMS · Timesheet / Attendance · Payroll · Employee App</p>
+  </header>
+
+  <fieldset class="billing-cycle">
+    <legend>Billing cycle</legend>
+    <label><input type="radio" name="offering-cycle" [checked]="cycle() === 'MONTH'"
+      (change)="selectCycle('MONTH')" /> Monthly</label>
+    <label><input type="radio" name="offering-cycle" [checked]="cycle() === 'YEAR'"
+      (change)="selectCycle('YEAR')" /> Annually</label>
+  </fieldset>
+
+  @if (expiredSelection()) {
+    <p role="status">The selected offering is unavailable. Choose a current plan below.</p>
+  }
+  @if (loading()) {
+    <p role="status">Loading subscription offerings…</p>
+  } @else if (failed()) {
+    <p role="alert">Subscription offerings are temporarily unavailable.</p>
+    <button class="select-plan" type="button" (click)="load()">Try again</button>
+  } @else {
+    <div class="offerings-grid">
+      @for (card of cards(); track card.price.planPriceId) {
+        <a class="offering-card" routerLink="/subscribe/register" [queryParams]="{ price: card.price.planPriceId, cycle: cycle() }"
+          [attr.aria-labelledby]="'offer-name-' + card.price.planPriceId + ' offer-action-' + card.price.planPriceId"
+          [attr.aria-describedby]="'offer-price-' + card.price.planPriceId">
+          <h2 [id]="'offer-name-' + card.price.planPriceId">{{ card.price.planName }}</h2>
+          @if (card.price.description) { <p>{{ card.price.description }}</p> }
+          <p class="offering-price" [id]="'offer-price-' + card.price.planPriceId">
+            <strong>{{ money(card.price.price, card.price.currencyCode) }}</strong>
+            {{ cycle() === 'YEAR' ? 'annual payment' : 'per month' }}
+          </p>
+          @if (cycle() === 'YEAR') {
+            <p>{{ money(card.price.price / 12, card.price.currencyCode) }} effective per month</p>
+            @if (card.savings !== null && card.savings > 0) {
+              <p>Save {{ money(card.savings, card.price.currencyCode) }} per year compared with monthly billing.</p>
+            }
+          }
+          @if (card.price.includedApplications?.length) {
+            <h3>Included applications</h3>
+            <ul>
+              @for (application of card.price.includedApplications; track application) { <li>{{ application }}</li> }
+            </ul>
+          }
+          @if (card.capacities.length) {
+            <dl>
+              @for (capacity of card.capacities; track capacity.label) {
+                <div><dt>{{ capacity.label }}</dt><dd>{{ capacity.value }}</dd></div>
+              }
+            </dl>
+          }
+          <span class="select-plan" [id]="'offer-action-' + card.price.planPriceId">Select Plan</span>
+        </a>
+      } @empty {
+        <p role="status">No plans are available for this billing cycle.</p>
+      }
+    </div>
+  }
+</section>
