@@ -16,7 +16,7 @@
 .offerings h1, .offerings h2, .offerings p { margin: 0; }
 .offerings-heading, .annual-savings, .currency-note, .catalog-status { text-align: center; }
 .offerings-heading h1 {
-  font-size: var(--font-size-3xl);
+  font-size: clamp(2rem, 4vw, 2.75rem);
   font-weight: var(--font-weight-normal);
   margin-block-end: var(--space-02);
 }
