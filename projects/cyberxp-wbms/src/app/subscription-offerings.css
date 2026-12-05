@@ -35,8 +35,15 @@
 }
 .suite li { display: grid; justify-items: center; gap: var(--space-02); text-align: center; font-size: var(--font-size-sm); }
 .suite cxp-icon-suite-application { color: var(--color-icon-primary); }
-.billing-cycle { display: flex; justify-content: center; gap: var(--space-02); }
+.billing-cycle {
+  display: flex;
+  justify-content: center;
+  gap: var(--space-05);
+  padding-block: var(--space-03);
+}
 .billing-cycle cxp-button {
+  flex: 0 1 120px;
+  min-inline-size: 0;
   --color-button-secondary-background: var(--color-surface-primary);
   --color-button-secondary-border: var(--color-border-primary);
 }

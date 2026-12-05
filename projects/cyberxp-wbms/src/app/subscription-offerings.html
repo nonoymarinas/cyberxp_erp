@@ -11,9 +11,9 @@
   </ul>
 
   <div class="billing-cycle" role="group" aria-label="Billing cycle">
-    <cxp-button variant="secondary" size="sm" [ariaPressed]="cycle() === 'MONTH'"
+    <cxp-button variant="secondary" size="lg" [fullWidth]="true" [ariaPressed]="cycle() === 'MONTH'"
       (clicked)="selectCycle('MONTH')">Monthly</cxp-button>
-    <cxp-button variant="secondary" size="sm" [ariaPressed]="cycle() === 'YEAR'"
+    <cxp-button variant="secondary" size="lg" [fullWidth]="true" [ariaPressed]="cycle() === 'YEAR'"
       (clicked)="selectCycle('YEAR')">Annually</cxp-button>
   </div>
 
