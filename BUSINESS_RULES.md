@@ -39,3 +39,7 @@ The centralized eligibility engine consumes authenticated server-side payment ev
 ## WBMS Free duration and offering policy
 
 The confirmed Free offer is for three calendar months, at PHP 0, with no payment information. Paid billing cycle changes do not change the Free duration. Preserve all existing subscriptions and hosted pilot registrations. The authoritative staging catalog still offers legacy one-month and one-year Free records. A future controlled transition must align public lookup, registration validation and the versioned price before presenting a live three-month offer. Standard monthly PHP 1,699 and the four-app product suite are confirmed. All other commercial prices, capacity limits and per-plan inclusion require approval. Proposed no renewal or auto-conversion, single Free subscription identity enforcement, expiry reminders, access, retention and upgrade policies require owner approval before launch. Storage and employee-capacity enforcement are separate module work.
+
+## Database-managed offerings and Free terms
+
+WBMS renders published catalog plan names, descriptions, display order, prices, capacities and duration. The Free term uses the selected price interval and count, independently of the paid billing toggle. Configure a different duration by listing a new effective-dated price and retiring the old listing. Preserve the historical price alongside existing registrations and subscription periods. Paid catalogue entries require an approved listing and remain non-selectable while paid registration is disabled.

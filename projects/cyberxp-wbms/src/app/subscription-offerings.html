@@ -1,4 +1,4 @@
-﻿<section class="offerings" aria-labelledby="offerings-title">
+<section class="offerings" aria-labelledby="offerings-title">
   <header class="offerings-heading">
     <h1 id="offerings-title">Subscription Plans</h1>
     <p>One subscription. Four integrated applications.</p>
@@ -63,7 +63,7 @@
   </div>
   <div class="plan-billing" [id]="'offer-price-' + card.price.planPriceId">
     <p class="offering-price">{{ money(card.price.price, card.price.currencyCode) }}</p>
-    <p>{{ card.trial ? 'For 3 months' : card.price.billingInterval === 'YEAR' ? 'Per year' : 'Per month' }}</p>
+    <p>{{ term(card.price) }}</p>
     @if (card.trial) {
       <p class="dim">No payment required</p>
     } @else if (card.price.billingInterval === 'YEAR') {

@@ -13,7 +13,7 @@ import { WbmsFieldId } from './wbms-field-id';
 
 import { SubscriptionRegistrationDraft } from './subscription-registration-draft';
 import { subscriberNameLabel } from './subscriber-name-label';
-import { billingCycle, formatPrice, isTrial, offeringCapacities, offeringReference, selectedOffering } from './subscription-offering.model';
+import { billingCycle, formatPrice, intervalLabel, offeringCapacities, offeringReference, selectedOffering } from './subscription-offering.model';
 
 @Component({
   selector: 'app-new-subscriber',
@@ -45,7 +45,7 @@ export class NewSubscriber implements OnInit {
   readonly intervalLabel = computed(() => {
     const price = this.price();
     if (!price) return '';
-    return isTrial(price) ? 'For 3 months' : price.billingInterval === 'YEAR' ? 'Per year' : 'Per month';
+    return intervalLabel(price);
   });
   readonly priceText = computed(() => {
     const price = this.price();

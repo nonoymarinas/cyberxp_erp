@@ -1,4 +1,4 @@
-﻿import { PlanPrice } from './public-subscription-api';
+import { PlanPrice } from './public-subscription-api';
 
 export type BillingCycle = 'MONTH' | 'YEAR';
 
@@ -8,12 +8,6 @@ export const suiteApplications = [
   { kind: 'payroll', label: 'Payroll', code: 'PAYROLL' },
   { kind: 'employee', label: 'Employee App', code: 'EMPLOYEE_APP' },
 ] as const;
-
-const publicPlanCodes = [
-  'subscription-cyberxp-free',
-  'subscription-cyberxp-standard',
-  'subscription-cyberxp-professional',
-];
 
 const capacityFields = [
   ['subscription.employees.max', 'Employees', 'Employee'],
@@ -27,17 +21,28 @@ export function billingCycle(value: string | null): BillingCycle {
 }
 
 export function isTrial(price: PlanPrice): boolean {
-  return price.price === 0 && price.billingInterval === 'MONTH' && price.billingIntervalCount === 3;
+  return price.price === 0 && (price.freeTerm ?? ((price.billingIntervalCount ?? 1) > 1));
+}
+
+export function intervalLabel(price: PlanPrice): string {
+  const unit = { DAY: 'day', MONTH: 'month', YEAR: 'year' }[price.billingInterval];
+  if (!unit) return '';
+  const count = price.billingIntervalCount ?? 1;
+  if (isTrial(price) || count !== 1) return 'For ' + count + ' ' + unit + (count === 1 ? '' : 's');
+  return 'Per ' + unit;
 }
 
 export function offeringPrices(plans: PlanPrice[], cycle: BillingCycle): PlanPrice[] {
-  return publicPlanCodes.flatMap((code, index) => {
-    const candidates = plans.filter(price => price.planCode === code && price.publicAvailable !== false);
-    const trials = index === 0 ? candidates.filter(isTrial) : [];
+  const publicPrices = plans.filter(price => price.publicAvailable !== false);
+  return [...new Set(publicPrices.map(price => price.planCode))].flatMap(code => {
+    const candidates = publicPrices.filter(price => price.planCode === code);
+    const trials = candidates.filter(isTrial);
+    const free = candidates.every(price => price.price === 0);
     const prices = trials.length ? trials : candidates.filter(price =>
-      price.billingInterval === (index === 0 ? 'MONTH' : cycle) && (price.billingIntervalCount ?? 1) === 1);
+      price.billingInterval === (free ? 'MONTH' : cycle) && (price.billingIntervalCount ?? 1) === 1);
     return prices.length === 1 ? prices : [];
-  });
+  }).sort((left, right) => (left.displayOrder ?? Number.MAX_SAFE_INTEGER)
+    - (right.displayOrder ?? Number.MAX_SAFE_INTEGER));
 }
 
 export function canRegister(price: PlanPrice): boolean {

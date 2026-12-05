@@ -24,9 +24,9 @@ describe('WBMS subscription offering routing', () => {
       submissionEnabled: false, botSiteKey: null,
       catalog: {
         plans: [
-          free, { ...free, planPriceId: 2, billingInterval: 'YEAR' },
+          free, { ...free, planPriceId: 2, billingInterval: 'YEAR', billingIntervalCount: 1 },
           standard, { ...standard, planPriceId: 4, billingInterval: 'YEAR', price: 16990 },
-          { ...standard, planPriceId: 5, planCode: 'subscription-cyberxp-ultimate', planName: 'Ultimate' },
+          { ...standard, planPriceId: 5, planCode: 'subscription-cyberxp-ultimate', planName: 'Ultimate', publicAvailable: false },
         ],
         suffixes: [], genders: [], termsVersion: 1,
       },
@@ -76,6 +76,23 @@ describe('WBMS subscription offering routing', () => {
     expect(view.routeNativeElement!.querySelector('[name="planCode"]')).toBeNull();
     expect(options).toHaveBeenCalledTimes(2);
     expect(submit).not.toHaveBeenCalled();
+  });
+
+  it('uses catalog plan names, display order and configured Free duration', async () => {
+    options.mockResolvedValueOnce({
+      submissionEnabled: false, botSiteKey: null,
+      catalog: { plans: [
+        { ...free, planCode: 'catalog-configured-trial', planName: 'Starter Trial',
+          displayOrder: 5, freeTerm: true, billingIntervalCount: 6 },
+        { ...standard, planCode: 'catalog-configured-plan', planName: 'Team', displayOrder: 10 },
+      ], genders: [], suffixes: [], termsVersion: 1 },
+    });
+    const view = await RouterTestingHarness.create('/subscribe');
+    const rendered = view.routeNativeElement!;
+    expect([...rendered.querySelectorAll('.offering-card h2')].map(item => item.textContent))
+      .toEqual(['Starter Trial', 'Team']);
+    expect(rendered.textContent).toContain('For 6 months');
+    expect(rendered.textContent).not.toContain('For 3 months');
   });
 
   it.each(['/subscribe/register', '/subscribe/register?price=999&cycle=YEAR', '/subscribe/register?price=5'])(

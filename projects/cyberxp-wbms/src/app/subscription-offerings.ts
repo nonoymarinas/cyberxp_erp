@@ -1,11 +1,11 @@
-﻿import { NgTemplateOutlet } from '@angular/common';
+import { NgTemplateOutlet } from '@angular/common';
 import { Component, computed, inject, signal } from '@angular/core';
 import { ActivatedRoute, Router, RouterLink } from '@angular/router';
 import { toSignal } from '@angular/core/rxjs-interop';
 import { CxpButton, CxpIconSuiteApplication } from 'cyberxp-ui';
 import { PublicSubscriptionApi, PlanPrice } from './public-subscription-api';
 import {
-  annualSavings, BillingCycle, billingCycle, canRegister, formatPrice, isTrial,
+  annualSavings, BillingCycle, billingCycle, canRegister, formatPrice, intervalLabel, isTrial,
   offeringCapacities, offeringPrices, offeringReference, suiteApplications,
 } from './subscription-offering.model';
 
@@ -51,6 +51,7 @@ export class SubscriptionOfferings {
   });
 
   readonly money = formatPrice;
+  readonly term = intervalLabel;
   readonly reference = offeringReference;
   readonly percent = (value: number) => new Intl.NumberFormat('en-PH', {
     style: 'percent', maximumFractionDigits: 2,
