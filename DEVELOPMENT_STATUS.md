@@ -817,3 +817,9 @@ Report: `DevelopmentReports/20261201_1206_ATMS_ADM_Registration_Details_Navigati
 ## Centralized subscription verification checkpoint
 
 Read-only Azure inspection confirmed one active subscription, one configured Free plan (monthly and yearly), one public automatic approval, and two verification evidence events for the individual pilot. Candidate changes add the authoritative Active subscriptions count to the existing summary and project recorded approval into ADM History. Azure records and feature settings were left untouched. Full manual approval, organization/payment policies, source-specific policy versioning and public activation remain open.
+
+## Billing refinement and Free acceptance checkpoint
+
+The proposed preliminary billing context holds a paid registration's offer and verified capture before final provisioning. It leaves the official email claim on the registration and defers the permanent subscriber code, subscriber link and access grants until approval. Existing ledger invoice, payment and allocation links remain intact. Owner review is required for receipt/refund timing, activation period rules and automated audit attribution. This proposal does not gate Free acceptance.
+
+Free decisions distinguish self-declared eligibility from independently verified evidence and outstanding review. Never backfill historical evidence. The existing review candidate's two ZIPs and four SQL migration hashes still match the manifest. Full exact-package runtime/administrator acceptance remains open. Standard registration approval authority and organization ownership evidence require an explicit policy decision. Existing override and approval-with-exceptions permissions are super-admin only.
