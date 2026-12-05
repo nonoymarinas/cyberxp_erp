@@ -14,8 +14,7 @@
   font-weight: var(--font-weight-normal);
 }
 .offerings h1, .offerings h2, .offerings p { margin: 0; }
-.offerings-heading, .annual-savings, .catalog-status { text-align: center; }
-.currency-note { text-align: end; }
+.offerings-heading, .annual-savings, .currency-note, .catalog-status { text-align: center; }
 .offerings-heading h1 {
   font-size: clamp(2rem, 4vw, 2.75rem);
   font-weight: var(--font-weight-normal);
