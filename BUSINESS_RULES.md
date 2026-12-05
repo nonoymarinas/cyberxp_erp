@@ -1,3 +1,26 @@
+# Approved business rules
+
+## Subscription lifecycle
+
+- Public and administrative registrations share `core.subscriber_registrations`. Public source is `PUBLIC_WEB` with no fabricated creator. Administrative source requires its existing session and permissions. Keep `CXP-SUB-REG-YYYY-NNNNNN` references.
+- Store subscriber and representative contacts separately. Initial verification goes to the Subscriber Email Address. A different representative address remains independently unverified.
+- Validate database reference data, prices, duplicate entity identity and ownership conflicts. Shared representative information alone does not block registration. Exact active blocklist matches block automatic approval, name-only matches go to review, and unavailable screening does not count as clearance.
+- Use database plan policy for automatic versus manual approval. Eligible free-price plans may apply approved self-declarations and zero-price payment exceptions, while preserving the distinction between declared and independently verified facts. Pending manual applications may activate accounts.
+- The approved provisioning target is an idempotent SYSTEM operation after approval. It issues the permanent code and creates required subscriber, organization, subscription, period and entitlement relations. Use `subscriber.subscription-owner` for the eight approved scoped capabilities and preserve legacy roles. Billing management is limited to contacts and preferences. Keep higher-scope roles and unauthorized delegation out of self-service.
+
+## IAM and recovery
+
+- Verify email through an explicit action. New private password setup uses a separate expiring single-use grant. Existing-account association requires authentication and ownership checks. Normal activation uses existing IAM sessions. Pending dashboard access does not grant business entitlements.
+- Ordinary subscriber activation uses 8–128 characters. Preserve the existing 15–128 administrator required-change policy. Recovery asks the server for the account policy. Use the existing password hasher and keep plaintext out of storage.
+- MFA depends on effective roles and enrollment, independent of price or plan. Ordinary users, employees and Subscription Owners may opt in. Administrative roles require MFA. The strongest active role requirement wins and enrolled MFA applies at sign-in. Use QR enrollment for setup and a separate TOTP prompt for normal sign-in.
+- Recovery responses are generic. Reset proof lasts 30 minutes, with a 60-second resend cooldown. Preserve MFA, revoke prior sessions and notify the verified mailbox on successful password change. Return to sign-in. Protected recovery requires verification of the existing factor or a separately authorized recovery process. Until complete, the implementation denies protected reset attempts.
+
+See [DEVELOPMENT_STATUS.md](DEVELOPMENT_STATUS.md) for implementation gaps. Policy approval is distinct from delivery.
+
+
+## Hybrid authentication
+
+Normalized usernames and verified email addresses are both valid sign-in identifiers. Email is optional for regular users. Administrator access requires verified email and MFA. The shared login form remains the app entry point. M05 owns the versioned API and IAM lookup changes required to bring the current email-only implementation into conformance.
 
 ## Subscription verification decisions
 
