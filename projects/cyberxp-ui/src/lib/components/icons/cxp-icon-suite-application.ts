@@ -1,4 +1,4 @@
-﻿import { ChangeDetectionStrategy, Component, input } from '@angular/core';
+import { ChangeDetectionStrategy, Component, input } from '@angular/core';
 
 export type ProductIconKind = 'hrms' | 'attendance' | 'payroll' | 'employee';
 
@@ -7,7 +7,7 @@ export type ProductIconKind = 'hrms' | 'attendance' | 'payroll' | 'employee';
   standalone: true,
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
-    <svg viewBox="0 0 80 80" width="64" height="64" fill="none" stroke="currentColor"
+    <svg viewBox="0 0 80 80" [attr.width]="size()" [attr.height]="size()" fill="none" stroke="currentColor"
       stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
       @switch (kind()) {
         @case ('hrms') {
@@ -39,4 +39,5 @@ export type ProductIconKind = 'hrms' | 'attendance' | 'payroll' | 'employee';
 })
 export class CxpIconSuiteApplication {
   readonly kind = input.required<ProductIconKind>();
+  readonly size = input(64);
 }

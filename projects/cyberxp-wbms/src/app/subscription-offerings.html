@@ -6,7 +6,7 @@
 
   <ul class="suite" aria-label="CyberXP applications">
     @for (application of applications; track application.kind) {
-      <li><cxp-icon-suite-application [kind]="application.kind" /><span>{{ application.label }}</span></li>
+      <li><cxp-icon-suite-application [kind]="application.kind" [size]="80" /><span>{{ application.label }}</span></li>
     }
   </ul>
 
