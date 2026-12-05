@@ -41,8 +41,9 @@ const REGISTRATION_FILTERS:
   readonly RegistrationFilter[] = [
 
     'ALL',
-    'COMPLETED',
     'PENDING',
+    'COMPLIED',
+    'APPROVED',
     'EXPIRED',
     'CANCELLED',
 

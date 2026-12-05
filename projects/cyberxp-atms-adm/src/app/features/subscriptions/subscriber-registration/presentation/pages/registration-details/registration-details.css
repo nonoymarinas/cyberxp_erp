@@ -1,558 +1,281 @@
-/* ========================================
-   Host
-   ======================================== */
-
 :host {
   display: block;
-
-  width: 100%;
   min-width: 0;
-
   color: var(--color-app-text);
+  --record-surface: color-mix(in srgb, var(--color-background-primary) 78%, var(--color-background-tertiary));
+}
+:host-context(.theme-light) {
+  --record-surface: color-mix(in srgb, var(--color-background-secondary) 90%, var(--color-text-primary));
 }
 
-/* ========================================
-   Page
-   ======================================== */
-
-.page {
-  display: flex;
-  flex-direction: column;
-
-  gap: 0.75rem;
-
-  padding: 1rem;
-
-  width: 100%;
+.page, .record-panel, .record-section {
+  display: grid;
+  gap: 12px;
   min-width: 0;
-
-  box-sizing: border-box;
 }
 
-/* ========================================
-   Page Heading
-   ======================================== */
+.page, .record-panel { padding: var(--space-05); }
+.page {
+  gap: var(--space-04);
+  background: var(--color-app-background);
+}
 
-.page-heading {
+.page-heading, .record-section h2, .inline-label {
   display: flex;
   align-items: center;
+  gap: 6px;
+}
 
-  gap: var(--space-02);
+.page-heading {
+  gap: var(--space-03);
+}
+.heading-icon { zoom: calc(24 / 22); }
 
-  width: 100%;
+.page-heading h1, .record-section h2, dl, dd, .message { margin: 0; }
 
-  padding-bottom: var(--space-03);
-
-  border-bottom: 1px solid
-    var(--color-default-border);
-
+.page-heading h1, .record-section h2 {
   color: var(--color-text-primary);
+  font-weight: 400;
 }
 
-.page-heading h1 {
-  margin: 0;
+.page-heading h1 { font-size: var(--font-size-xl); }
+.record-section h2 { font-size: var(--font-size-md); }
 
-  font-size: var(--font-size-xl);
-  font-weight: 500;
-}
-
-/* ========================================
-   Registration Header
-   ======================================== */
+.section-icon { color: var(--color-accent-icon); }
+cxp-icon-user-circle.section-icon { --color-icon-primary: var(--color-accent-icon); }
+.success-icon { color: var(--color-badge-text-success); }
+.warning-icon { color: var(--color-badge-border-warning); }
+.error-icon { color: var(--color-badge-text-danger); }
+.muted-icon { color: var(--color-muted-icon); }
+.section-icon, .success-icon, .warning-icon, .error-icon, .muted-icon { flex: none; }
 
 .registration-header {
   display: flex;
-  align-items: center;
   flex-wrap: wrap;
-
-  gap: 0.75rem 2rem;
-
-  padding: 0.5rem 0;
+  align-items: start;
+  justify-content: space-between;
+  gap: var(--space-05);
+  padding: var(--space-05);
+  background: var(--color-background-secondary);
 }
-
-.registration-reference {
-  font-size: var(--font-size-lg);
-  font-weight: 400;
-
-  font-variant-numeric: tabular-nums;
-
-  color: var(--color-text-primary);
-}
-
-/* ========================================
-   Registration Workspace
-   ======================================== */
-
-.registration-workspace {
-  display: flex;
-  flex-direction: column;
-
-  gap: 0;
-
-  width: 100%;
+.representative {
+  display: grid;
+  grid-template-columns: 100px minmax(0, 1fr);
+  gap: var(--space-04);
+  flex: 1 1 270px;
   min-width: 0;
-
-  container-type: inline-size;
+}
+.representative-photo {
+  position: relative;
+  border-radius: var(--border-radius-section);
+  background: var(--color-button-secondary-background);
+  color: var(--color-muted-icon);
+}
+.representative-photo cxp-icon-user-circle {
+  position: absolute;
+  inset: 50% auto auto 50%;
+  transform: translate(-50%, -50%);
+  --color-icon-primary: var(--color-muted-icon);
+}
+.representative-info {
+  display: grid;
+  gap: 6px;
+  min-width: 0;
+  font-size: var(--font-size-sm);
+  color: var(--color-text-secondary);
+}
+.representative-name { --font-weight-light: var(--font-weight-normal); }
+.registration-metadata {
+  display: grid;
+  gap: var(--space-03);
+  flex: 0 1 auto;
+  max-width: 100%;
+}
+.registration-metadata > div {
+  display: grid;
+  grid-template-columns: 100px minmax(0, 1fr);
+  gap: var(--space-04);
+  align-items: start;
+}
+.registration-metadata dt {
+  color: var(--color-text-secondary);
+  font-size: var(--font-size-sm);
 }
 
-/* ========================================
-   Tabs
-   ======================================== */
+.field-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px 24px;
+}
 
-.tabs {
+.field-grid > div { display: grid; gap: 4px; min-width: 0; align-content: start; }
+.field-grid dt { color: var(--color-text-secondary); font-size: var(--font-size-caption); }
+.registration-workspace {
+  min-width: 0;
+  border: 1px solid color-mix(in srgb, var(--color-default-border) 40%, transparent);
+}
+
+.tabs, .page-actions, .history-toolbar {
   display: flex;
   align-items: center;
   flex-wrap: wrap;
-
-  gap: 4px;
-
-  margin: 0;
-  padding: 0;
+  justify-content: flex-start;
+  gap: 8px;
 }
 
-.tab {
-  display: inline-flex;
+.tabs { gap: 4px; }
+.registration-toolbar {
+  display: flex;
   align-items: center;
-  justify-content: center;
-
-  height: 36px;
-
-  padding: 0 16px;
-
-  border: none;
-
-  border-radius: var(--border-radius-panel);
-
-  background: transparent;
-
-  color: var(--color-text-secondary);
-
-  font-family: inherit;
-  font-size: var(--font-size-sm);
-  font-weight: 400;
-
-  white-space: nowrap;
-
-  cursor: pointer;
-
-  box-sizing: border-box;
+  flex-wrap: wrap;
+  gap: var(--space-03);
 }
-
-.tab:hover {
-  background: color-mix(
-    in srgb,
-    var(--color-text-primary) 6%,
-    transparent
-  );
-
-  color: var(--color-text-primary);
+.registration-toolbar-actions { margin-inline-start: auto; }
+.tab {
+  --cxp-button-gap: 6px;
+  --cxp-button-padding-inline: var(--space-05);
+  --color-button-ghost-border: transparent;
+  --color-button-ghost-text: var(--color-text-primary);
 }
-
-.tab--selected,
-.tab--selected:hover {
-  background: color-mix(
-    in srgb,
-    var(--color-text-primary) 10%,
-    transparent
-  );
-
-  color: var(--color-text-primary);
+.tab-icon, .standard-icon { zoom: calc(16 / 14); }
+.tab--selected {
+  --color-button-ghost-background: var(--record-surface);
+  --color-button-ghost-hover-background: var(--record-surface);
 }
-
-.tab:focus-visible {
-  outline: 1px solid
-    var(--color-accent-border);
-
-  outline-offset: -2px;
+.registration-actions {
+  justify-content: space-between;
+  padding: 0 var(--space-05) var(--space-05);
+  background: var(--record-surface);
 }
-
-.tab:disabled {
-  opacity: 0.5;
-
-  cursor: default;
-}
-
-/* ========================================
-   Unified Record Panel
-   ======================================== */
+.verification-actions { margin-inline-start: auto; }
+.standard-action { --cxp-button-width: 100px; --cxp-button-gap: 6px; }
+.cancel-action { --color-button-secondary-text: var(--color-badge-text-danger); }
+.approve-action { --color-button-secondary-text: var(--color-badge-text-success); }
 
 .record-panel {
-  display: block;
-
-  width: 100%;
-  min-width: 0;
-
-  margin: 0;
-  padding: 0;
-
-  border: 1px solid
-    var(--color-default-border);
-
   border-radius: var(--border-radius-panel);
-
-  background: transparent;
-
-  box-sizing: border-box;
-}
-
-/* ========================================
-   Tab Content
-   ======================================== */
-
-.overview,
-.verification,
-.history {
-  display: flex;
-  flex-direction: column;
-
+  background: var(--record-surface);
   gap: 0;
-
-  width: 100%;
-  min-width: 0;
 }
-
-/* ========================================
-   Record Section
-   ======================================== */
-
 .record-section {
-  display: flex;
-  flex-direction: column;
-
-  gap: 12px;
-
-  padding: 16px;
-
-  min-width: 0;
-
-  box-sizing: border-box;
+  padding: var(--space-05);
+  gap: var(--space-04);
 }
-
-.record-section + .record-section,
-.record-section + .table-section,
-.table-section + .record-section {
-  border-top: 1px solid
-    var(
-      --color-table-cell-border,
-      var(--color-default-border)
-    );
+.record-section + .record-section {
+  border-top: 1px solid color-mix(in srgb, var(--color-default-border) 45%, transparent);
 }
+.record-section h2 { gap: var(--space-03); }
 
-/* ========================================
-   Section Heading
-   ======================================== */
-
-.record-section h2,
-.table-section h2 {
-  margin: 0;
-
-  font-size: var(--font-size-md);
-  font-weight: 500;
-
-  color: var(--color-text-primary);
+:host {
+  --review-icon-width: 18px;
+  --review-label-width: 155px;
+  --review-status-width: 94px;
+  --review-action-width: 24px;
 }
-
-/* ========================================
-   Record Grid
-   ======================================== */
-
-.record-grid {
-  display: grid;
-
-  grid-template-columns:
-    repeat(3, minmax(0, 1fr));
-
-  column-gap: 24px;
-  row-gap: 12px;
+.aligned-fields {
+  grid-template-columns: minmax(0, 1fr);
+  gap: 10px;
+  padding-inline-start: calc(var(--review-icon-width) + var(--space-03));
 }
-
-/* ========================================
-   Record Field
-   ======================================== */
-
-.record-field {
-  display: flex;
-  flex-direction: column;
-
-  gap: 4px;
-
-  min-width: 0;
+.aligned-fields > div {
+  grid-template-columns: var(--review-label-width) minmax(0, 1fr) var(--review-status-width) var(--review-action-width);
+  gap: var(--space-03);
+  align-items: baseline;
 }
-
-/* ========================================
-   Field Label
-   ======================================== */
-
-.field-label {
-  font-size: var(--font-size-caption);
-  font-weight: 400;
-
-  color: var(--color-text-secondary);
-}
-
-/* ========================================
-   Field Value
-   ======================================== */
-
-.field-value {
+.aligned-fields dt {
   font-size: var(--font-size-sm);
-  font-weight: var(--font-weight-light);
-
-  color: var(--color-text-primary);
-
   overflow-wrap: anywhere;
 }
-
-/* ========================================
-   Subscription Entitlements
-   ======================================== */
-
-.entitlements {
-  display: grid;
-
-  grid-template-columns:
-    repeat(4, minmax(0, 1fr));
-
-  gap: 12px;
-
-  padding: 8px 12px;
-
-  background: color-mix(
-    in srgb,
-    var(--color-text-primary) 4%,
-    transparent
-  );
-
-  border-radius: var(--border-radius-panel);
+.aligned-fields dd { min-width: 0; }
+.verification-fields {
+  --review-label-width: min(180px, 29vw);
+  --review-status-width: min(100px, 19vw);
 }
-
-.entitlement-value {
-  font-size: var(--font-size-lg);
-  font-weight: var(--font-weight-light);
-
-  font-variant-numeric: tabular-nums;
-
-  color: var(--color-text-primary);
+.verification-requirement-rows > div {
+  grid-template-columns: var(--review-label-width) minmax(0, 1fr) min(80px, 12vw)
+    var(--review-status-width) var(--review-action-width);
 }
-
-/* ========================================
-   Verification Summary
-   ======================================== */
-
-.verification-summary {
-  display: flex;
-  align-items: center;
-  flex-wrap: wrap;
-
-  gap: 8px;
-}
-
-.verification-item {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-
-  gap: 8px;
-
-  width: 130px;
-  height: 44px;
-
-  padding: 0 12px;
-
-  font-size: var(--font-size-sm);
-  font-weight: var(--font-weight-light);
-
-  background: color-mix(
-    in srgb,
-    var(--color-text-primary) 4%,
-    transparent
-  );
-
-  border-radius: var(--border-radius-panel);
-
-  box-sizing: border-box;
-}
-
-.summary-value {
-  font-size: var(--font-size-lg);
-  font-weight: var(--font-weight-light);
-
-  font-variant-numeric: tabular-nums;
-}
-
-/* ========================================
-   Verification Progress
-   ======================================== */
-
-.verification-progress {
-  width: 100%;
-  height: 4px;
-
-  background: color-mix(
-    in srgb,
-    var(--color-text-primary) 10%,
-    transparent
-  );
-}
-
-/* ========================================
-   Table Section
-   ======================================== */
-
-.table-section {
-  display: flex;
-  flex-direction: column;
-
-  gap: 0;
-
-  width: 100%;
-  min-width: 0;
-}
-
-.table-section h2 {
-  padding: 12px 16px;
-}
-
-/* ========================================
-   Table Wrapper
-   ======================================== */
-
-.table-wrapper {
-  width: 100%;
-  min-width: 0;
-
-  overflow-x: auto;
-}
-
-/* ========================================
-   Record Table
-   ======================================== */
-
-.record-table {
-  width: 100%;
-
-  margin: 0;
-
-  border: none;
-
-  border-collapse: collapse;
-  border-spacing: 0;
-
-  text-align: left;
-
-  color: var(--color-text-primary);
-}
-
-/* ========================================
-   Table Header
-   ======================================== */
-
-.record-table thead {
-  background: color-mix(
-    in srgb,
-    var(--color-text-primary) 6%,
-    transparent
-  );
-}
-
-.record-table th {
-  padding: 4px 12px;
-
-  font-size: var(--font-size-md);
-  font-weight: 500;
-
-  text-align: left;
-
-  white-space: nowrap;
-
-  border-top: 1px solid
-    var(
-      --color-table-header-border,
-      var(--color-default-border)
-    );
-
-  border-bottom: 1px solid
-    var(
-      --color-table-header-border,
-      var(--color-default-border)
-    );
-}
-
-/* ========================================
-   Table Cells
-   ======================================== */
-
-.record-table td {
-  padding: 8px 12px;
-
-  font-size: var(--font-size-sm);
-  font-weight: var(--font-weight-light);
-
-  vertical-align: middle;
-}
-
-.record-table tbody tr:not(:last-child) td {
-  border-bottom: 1px solid
-    var(
-      --color-table-cell-border,
-      var(--color-default-border)
-    );
-}
-
-/* ========================================
-   Empty State
-   ======================================== */
-
-.record-table td.empty-state {
-  padding: 32px 16px;
-
-  text-align: center;
-
+.verification-requirement-rows .field-action { grid-column: 5; }
+.requirement-classification {
   color: var(--color-text-secondary);
+  font-size: var(--font-size-xs);
+  overflow-wrap: anywhere;
 }
-
-/* ========================================
-   Footer Actions
-   ======================================== */
-
-.page-actions {
-  display: flex;
-  align-items: center;
+.activity-record { display: grid; gap: var(--space-04); padding-block: var(--space-04); }
+.activity-record + .activity-record {
+  border-top: 1px solid color-mix(in srgb, var(--color-default-border) 45%, transparent);
+}
+.activity-result { margin-inline-start: auto; font-size: var(--font-size-sm); }
+.requirement-status {
   justify-content: flex-end;
-  flex-wrap: wrap;
-
-  gap: 8px;
-
+  font-size: var(--font-size-xs);
+  text-align: end;
+  overflow-wrap: anywhere;
+}
+.requirement-status span { min-inline-size: 0; }
+.info-icon { color: var(--color-badge-text-info); flex: none; }
+.compliance-body { margin-inline-start: 26px; }
+.purpose-editor, .purpose-editor label {
+  display: grid;
+  gap: var(--space-03);
+  font-size: var(--font-size-sm);
+  color: var(--color-text-primary);
+}
+.purpose-editor label { gap: var(--space-02); }
+.purpose-editor textarea {
+  box-sizing: border-box;
   width: 100%;
+  resize: vertical;
+  padding: var(--space-03);
+  border: 1px solid var(--color-input-border);
+  border-radius: var(--border-radius-input);
+  background: var(--color-input-background);
+  color: var(--color-input-text);
+  font: inherit;
+}
+.purpose-editor textarea:focus-visible { outline: 1px solid var(--color-accent-border); }
+.purpose-error { margin: 0; color: var(--color-badge-text-danger); overflow-wrap: anywhere; }
+.field-action { grid-area: 1 / 4; align-self: start; }
+.compact-icon {
+  --cxp-button-min-width: 24px;
+  --cxp-button-min-height: 24px;
+  --cxp-button-padding-inline: 0px;
+  --color-button-ghost-border: transparent;
+  --color-button-ghost-background: transparent;
+  --color-button-ghost-hover-background: transparent;
+  --color-button-ghost-text: var(--color-muted-icon);
+  --color-button-ghost-hover-text: var(--color-accent-icon);
 }
 
-.page-actions cxp-button {
-  --cxp-button-width: auto;
+.history-toolbar label { flex: 0 1 15rem; min-width: 0; }
+.history-toolbar cxp-input-select { --shadow-lg: none; }
+cxp-menu-dropdown { --shadow-lg: none; --cxp-dropdown-min-width: 120px; }
+
+.message { color: var(--color-text-secondary); }
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
 }
 
-/* ========================================
-   Responsive Layout
-   ======================================== */
-
-@container (max-width: 1000px) {
-
-  .record-grid {
-    grid-template-columns:
-      repeat(2, minmax(0, 1fr));
-  }
-
+@media (max-width: 1000px) {
+  .field-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
-
-@container (max-width: 600px) {
-
-  .record-grid {
-    grid-template-columns:
-      minmax(0, 1fr);
+@media (max-width: 600px) {
+  .field-grid { grid-template-columns: minmax(0, 1fr); }
+  :host {
+    --review-label-width: clamp(64px, 22vw, 110px);
+    --review-status-width: clamp(20px, 9vw, 54px);
   }
-
-  .entitlements {
-    grid-template-columns:
-      repeat(2, minmax(0, 1fr));
+  .verification-fields {
+    --review-label-width: clamp(58px, 22vw, 110px);
+    --review-status-width: clamp(30px, 12vw, 68px);
   }
-
+  .verification-requirement-rows > div {
+    grid-template-columns: minmax(0, 1.3fr) minmax(0, 1.2fr) minmax(0, .75fr) minmax(0, 1fr) 24px;
+    gap: var(--space-02);
+  }
 }

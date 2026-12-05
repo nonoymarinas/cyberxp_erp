@@ -1,17 +1,23 @@
 import {
   ChangeDetectionStrategy,
   Component,
+  DestroyRef,
   OnInit,
   computed,
   inject,
   signal,
 } from '@angular/core';
+import { HttpErrorResponse } from '@angular/common/http';
+import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
+import { finalize } from 'rxjs';
+import { SubscriberRegistrationService } from '../../../../new-subscriber/application/services/subscriber-registration.service';
 
 import {
   DatePipe,
 } from '@angular/common';
 
 import {
+  Router,
   RouterLink,
 } from '@angular/router';
 
@@ -30,6 +36,9 @@ import {
 
 import {
   CxpButton,
+  CxpInputText,
+  CxpModal,
+  CxpIconReferenceData,
   CxpInputSearch,
 
   CxpIconSubscriberSummary,
@@ -91,6 +100,9 @@ import {
   standalone: true,
 
   imports: [
+    CxpInputText,
+    CxpModal,
+    CxpIconReferenceData,
 
     DatePipe,
     RouterLink,
@@ -136,6 +148,10 @@ export class SubscriberSummary implements OnInit {
   // Dependencies
   // ======================================
 
+  private readonly router = inject(Router);
+  private readonly destroyRef = inject(DestroyRef);
+  private readonly registrationService = inject(SubscriberRegistrationService);
+
   private readonly platformAccess =
     inject(PlatformAccessFacade);
 
@@ -174,7 +190,13 @@ export class SubscriberSummary implements OnInit {
 
   readonly canEdit = signal(false);
 
-  readonly canCancel = signal(false);
+  readonly canCancel = computed(() =>
+    this.platformAccess.hasPermission(IAM_ADMIN_PERMISSIONS.platform.subscribers.update),
+  );
+  readonly cancellationTarget = signal<SubscriberRegistrationItem | null>(null);
+  readonly cancellationReason = signal('');
+  readonly cancellationError = signal<string | null>(null);
+  readonly cancelling = signal(false);
 
   // ======================================
   // Registration Action Menu
@@ -231,9 +253,6 @@ export class SubscriberSummary implements OnInit {
 
   readonly visibleRegistrations =
     this.state.registrations;
-
-  readonly selectedRegistration =
-    this.state.selectedRegistration;
 
   // ======================================
   // Pagination
@@ -513,10 +532,20 @@ export class SubscriberSummary implements OnInit {
 
         break;
 
+      case 'REVIEW_VERIFICATION':
+        this.viewRegistration(currentRegistration, 'verification');
+        break;
+
+      case 'VIEW_HISTORY':
+        this.viewRegistration(currentRegistration, 'history');
+        break;
+
       case 'CANCEL':
-
-        // Disabled until backend implementation.
-
+        if (this.canCancel() && (currentRegistration.statusCode === 'PENDING' || currentRegistration.statusCode === 'COMPLIED')) {
+          this.cancellationReason.set('');
+          this.cancellationError.set(null);
+          this.cancellationTarget.set(currentRegistration);
+        }
         break;
 
     }
@@ -529,23 +558,13 @@ export class SubscriberSummary implements OnInit {
 
   private viewRegistration(
     registration: SubscriberRegistrationItem,
+    tab?: 'verification' | 'history',
   ): void {
 
-    this.state.closeRegistration();
-
-    this.state.toggleRegistration(
-      registration,
-    );
-
-  }
-
-  // ======================================
-  // Close Registration Details
-  // ======================================
-
-  closeRegistration(): void {
-
-    this.state.closeRegistration();
+    void this.router.navigate([
+      '/app/subscriptions/subscriber-registration',
+      registration.registrationGuid,
+    ], { queryParams: tab ? { tab } : undefined });
 
   }
 
@@ -559,9 +578,13 @@ export class SubscriberSummary implements OnInit {
 
     switch (status) {
 
-      case 'COMPLETED':
+      case 'APPROVED':
 
-        return 'Completed';
+        return 'Approved';
+
+      case 'COMPLIED':
+
+        return 'Complied';
 
       case 'PENDING':
 
@@ -581,6 +604,31 @@ export class SubscriberSummary implements OnInit {
 
     }
 
+  }
+
+  closeCancellation(): void {
+    if (!this.cancelling()) this.cancellationTarget.set(null);
+  }
+
+  confirmCancellation(): void {
+    const registration = this.cancellationTarget();
+    const reason = this.cancellationReason().trim();
+    if (!registration || !reason || reason.length > 1000 || !this.canCancel() || this.cancelling()) return;
+    this.cancelling.set(true);
+    this.cancellationError.set(null);
+    this.registrationService.cancel(registration.registrationGuid, reason).pipe(
+      takeUntilDestroyed(this.destroyRef),
+      finalize(() => this.cancelling.set(false)),
+    ).subscribe({
+      next: () => {
+        this.cancellationTarget.set(null);
+        this.state.refresh();
+      },
+      error: (error: unknown) => this.cancellationError.set(
+        error instanceof HttpErrorResponse && typeof error.error?.message === 'string'
+          ? error.error.message : 'Registration could not be cancelled.',
+      ),
+    });
   }
 
 }

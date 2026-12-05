@@ -59,10 +59,12 @@
 
             }
 
-            @case ('COMPLETED') {
+            @case ('COMPLIED') { <cxp-icon-reference-data class="status-icon--complied" size="md" /> }
+
+            @case ('APPROVED') {
 
               <cxp-icon-status-completed
-                class="status-icon--completed"
+                class="status-icon--approved"
                 size="md"
               />
 
@@ -373,10 +375,12 @@
 
                       @switch (item.statusCode) {
 
-                        @case ('COMPLETED') {
+                        @case ('COMPLIED') { <cxp-icon-reference-data class="status-icon--complied" size="sm" /> }
+
+                        @case ('APPROVED') {
 
                           <cxp-icon-status-completed
-                            class="status-icon--completed"
+                            class="status-icon--approved"
                             size="xs"
                           />
 
@@ -581,77 +585,6 @@
 
     </section>
 
-    <!-- ==================================
-         Temporary Registration Details
-         ================================== -->
-
-    @if (!loading() && !error()) {
-
-      @if (selectedRegistration(); as registration) {
-
-        <section class="registration-details">
-
-          <div class="details-heading">
-
-            <h2>Registration Details</h2>
-
-            <cxp-button
-              variant="secondary"
-              size="xs"
-              (clicked)="closeRegistration()"
-            >
-
-              Close
-
-            </cxp-button>
-
-          </div>
-
-          <dl>
-
-            <dt>Registration Reference</dt>
-
-            <dd>
-
-              {{ registration.registrationReferenceCode }}
-
-            </dd>
-
-            <dt>Subscriber Name</dt>
-
-            <dd>
-
-              {{ registration.subscriberName }}
-
-            </dd>
-
-            <dt>Date Registered</dt>
-
-            <dd>
-
-              {{
-                registration.createdAt
-                  | date:'MMM dd, yyyy hh:mm a':'+0800'
-              }}
-
-            </dd>
-
-            <dt>Status</dt>
-
-            <dd>
-
-              {{ getStatusLabel(registration.statusCode) }}
-
-            </dd>
-
-          </dl>
-
-        </section>
-
-      }
-
-    }
-
   } @else {
 
     <p class="empty-state">
@@ -664,3 +597,21 @@
   }
 
 </section>
+<cxp-modal [isOpen]="cancellationTarget() !== null" title="Cancel Registration"
+  [closeOnOverlayClick]="!cancelling()" [closeOnEscape]="!cancelling()"
+  [showCloseButton]="!cancelling()" (closed)="closeCancellation()">
+  @if (cancellationTarget(); as registration) {
+    <p>{{ registration.subscriberName }} · {{ registration.registrationReferenceCode }}</p>
+    <label>
+      Cancellation reason
+      <cxp-input-text [value]="cancellationReason()" (valueChange)="cancellationReason.set($event)"
+        [disabled]="cancelling()" [required]="true" />
+    </label>
+    @if (cancellationError(); as message) { <p role="alert">{{ message }}</p> }
+  }
+  <div cxpModalFooter>
+    <cxp-button variant="secondary" size="sm" [disabled]="cancelling()" (clicked)="closeCancellation()">Back</cxp-button>
+    <cxp-button size="sm" [loading]="cancelling()" [disabled]="!cancellationReason().trim() || cancellationReason().trim().length > 1000"
+      (clicked)="confirmCancellation()">Cancel Registration</cxp-button>
+  </div>
+</cxp-modal>

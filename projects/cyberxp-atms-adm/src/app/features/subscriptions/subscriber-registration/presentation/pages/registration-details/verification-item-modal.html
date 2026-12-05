@@ -1,0 +1,48 @@
+<cxp-modal title="Verification Details" [isOpen]="item() !== null" [showIcon]="true"
+  [showCloseButton]="false" [closeOnOverlayClick]="false" [closeOnEscape]="!saving()" (closed)="cancelled.emit()">
+  <cxp-icon-authorization cxpModalIcon class="header-icon" size="sm" />
+  @if (item(); as requirement) {
+    <div class="item-details">
+      <dl>
+        <div><dt>Registration reference</dt><dd><cxp-display-value [value]="registrationReference()" /></dd></div>
+        <div><dt>Item</dt><dd><cxp-display-value [value]="requirement.label" /></dd></div>
+        <div><dt>Current status</dt><dd><cxp-display-value [value]="requirement.statusDisplayName ?? (requirement.result.replaceAll('_', ' ') | titlecase)" /></dd></div>
+        <div><dt>Value</dt><dd><cxp-display-value [value]="itemValue()" /></dd></div>
+        <div><dt>Method</dt><dd><cxp-display-value [value]="requirement.methodCode | titlecase" /></dd></div>
+        <div><dt>Last reviewed</dt><dd><cxp-display-value [value]="requirement.reviewedAt | date:'medium'" /></dd></div>
+        <div><dt>Evidence reference</dt><dd>
+          @if (editing()) {
+            <label>
+              <span>Evidence reference</span>
+              <cxp-input-text [value]="evidence()" [disabled]="saving()" (valueChange)="evidenceChanged.emit($event)" />
+            </label>
+          } @else {
+            <cxp-display-value [value]="requirement.evidenceReference" emptyText="Not provided" />
+          }
+        </dd></div>
+      </dl>
+      @if (canEdit() && !editing()) {
+        <cxp-button variant="secondary" size="sm" [disabled]="saving()" (clicked)="editRequested.emit()">Edit</cxp-button>
+      }
+      <h3>Status Override</h3>
+      <label>Status
+        <cxp-input-select [value]="selection() || requirement.result" [options]="statusOptions()"
+          [disabled]="saving()" (valueChange)="statusChanged.emit($event)" />
+      </label>
+      @if (!canChangeStatus()) {
+        <p>No status change is authorized for this item right now.</p>
+      } @else {
+        <p>Select an enabled status, enter a reason, then choose Proceed.</p>
+      }
+      <label>Override reason
+        <cxp-input-text [required]="true" [value]="reason()" [disabled]="saving() || !canChangeStatus()"
+          (valueChange)="reasonChanged.emit($event)" />
+      </label>
+      @if (error(); as message) { <p role="alert">{{ message }}</p> }
+    </div>
+  }
+  <div cxpModalFooter>
+    <cxp-button variant="secondary" size="sm" [disabled]="saving()" (clicked)="cancelled.emit()">Cancel</cxp-button>
+    <cxp-button size="sm" [loading]="saving()" [disabled]="!canProceed()" (clicked)="proceeded.emit()">Proceed</cxp-button>
+  </div>
+</cxp-modal>

@@ -3,8 +3,9 @@
 // ========================================
 
 export type RegistrationStatus =
-  | 'COMPLETED'
   | 'PENDING'
+  | 'COMPLIED'
+  | 'APPROVED'
   | 'EXPIRED'
   | 'CANCELLED';
 

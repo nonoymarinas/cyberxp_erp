@@ -29,7 +29,7 @@ export function getRegistrationActions(
   access: RegistrationActionAccess,
 ): readonly RegistrationActionItem[] {
 
-  const isPending = status === 'PENDING';
+  const isOpen = status === 'PENDING' || status === 'COMPLIED';
 
   return [
 
@@ -43,17 +43,23 @@ export function getRegistrationActions(
       action: 'EDIT',
       label: 'Edit Registration',
       disabled:
-        !isPending ||
+        !isOpen ||
         !access.canEdit,
     },
+
+    { action: 'REVIEW_VERIFICATION', label: 'Review Verification', disabled: !access.canRead },
+    { action: 'RESEND_VERIFICATION', label: 'Resend Verification', disabled: true },
+    { action: 'APPROVE', label: 'Approve Registration', disabled: true },
 
     {
       action: 'CANCEL',
       label: 'Cancel Registration',
       disabled:
-        !isPending ||
+        !isOpen ||
         !access.canCancel,
     },
+
+    { action: 'VIEW_HISTORY', label: 'View History', disabled: !access.canRead },
 
   ];
 

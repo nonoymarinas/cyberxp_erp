@@ -119,6 +119,48 @@ export class SubscriberRegistrationService {
   // Register Subscriber
   // ======================================
 
+  getDetails(registrationGuid: string) {
+    return this.api.getDetails(registrationGuid).pipe(
+      timeout(30000),
+      map(response => this.unwrap(response)),
+    );
+  }
+
+  resendVerificationEmail(guid: string) {
+    return this.api.resendVerificationEmail(guid).pipe(map(response => this.unwrap(response)));
+  }
+
+  cancel(guid: string, reason: string) {
+    return this.api.cancel(guid, reason).pipe(map(response => this.unwrap(response)));
+  }
+
+  getVerification(guid: string) {
+    return this.api.getVerification(guid).pipe(map(response => this.unwrap(response)));
+  }
+
+  getEligibility(guid: string) {
+    return this.api.getEligibility(guid).pipe(map(response => this.unwrap(response)));
+  }
+
+  recordVerification(guid: string, request: Parameters<SubscriberRegistrationApi['recordVerification']>[1]) {
+    return this.api.recordVerification(guid, request).pipe(map(response => this.unwrap(response)));
+  }
+
+  overrideItem(guid: string, requirementId: number, request: Parameters<SubscriberRegistrationApi['overrideItem']>[2]) {
+    return this.api.overrideItem(guid, requirementId, request).pipe(map(response => this.unwrap(response)));
+  }
+
+  updatePurpose(guid: string, reason: string | null, auditReason: string) {
+    return this.api.updatePurpose(guid, reason, auditReason).pipe(map(response => this.unwrap(response)));
+  }
+
+  getHistory(guid: string, search: string, category: string, pageNumber: number, pageSize: number) {
+    return this.api.getHistory(guid, search, category, pageNumber, pageSize).pipe(
+      timeout(30000),
+      map(response => this.unwrap(response)),
+    );
+  }
+
   register(
     request: SubscriberRegistrationRequest,
   ): Observable<SubscriberRegistrationResult> {

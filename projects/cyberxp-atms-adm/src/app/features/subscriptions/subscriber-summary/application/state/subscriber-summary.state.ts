@@ -85,8 +85,8 @@ const EMPTY_SUMMARY:
 
     total: 0,
 
-    completed: 0,
-  approved: 0,
+    complied: 0,
+    approved: 0,
 
     pending: 0,
 
@@ -222,15 +222,21 @@ export class SubscriberSummaryState {
         },
 
         {
-          label: 'Completed',
-          status: 'COMPLETED',
-          count: summary.completed,
-        },
-
-        {
           label: 'Pending',
           status: 'PENDING',
           count: summary.pending,
+        },
+
+        {
+          label: 'Complied',
+          status: 'COMPLIED',
+          count: summary.complied,
+        },
+
+        {
+          label: 'Approved',
+          status: 'APPROVED',
+          count: summary.approved,
         },
 
         {

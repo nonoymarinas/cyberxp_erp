@@ -1,640 +1,399 @@
 <section class="page">
-
-  <!-- ====================================
-       Page Heading
-       ==================================== -->
-
+  @let details = record().details;
   <header class="page-heading">
-
-    <cxp-icon-subscriber-summary size="lg" />
-
-    <h1>View Registration</h1>
-
+    <cxp-icon-subscriber-summary class="section-icon heading-icon" size="md" />
+    <h1>Registration Details</h1>
   </header>
 
-  <!-- ====================================
-       Registration Header
-       ==================================== -->
 
-  <section class="registration-header">
-
-    <div class="record-field">
-
-      <span class="field-label">
-        Registration Reference
-      </span>
-
-      <span class="registration-reference">
-        —
-      </span>
-
+  <div class="registration-header">
+    <div class="representative">
+      <div class="representative-photo" aria-hidden="true">
+        <cxp-icon-user-circle size="md" />
+      </div>
+      <div class="representative-info">
+        <cxp-display-value class="representative-name" size="xl" [value]="representativeName()" />
+        <span>Authorized Representative</span>
+        <cxp-display-value size="sm" [value]="details?.representativeDesignation" />
+        <cxp-display-value size="sm" [value]="details?.subscriberName" />
+      </div>
     </div>
-
-    <div class="record-field">
-
-      <span class="field-label">
-        Date Registered
-      </span>
-
-      <span class="field-value">
-        —
-      </span>
-
+    <dl class="registration-metadata">
+    <div><dt>Reference</dt><dd><cxp-display-value size="md" [value]="details?.registrationReferenceCode" /></dd></div>
+    <div><dt>Date Registered</dt><dd><cxp-display-value size="md" [value]="details?.createdAt | date:'MMM dd, yyyy hh:mm a':'+0800'" /></dd></div>
+    <div>
+      <dt>Status</dt>
+      <dd class="inline-label">
+        @switch (details?.statusCode) {
+          @case ('APPROVED') { <cxp-icon-status-completed class="success-icon" size="sm" /> }
+          @case ('COMPLIED') { <cxp-icon-reference-data class="section-icon" size="sm" /> }
+          @case ('PENDING') { <cxp-icon-status-pending class="warning-icon" size="sm" /> }
+          @case ('CANCELLED') { <cxp-icon-status-cancelled class="error-icon" size="sm" /> }
+          @case ('EXPIRED') { <cxp-icon-status-pending class="muted-icon" size="sm" /> }
+        }
+        <cxp-display-value size="md" [value]="details?.statusCode | titlecase" />
+      </dd>
     </div>
+    </dl>
+  </div>
 
-    <div class="record-field">
+  @if (record().loading) {
+    <p class="message" role="status">Loading registration details…</p>
+  } @else if (record().error; as error) {
+    <p class="message" role="alert">{{ error }}</p>
+  }
 
-      <span class="field-label">
-        Status
-      </span>
-
-      <span class="field-value">
-        —
-      </span>
-
-    </div>
-
-  </section>
-
-  <!-- ====================================
-       Registration Workspace
-       ==================================== -->
-
-  <section class="registration-workspace">
-
-    <!-- Tabs -->
-
-    <nav
-      class="tabs"
-      aria-label="Registration sections"
-    >
-
+  <div class="registration-workspace">
+    <div class="registration-toolbar">
+      <nav class="tabs" aria-label="Registration sections">
       @for (tab of tabs; track tab.code) {
-
-        <button
-          type="button"
-          class="tab"
-
-          [class.tab--selected]="
-            selectedTab() === tab.code
-          "
-
-          [attr.aria-pressed]="
-            selectedTab() === tab.code
-          "
-
-          [disabled]="tab.disabled"
-
-          (click)="selectTab(tab.code)"
-        >
-
-          {{ tab.label }}
-
-        </button>
-
+        <cxp-button variant="ghost" size="md" class="tab" [class.tab--selected]="selectedTab() === tab.code"
+          [ariaPressed]="selectedTab() === tab.code" [disabled]="tab.disabled"
+          (clicked)="selectTab(tab.code)">
+          @switch (tab.code) {
+            @case ('OVERVIEW') { <cxp-icon-reference-data prefix class="section-icon tab-icon" size="xs" /> }
+            @case ('VERIFICATION') { <cxp-icon-authorization prefix class="section-icon tab-icon" size="xs" /> }
+            @case ('HISTORY') { <cxp-icon-authorization-logs prefix class="section-icon tab-icon" size="xs" /> }
+          }
+          <span class="tab-label">{{ tab.label }}</span>
+        </cxp-button>
       }
+      </nav>
+      <div class="page-actions registration-toolbar-actions">
+        @if (selectedTab() === 'VERIFICATION' && canResendEmail()) {
+          <cxp-button variant="secondary" size="md" [loading]="resendingEmail()"
+            [disabled]="resendingEmail() || saving()" (clicked)="resendVerificationEmail()">
+            Resend Verification Email
+          </cxp-button>
+        }
+        <cxp-button variant="secondary" size="md" class="standard-action" [disabled]="saving()" (clicked)="refresh()">
+          <cxp-icon-refresh prefix class="section-icon standard-icon" size="xs" />Refresh
+        </cxp-button>
+      </div>
+    </div>
 
-    </nav>
-
-    <!-- ==================================
-         Unified Record Panel
-         ================================== -->
-
-    <section class="record-panel">
-
+    <div class="record-panel">
       @switch (selectedTab()) {
-
-        <!-- ==============================
-             Overview
-             ============================== -->
-
         @case ('OVERVIEW') {
-
-          <div class="overview">
-
-            <!-- Subscriber Information -->
-
-            <section class="record-section">
-
-              <h2>Subscriber Information</h2>
-
-              <div class="record-grid">
-
-                <div class="record-field">
-
-                  <span class="field-label">
-                    Subscriber Type
-                  </span>
-
-                  <span class="field-value">—</span>
-
-                </div>
-
-                <div class="record-field">
-
-                  <span class="field-label">
-                    Subscriber Name
-                  </span>
-
-                  <span class="field-value">—</span>
-
-                </div>
-
-                <div class="record-field">
-
-                  <span class="field-label">
-                    Subscriber Code
-                  </span>
-
-                  <span class="field-value">—</span>
-
-                </div>
-
+          <section class="record-section">
+            <h2><cxp-icon-new-subscriber class="section-icon" size="sm" />Subscriber Information</h2>
+            <dl class="field-grid aligned-fields">
+              <div><dt>Subscriber Type</dt><dd><cxp-display-value size="md" [value]="details?.subscriberTypeName" /></dd></div>
+              <div><dt>Subscriber Name</dt><dd><cxp-display-value size="md" [value]="details?.subscriberName" /></dd></div>
+              <div><dt>Subscriber Code</dt><dd><cxp-display-value size="md" [value]="details?.subscriberCode ?? (details?.registrationSource === 'PUBLIC_WEB' ? 'Pending assignment' : null)" /></dd></div>
+              @if (details?.registrationSource; as source) {
+                <div><dt>Registration Source</dt><dd><cxp-display-value size="md" [value]="source === 'PUBLIC_WEB' ? 'Public Website' : 'Platform Administrator'" /></dd></div>
+              }
+              @if (details?.registrationSource === 'PUBLIC_WEB' && details?.publicMailboxVerified != null) {
+                <div><dt>Subscriber Email Verification</dt><dd><cxp-display-value size="md" [value]="details?.publicMailboxVerified ? 'Verified' : 'Unverified'" /></dd></div>
+              }
+            </dl>
+          </section>
+          <section class="record-section">
+            <h2><cxp-icon-user-circle class="section-icon" size="xs" />Authorized Representative</h2>
+            <dl class="field-grid aligned-fields">
+              <div><dt>Last Name</dt><dd><cxp-display-value size="md" [value]="details?.representativeLastName" /></dd></div>
+              <div><dt>First Name</dt><dd><cxp-display-value size="md" [value]="details?.representativeFirstName" /></dd></div>
+              <div><dt>Middle Name</dt><dd><cxp-display-value size="md" [value]="details?.representativeMiddleName" /></dd></div>
+              <div><dt>Suffix</dt><dd><cxp-display-value size="md" [value]="details?.representativeSuffix" /></dd></div>
+              <div><dt>Designation</dt><dd><cxp-display-value size="md" [value]="details?.representativeDesignation" /></dd></div>
+            </dl>
+          </section>
+          <section class="record-section">
+            <h2><cxp-icon-subscription-plans class="section-icon" size="sm" />Subscription Plan</h2>
+            <dl class="field-grid aligned-fields">
+              <div><dt>Selected Plan</dt><dd><cxp-display-value size="md" [value]="details?.planName" /></dd></div>
+              <div><dt>Billing Cycle</dt><dd><cxp-display-value size="md" [value]="details?.billingInterval === 'MONTH' ? 'Monthly' : details?.billingInterval === 'YEAR' ? 'Annual' : null" /></dd></div>
+              <div><dt>Subscription Fee</dt><dd><cxp-display-value size="md" [value]="details?.currencyCode ? (details?.priceAmount | currency:details?.currencyCode) : null" /></dd></div>
+            </dl>
+          </section>
+          <section class="record-section">
+            <h2><cxp-icon-entitlements class="section-icon" size="sm" />Subscription Entitlements</h2>
+            <dl class="field-grid aligned-fields">
+              <div><dt>Tenants</dt><dd><cxp-display-value size="md" [value]="details?.entitlements?.['subscription.tenants.max']" /></dd></div>
+              <div><dt>Companies</dt><dd><cxp-display-value size="md" [value]="details?.entitlements?.['subscription.companies.max']" /></dd></div>
+              <div><dt>Applications</dt><dd><cxp-display-value size="md" [value]="details?.entitlements?.['subscription.apps.max'] ?? details?.entitlements?.['subscription.apps.all']" /></dd></div>
+              <div><dt>Employees</dt><dd><cxp-display-value size="md" [value]="details?.entitlements?.['subscription.employees.max']" /></dd></div>
+            </dl>
+          </section>
+          <section class="record-section">
+            <h2><cxp-icon-user-circle class="section-icon" size="xs" />Subscription Owner</h2>
+            <dl class="field-grid aligned-fields">
+              <div><dt>Full Name</dt><dd><cxp-display-value size="md" [value]="details?.ownerFullName" /></dd></div>
+              <div><dt>Email Address</dt><dd><cxp-display-value size="md" [value]="details?.ownerEmail" /></dd></div>
+              <div><dt>Same as Representative</dt><dd><cxp-display-value size="md" [value]="details?.ownerIsRepresentative == null ? null : details?.ownerIsRepresentative ? 'Yes' : 'No'" /></dd></div>
+              <div><dt>Account</dt><dd><cxp-display-value size="md" [value]="details?.ownerAccountLinked == null ? null : details?.ownerAccountLinked ? 'Linked' : 'Not linked'" /></dd></div>
+            </dl>
+          </section>
+          <section class="record-section">
+            <h2><cxp-icon-reference-data class="section-icon" size="sm" />Registration Purpose</h2>
+            <dl class="field-grid aligned-fields">
+              <div>
+                <dt>Purpose</dt>
+                <dd><cxp-display-value size="md" [value]="details?.reason" /></dd>
+                @if (canUpdate()) {
+                  <dd class="field-action">
+                    <cxp-button variant="ghost" size="2xs" class="compact-icon" ariaLabel="Edit registration purpose"
+                      title="Edit registration purpose" (clicked)="beginUpdate('purpose')"><cxp-icon-pencil /></cxp-button>
+                  </dd>
+                }
               </div>
-
-            </section>
-
-            <!-- Authorized Representative -->
-
-            <section class="record-section">
-
-              <h2>Authorized Representative</h2>
-
-              <div class="record-grid">
-
-                <div class="record-field">
-
-                  <span class="field-label">
-                    Last Name
-                  </span>
-
-                  <span class="field-value">—</span>
-
-                </div>
-
-                <div class="record-field">
-
-                  <span class="field-label">
-                    First Name
-                  </span>
-
-                  <span class="field-value">—</span>
-
-                </div>
-
-                <div class="record-field">
-
-                  <span class="field-label">
-                    Middle Name
-                  </span>
-
-                  <span class="field-value">—</span>
-
-                </div>
-
-                <div class="record-field">
-
-                  <span class="field-label">
-                    Suffix
-                  </span>
-
-                  <span class="field-value">—</span>
-
-                </div>
-
-                <div class="record-field">
-
-                  <span class="field-label">
-                    Designation
-                  </span>
-
-                  <span class="field-value">—</span>
-
-                </div>
-
-              </div>
-
-            </section>
-
-            <!-- Subscription Plan -->
-
-            <section class="record-section">
-
-              <h2>Subscription Plan</h2>
-
-              <div class="record-grid">
-
-                <div class="record-field">
-
-                  <span class="field-label">
-                    Plan
-                  </span>
-
-                  <span class="field-value">—</span>
-
-                </div>
-
-                <div class="record-field">
-
-                  <span class="field-label">
-                    Billing Cycle
-                  </span>
-
-                  <span class="field-value">—</span>
-
-                </div>
-
-                <div class="record-field">
-
-                  <span class="field-label">
-                    Subscription Price
-                  </span>
-
-                  <span class="field-value">—</span>
-
-                </div>
-
-              </div>
-
-              <!-- Entitlements -->
-
-              <div class="entitlements">
-
-                <div class="record-field">
-
-                  <span class="field-label">
-                    Tenants
-                  </span>
-
-                  <span class="entitlement-value">—</span>
-
-                </div>
-
-                <div class="record-field">
-
-                  <span class="field-label">
-                    Companies
-                  </span>
-
-                  <span class="entitlement-value">—</span>
-
-                </div>
-
-                <div class="record-field">
-
-                  <span class="field-label">
-                    Applications
-                  </span>
-
-                  <span class="entitlement-value">—</span>
-
-                </div>
-
-                <div class="record-field">
-
-                  <span class="field-label">
-                    Employees
-                  </span>
-
-                  <span class="entitlement-value">—</span>
-
-                </div>
-
-              </div>
-
-            </section>
-
-            <!-- Subscription Owner -->
-
-            <section class="record-section">
-
-              <h2>Subscription Owner</h2>
-
-              <div class="record-grid">
-
-                <div class="record-field">
-
-                  <span class="field-label">
-                    Full Name
-                  </span>
-
-                  <span class="field-value">—</span>
-
-                </div>
-
-                <div class="record-field">
-
-                  <span class="field-label">
-                    Email Address
-                  </span>
-
-                  <span class="field-value">—</span>
-
-                </div>
-
-                <div class="record-field">
-
-                  <span class="field-label">
-                    Same as Representative
-                  </span>
-
-                  <span class="field-value">—</span>
-
-                </div>
-
-              </div>
-
-            </section>
-
-            <!-- Registration Purpose -->
-
-            <section class="record-section">
-
-              <h2>Registration Purpose</h2>
-
-              <span class="field-value">—</span>
-
-            </section>
-
-          </div>
-
+            </dl>
+          </section>
         }
-
-        <!-- ==============================
-             Verification
-             ============================== -->
-
         @case ('VERIFICATION') {
+          @let checkState = verification();
+          @let checks = checkState.data;
+          @let progress = compliance();
+          <app-compliance-progress class="record-section" [progress]="progress"
+            [message]="checkState.loading ? 'Loading compliance…' :
+              checkState.error ?? (hasUncategorizedChecks() ? 'The API did not return verification categories.' :
+                hasUnconfiguredChecks() ? 'Verification applicability has not been configured.' :
+                progress ? 'No applicable mandatory requirements.' : 'Compliance progress unavailable.')" />
 
-          <div class="verification">
-
-            <section class="record-section">
-
-              <h2>Verification Summary</h2>
-
-              <div class="verification-summary">
-
-                <div class="verification-item">
-
-                  <span>Required</span>
-
-                  <span class="summary-value">—</span>
-
+          @for (category of verificationCategories(); track category.code) {
+          <section class="record-section verification-fields">
+            <h2>
+              @switch (category.code) {
+                @case ('IDENTITY_CONTACT') { <cxp-icon-user-accounts class="section-icon" size="sm" /> }
+                @case ('BUSINESS') { <cxp-icon-company-access class="section-icon" size="sm" /> }
+                @case ('SECURITY') { <cxp-icon-authorization class="section-icon" size="sm" /> }
+                @case ('COMMERCIAL') { <cxp-icon-subscription-plans class="section-icon" size="sm" /> }
+              }
+              {{ category.label }}
+            </h2>
+            <dl class="field-grid aligned-fields verification-requirement-rows">
+              @for (check of checksForCategory(category.code); track check.code) {
+                <div>
+                  <dt>{{ check.label }}</dt>
+                  <dd>
+                    @switch (check.code) {
+                      @case ('EMAIL_OWNERSHIP') {
+                        <cxp-display-value size="md" [value]="check.item?.actualValue ?? details?.ownerEmail" emptyText="Not provided" />
+                      }
+                      @case ('MOBILE_OWNERSHIP') {
+                        <cxp-display-value size="md" [value]="check.item?.actualValue" emptyText="Not provided" />
+                      }
+                      @case ('DUPLICATE_SCREENING') {
+                        <cxp-display-value size="md" [value]="check.item?.actualValue ?? check.evidence" emptyText="System" />
+                      }
+                      @case ('BLOCKLIST_SCREENING') {
+                        <cxp-display-value size="md" [value]="check.item?.actualValue ?? check.evidence" emptyText="System" />
+                      }
+                      @case ('PAYMENT_CONFIRMATION') {
+                        <cxp-display-value size="md" emptyText="Not provided"
+                          [value]="check.item?.actualValue ?? (details?.planName === 'CyberXP Free' && details?.priceAmount === 0 ? 'Free' : check.evidence)" />
+                      }
+                      @case ('REPRESENTATIVE_AUTHORITY') {
+                        <cxp-display-value size="md" [value]="check.item?.actualValue ?? check.evidence ?? representativeName()" emptyText="Not provided" />
+                      }
+                      @case ('SUBSCRIBER_IDENTITY') {
+                        <cxp-display-value size="md" [value]="check.item?.actualValue ?? details?.subscriberName" emptyText="Not provided" />
+                      }
+                      @case ('SUBSCRIPTION_OWNER_IDENTITY') {
+                        <cxp-display-value size="md" emptyText="Not provided"
+                          [value]="check.item?.actualValue ?? (details?.ownerIsRepresentative ? representativeName() : details?.ownerFullName)" />
+                      }
+                      @default {
+                        <cxp-display-value size="md" [value]="check.item?.actualValue ?? check.evidence" emptyText="Not provided" />
+                      }
+                    }
+                  </dd>
+                  <dd class="requirement-classification">
+                    {{ check.item?.classificationName ?? (check.status === 'Not Applicable' ? 'Not Applicable' :
+                      check.item && check.status !== 'Unconfigured' ? (check.item.mandatory ? 'Mandatory' : 'Optional') : '—') }}
+                  </dd>
+                  <dd class="requirement-status inline-label"
+                    [class.success-icon]="check.status === 'Verified'"
+                    [class.info-icon]="check.status === 'Complied' || check.status === 'Overridden' || check.status === 'Under Review'"
+                    [class.error-icon]="check.status === 'Failed'"
+                    [class.warning-icon]="check.status === 'Pending' || check.status === 'Unconfigured'"
+                    [class.muted-icon]="check.status === 'Not Applicable' || check.status === 'Unknown'">
+                    @switch (check.status) {
+                      @case ('Complied') { <cxp-icon-reference-data class="info-icon" size="xs" /> }
+                      @case ('Verified') { <cxp-icon-status-completed class="success-icon" size="xs" /> }
+                      @case ('Overridden') { <cxp-icon-authorization class="info-icon" size="xs" /> }
+                      @case ('Failed') { <cxp-icon-status-cancelled class="error-icon" size="xs" /> }
+                      @case ('Pending') { <cxp-icon-status-pending class="warning-icon" size="xs" /> }
+                      @case ('Unconfigured') { <cxp-icon-status-pending class="warning-icon" size="xs" /> }
+                      @case ('Under Review') { <cxp-icon-status-pending class="info-icon" size="xs" /> }
+                      @default { <cxp-icon-status-all class="muted-icon" size="xs" /> }
+                    }
+                    <span>{{ check.item?.statusDisplayName ?? check.status }}</span>
+                  </dd>
+                  @if (check.item; as item) {
+                    <dd class="field-action">
+                      <cxp-button variant="ghost" size="2xs" class="compact-icon"
+                        [ariaLabel]="(canOverride() && item.overrideOutcomes?.length ? 'Override item status for ' : 'View details for ') + check.label"
+                        [attr.title]="(canOverride() && item.overrideOutcomes?.length ? 'Override item status for ' : 'View details for ') + check.label"
+                        (clicked)="viewRequirement(item)">
+                        <cxp-icon-ellipsis size="xs" />
+                      </cxp-button>
+                    </dd>
+                  }
                 </div>
+              }
+            </dl>
+            @if (!checksForCategory(category.code).length) {
+              <p class="message compliance-body" role="status">{{ checkState.loading ? 'Loading verification…' :
+                checkState.error ?? (checks ? 'No verification requirements are configured.' : 'Verification requirements are unavailable.') }}</p>
+            }
+          </section>
+          }
 
-                <div class="verification-item">
-
-                  <span>Completed</span>
-
-                  <span class="summary-value">—</span>
-
-                </div>
-
-                <div class="verification-item">
-
-                  <span>Pending</span>
-
-                  <span class="summary-value">—</span>
-
-                </div>
-
-                <div class="verification-item">
-
-                  <span>Failed</span>
-
-                  <span class="summary-value">—</span>
-
-                </div>
-
-              </div>
-
-              <div class="verification-progress"></div>
-
-            </section>
-
-            <!-- Verification Requirements -->
-
-            <section class="table-section">
-
-              <h2>Verification Requirements</h2>
-
-              <div class="table-wrapper">
-
-                <table class="record-table">
-
-                  <thead>
-
-                    <tr>
-
-                      <th scope="col">Requirement</th>
-
-                      <th scope="col">Status</th>
-
-                      <th scope="col">Evidence</th>
-
-                      <th scope="col">Action</th>
-
-                    </tr>
-
-                  </thead>
-
-                  <tbody>
-
-                    <tr>
-
-                      <td
-                        colspan="4"
-                        class="empty-state"
-                      >
-
-                        No verification data loaded.
-
-                      </td>
-
-                    </tr>
-
-                  </tbody>
-
-                </table>
-
-              </div>
-
-            </section>
-
-            <!-- Final Assessment -->
-
-            <section class="record-section">
-
-              <h2>Final Assessment</h2>
-
-              <div class="record-grid">
-
-                <div class="record-field">
-
-                  <span class="field-label">
-                    Verification Result
-                  </span>
-
-                  <span class="field-value">—</span>
-
-                </div>
-
-                <div class="record-field">
-
-                  <span class="field-label">
-                    Activation Eligibility
-                  </span>
-
-                  <span class="field-value">—</span>
-
-                </div>
-
-              </div>
-
-              <div class="record-field">
-
-                <span class="field-label">
-                  Assessment Remarks
-                </span>
-
-                <span class="field-value">—</span>
-
-              </div>
-
-            </section>
-
-          </div>
-
+          <section class="record-section verification-fields">
+            <h2><cxp-icon-status-completed class="section-icon" size="sm" />Final Assessment</h2>
+            <dl class="field-grid aligned-fields">
+              <div><dt>Compliance Status</dt><dd><cxp-display-value size="md"
+                [value]="progress && progress.total ? (progress.satisfied === progress.total ?
+                  (details?.statusCode === 'COMPLIED' ? 'Complied' : 'Satisfied') : 'Outstanding requirements') : checkState.assessment" /></dd></div>
+              <div><dt>Approval Eligibility</dt><dd><cxp-display-value size="md" [value]="eligibility()?.assessment" /></dd></div>
+              <div><dt>Verification Method</dt><dd><cxp-display-value size="md" [value]="verificationMethod()" /></dd></div>
+              <div><dt>Assessment Remarks</dt><dd><cxp-display-value size="md" [value]="eligibility()?.remarks ?? checkState.remarks" /></dd></div>
+            </dl>
+          </section>
         }
-
-        <!-- ==============================
-             History
-             ============================== -->
-
         @case ('HISTORY') {
+          @let data = history().data;
+          <section class="record-section">
+            <h2><cxp-icon-authorization-logs class="section-icon" size="sm" />Activity History <span class="activity-result">{{ data?.totalRecords ?? "—" }} records</span></h2>
+            <div class="history-toolbar">
+              <label>
+                <span class="visually-hidden">Search activity or user ID</span>
+                <cxp-input-search size="sm" name="activity-search" placeholder="Search activity or user ID"
+                  [value]="historySearch()" (valueChange)="setHistorySearch($event)">
+                  <cxp-icon-search prefix size="sm" />
+                </cxp-input-search>
+              </label>
+              <label>
+                <span class="visually-hidden">Activity category</span>
+                <cxp-input-select size="sm" name="activity-category" placeholder="All categories"
+                  [value]="historyCategory()" [options]="historyCategories"
+                  (valueChange)="setHistoryCategory($event)" />
+              </label>
+              <cxp-button variant="secondary" size="sm" (clicked)="resetHistory()">Reset</cxp-button>
+            </div>
+            @if (history().loading) {
+              <p class="message" role="status">Loading activity history…</p>
+            } @else if (history().error; as error) {
+              <p class="message" role="alert">{{ error }}</p>
+            } @else if (data) {
+              @for (item of data.items; track item.guid) {
+                <article class="activity-record">
+                  <h2 class="activity-heading">
+                    <cxp-icon-authorization-logs class="section-icon" size="sm" />
+                    <span>{{ item.activity }}</span>
+                    <span class="activity-result inline-label">
+                      @switch (item.result) {
+                        @case ('APPROVED') { <cxp-icon-status-completed class="success-icon" size="xs" /> }
+                        @case ('VERIFIED') { <cxp-icon-status-completed class="success-icon" size="xs" /> }
+                        @case ('OVERRIDDEN') { <cxp-icon-authorization class="info-icon" size="xs" /> }
+                        @case ('FAILED') { <cxp-icon-status-cancelled class="error-icon" size="xs" /> }
+                        @case ('CANCELLED') { <cxp-icon-status-cancelled class="error-icon" size="xs" /> }
+                        @case ('PENDING') { <cxp-icon-status-pending class="warning-icon" size="xs" /> }
+                      }
+                      <cxp-display-value size="sm" [value]="item.result | titlecase" />
+                    </span>
+                    <cxp-menu-dropdown [isOpen]="openMenu() === item.guid" ariaLabel="Activity actions"
+                      (closeRequested)="openMenu.set(null)">
+                      <cxp-button dropdownTrigger variant="ghost" size="2xs" class="compact-icon" ariaLabel="Activity actions"
+                        title="Activity actions" [attr.aria-expanded]="openMenu() === item.guid"
+                        (clicked)="openMenu.set(openMenu() === item.guid ? null : item.guid)">
+                        <cxp-icon-ellipsis size="xs" />
+                      </cxp-button>
+                      <cxp-button variant="ghost" size="sm" (clicked)="viewActivity(item)">View Details</cxp-button>
+                    </cxp-menu-dropdown>
+                  </h2>
+                  <dl class="field-grid aligned-fields">
+                    <div><dt>Date &amp; Time</dt><dd><cxp-display-value [value]="item.createdAt | date:'MMM dd, yyyy hh:mm a':'+0800'" /></dd></div>
+                    <div><dt>Performed By</dt><dd><cxp-display-value [value]="item.actorReference ? 'User ID ' + item.actorReference : null" /></dd></div>
+                    @if (selectedActivity()?.guid === item.guid) {
+                      <div><dt>Category</dt><dd><cxp-display-value [value]="item.category | titlecase" /></dd></div>
+                      <div><dt>Event</dt><dd><cxp-display-value [value]="item.eventCode" /></dd></div>
+                      <div><dt>Result</dt><dd><cxp-display-value [value]="item.result | titlecase" /></dd></div>
+                      @if (item.reason) { <div><dt>Remarks</dt><dd><cxp-display-value [value]="item.reason" /></dd></div> }
+                    }
+                  </dl>
+                </article>
+              } @empty {
+                <p class="message" role="status">No matching activities.</p>
+              }
+            } @else {
+              <p class="message" role="status">Activity history is unavailable.</p>
+            }
 
-          <div class="history">
-
-            <section class="table-section">
-
-              <h2>Registration History</h2>
-
-              <div class="table-wrapper">
-
-                <table class="record-table">
-
-                  <thead>
-
-                    <tr>
-
-                      <th scope="col">Date &amp; Time</th>
-
-                      <th scope="col">Activity</th>
-
-                      <th scope="col">Performed By</th>
-
-                      <th scope="col">Result</th>
-
-                    </tr>
-
-                  </thead>
-
-                  <tbody>
-
-                    <tr>
-
-                      <td
-                        colspan="4"
-                        class="empty-state"
-                      >
-
-                        No registration history loaded.
-
-                      </td>
-
-                    </tr>
-
-                  </tbody>
-
-                </table>
-
-              </div>
-
-            </section>
-
-          </div>
-
+            <nav class="page-actions" aria-label="Activity history pages">
+              <cxp-button variant="secondary" size="xs" ariaLabel="Previous page"
+                [disabled]="!data || historyPage() <= 1" (clicked)="changePage(historyPage() - 1)">
+                <cxp-icon-chevron-left size="xs" />
+              </cxp-button>
+              <span>Page {{ data ? historyPage() : '—' }} of {{ data ? historyTotalPages() : '—' }}</span>
+              <cxp-button variant="secondary" size="xs" ariaLabel="Next page"
+                [disabled]="!data || historyPage() >= historyTotalPages()" (clicked)="changePage(historyPage() + 1)">
+                <cxp-icon-chevron-right size="xs" />
+              </cxp-button>
+            </nav>
+          </section>
         }
-
       }
+    </div>
 
-    </section>
-
-  </section>
-
-  <!-- ====================================
-       Footer Actions
-       ==================================== -->
-
-  <footer class="page-actions">
-
-    <cxp-button
-      variant="secondary"
-      size="md"
-      routerLink="/app/subscriptions/subscriber-summary"
-    >
-
-      <cxp-icon-chevron-left
-        prefix
-        size="sm"
-      />
-
-      Back
-
-    </cxp-button>
-
-    @switch (selectedTab()) {
-
-      @case ('OVERVIEW') {
-
-        <cxp-button
-          variant="secondary"
-          size="md"
-          [disabled]="true"
-        >
-
-          Edit Registration
-
+      <footer class="page-actions registration-actions">
+        <cxp-button variant="secondary" size="md" class="standard-action" routerLink="/app/subscriptions/subscriber-summary">
+          <cxp-icon-chevron-left prefix class="section-icon standard-icon" size="xs" />Back
         </cxp-button>
-
-      }
-
-      @case ('VERIFICATION') {
-
-        <cxp-button
-          variant="secondary"
-          size="md"
-          [disabled]="true"
-        >
-
-          Request Information
-
-        </cxp-button>
-
-        <cxp-button
-          variant="primary"
-          size="md"
-          [disabled]="true"
-        >
-
-          Approve &amp; Activate
-
-        </cxp-button>
-
-      }
-
-    }
-
-  </footer>
-
+        @if (selectedTab() === 'VERIFICATION') {
+          <div class="page-actions verification-actions">
+            <cxp-button variant="secondary" size="md" class="standard-action approve-action" [disabled]="true" title="Approval service unavailable">
+              <cxp-icon-status-completed prefix class="success-icon standard-icon" size="xs" />Approve
+            </cxp-button>
+            <cxp-button variant="secondary" size="md" class="standard-action cancel-action" [disabled]="!canUpdate() || saving()" (clicked)="beginUpdate('cancel')">
+              <cxp-icon-status-cancelled prefix class="error-icon standard-icon" size="xs" />Cancel
+            </cxp-button>
+          </div>
+        }
+      </footer>
+    @if (feedback(); as message) { <p class="message" role="status">{{ message }}</p> }
+  </div>
 </section>
+
+<cxp-modal [isOpen]="action() === 'purpose'" title="Edit purpose" size="sm"
+  [closeOnOverlayClick]="false" [closeOnEscape]="!saving()" [showCloseButton]="false" (closed)="closeAction()">
+  <div class="purpose-editor">
+    <label>Purpose
+      <textarea #purposeInput rows="2" maxlength="1000" [disabled]="saving()" [value]="purpose()"
+        (input)="purpose.set(purposeInput.value)"></textarea>
+    </label>
+    <label>Reason for change (required)
+      <cxp-input-text [value]="reason()" [disabled]="saving()" [required]="true"
+        (valueChange)="reason.set($event)" />
+    </label>
+    @if (action() === 'purpose' && actionError(); as error) {
+      <p class="purpose-error" role="alert">{{ error }}</p>
+    }
+  </div>
+  <div class="page-actions" cxpModalFooter>
+    <cxp-button variant="secondary" size="sm" [disabled]="saving()" (clicked)="closeAction()">Cancel</cxp-button>
+    <cxp-button size="sm" [loading]="saving()" [disabled]="!canSave()" (clicked)="saveAction()">Save</cxp-button>
+  </div>
+</cxp-modal>
+
+<app-verification-item-modal [item]="selectedRequirement()" [registrationReference]="record().details?.registrationReferenceCode ?? null"
+  [itemValue]="itemDisplayValue()" [statusOptions]="itemStatusOptions()" [selection]="result()"
+  [evidence]="evidence()" [reason]="reason()" [saving]="saving()" [canEdit]="canEditRequirement()"
+  [editing]="editingEvidence()" [canChangeStatus]="resultOptions().length > 0" [canProceed]="canSave()" [error]="actionError()"
+  (cancelled)="closeAction()" (editRequested)="editRequirement()" (statusChanged)="setResult($event)"
+  (evidenceChanged)="evidence.set($event)" (reasonChanged)="reason.set($event)" (proceeded)="saveAction()" />
+
+<cxp-modal [isOpen]="action() === 'cancel'" title="Cancel Registration"
+  [closeOnOverlayClick]="!saving()" [closeOnEscape]="!saving()" [showCloseButton]="false" (closed)="closeAction()">
+  <p>{{ record().details?.subscriberName }} · {{ record().details?.registrationReferenceCode }}</p>
+  <label>Cancellation Reason
+    <cxp-input-text [value]="reason()" (valueChange)="reason.set($event)" [disabled]="saving()" [required]="true" />
+  </label>
+  @if (actionError(); as error) { <p role="alert">{{ error }}</p> }
+  <div cxpModalFooter>
+    <cxp-button variant="secondary" size="sm" [disabled]="saving()" (clicked)="closeAction()">Close</cxp-button>
+    <cxp-button size="sm" [loading]="saving()" [disabled]="!canSave()" (clicked)="saveAction()">Confirm Cancellation</cxp-button>
+  </div>
+</cxp-modal>

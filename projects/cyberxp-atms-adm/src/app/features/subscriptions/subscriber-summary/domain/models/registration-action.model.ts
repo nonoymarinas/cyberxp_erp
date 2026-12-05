@@ -5,6 +5,10 @@
 export type RegistrationAction =
   | 'VIEW'
   | 'EDIT'
+  | 'REVIEW_VERIFICATION'
+  | 'RESEND_VERIFICATION'
+  | 'APPROVE'
+  | 'VIEW_HISTORY'
   | 'CANCEL';
 
 // ========================================

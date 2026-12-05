@@ -153,6 +153,7 @@
    ======================================== */
 
 .summary-item > cxp-icon-status-all,
+.summary-item > cxp-icon-reference-data,
 .summary-item > cxp-icon-status-completed,
 .summary-item > cxp-icon-status-pending,
 .summary-item > cxp-icon-status-expired,
@@ -196,7 +197,9 @@
   color: var(--color-text-secondary);
 }
 
-.status-icon--completed {
+.status-icon--complied { color: var(--color-badge-border-info); }
+
+.status-icon--approved {
   color: var(--color-badge-border-success);
 }
 

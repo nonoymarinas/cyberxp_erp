@@ -280,6 +280,7 @@ export interface SubscriberRegistrationResult {
   isCodeReserved: boolean;
 
   isInvitationSent: boolean;
+  isVerificationEmailQueued?: boolean;
 
   createdAt: string;
 

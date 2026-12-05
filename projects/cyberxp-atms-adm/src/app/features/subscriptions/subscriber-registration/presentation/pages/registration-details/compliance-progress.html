@@ -1,0 +1,31 @@
+@let totals = progress();
+<h2>
+  <cxp-icon-chart-nav size="xs" fill="outline" aria-hidden="true" />
+  <span>Compliance Progress</span>
+  <span class="completion-percentage" [attr.aria-label]="totals ? null : 'Completion percentage unavailable'">
+    {{ totals?.percent ?? '—' }}%
+  </span>
+</h2>
+<div class="progress-content">
+  <div class="compliance-bar"
+    [attr.role]="totals?.total ? 'progressbar' : null"
+    [attr.aria-hidden]="totals?.total ? null : 'true'"
+    aria-label="Mandatory verification compliance"
+    [attr.aria-valuenow]="totals?.total ? totals?.percent : null"
+    [attr.aria-valuetext]="totals?.total ? totals?.satisfied + ' of ' + totals?.total + ' requirements satisfied' : null">
+    <span class="segment-verified" [style.flex-grow]="totals?.verified ?? 0"></span>
+    <span class="segment-overridden" [style.flex-grow]="totals?.overridden ?? 0"></span>
+    <span class="segment-outstanding" [style.flex-grow]="totals?.outstanding ?? 0"></span>
+  </div>
+  <div class="compliance-legend">
+    <span><i class="segment-verified" aria-hidden="true"></i>{{ totals?.verified ?? '—' }} Verified</span>
+    <span><i class="segment-overridden" aria-hidden="true"></i>{{ totals?.overridden ?? '—' }} Overridden</span>
+    <span><i class="segment-outstanding" aria-hidden="true"></i>{{ totals?.outstanding ?? '—' }} Outstanding</span>
+    @if (totals) {
+      <span class="compliance-satisfied">{{ totals.satisfied }} of {{ totals.total }} satisfied</span>
+    }
+  </div>
+  @if (!totals?.total) {
+    <p role="status">{{ message() }}</p>
+  }
+</div>
