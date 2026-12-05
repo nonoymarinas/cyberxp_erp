@@ -5,7 +5,7 @@ main:has(app-new-subscriber, app-verify-public-subscription, app-subscription-te
 main:has(app-verify-public-subscription) { background: var(--color-background-primary); }
 main:has(app-subscription-offerings, app-new-subscriber, app-verify-public-subscription, app-subscription-terms)::before { content: none; }
 main:has(app-new-subscriber, app-subscription-terms) { padding: 0; }
-main:has(app-subscription-offerings) { display: flex; flex-direction: column; flex-shrink: 0; padding-block: 0; }
+main:has(app-subscription-offerings) { display: flex; flex-direction: column; flex-shrink: 0; padding-block: 0; background: var(--grey-900); }
 .site-header, .site-footer { flex-shrink: 0; }
 .site-footer { background: var(--color-background-primary); border-block: 1px solid var(--color-border-primary); }
 .footer-row { padding-block: var(--space-03); color: var(--color-text-secondary); }
