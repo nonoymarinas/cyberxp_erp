@@ -49,3 +49,7 @@ Define and approve evidence and decision authority for organization and paid pat
 All nine items permit the legacy PENDING, UNDER_REVIEW, VERIFIED and FAILED codes in reference.verification_requirement_statuses. OVERRIDDEN exists for Email Ownership, Mobile Ownership, Subscriber Identity, Subscription Owner Identity, Business Registration and Representative Authority. Duplicate Screening, Blocklist Screening and Payment Confirmation do not allow OVERRIDDEN. NOT_APPLICABLE also exists for Mobile Ownership, Business Registration, Representative Authority and Payment Confirmation. These catalog entries do not authorize an override. Super-administrator authorization, approved transitions and evidence requirements still apply.
 
 The corrected ADM build and 23 tests passed. Dashboard tests cover zero, a positive active-subscription count distinct from subscriber totals, and unavailable data.
+
+## Owner decision on offered paid plans
+
+Paid registrations submitted for a plan offered by the system follow automatic system approval when the applicable requirements are satisfied. Selecting that plan expresses intent and establishes the selected catalog offer. Verified payment, ownership, email, screening and other applicable requirements remain separate. The current deployment has no paid offer, no integrated trusted payment source and a nonzero-price hold in the transactional provisioner. Keep that hold until the accepted evidence source and integrated paid workflow are ready. Do not require a separate human approval merely because a plan is paid.

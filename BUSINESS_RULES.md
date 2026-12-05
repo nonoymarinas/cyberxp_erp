@@ -25,3 +25,7 @@ Normalized usernames and verified email addresses are both valid sign-in identif
 ## Subscription verification decisions
 
 See [the approval matrix](SUBSCRIPTION_APPROVAL_MATRIX.md). Unresolved ownership, duplicate, screening and applicable evidence requirements remain held. No paid plan or manual approval bypass is implied by the existing Free automatic policy. HRMS registration completion after the first ten employees remains deferred until the employee backend is operational.
+
+## Owner decision on offered paid plans
+
+Paid registrations submitted for a plan offered by the system follow automatic system approval when the applicable requirements are satisfied. Selecting that plan expresses intent and establishes the selected catalog offer. Verified payment, ownership, email, screening and other applicable requirements remain separate. The current deployment has no paid offer, no integrated trusted payment source and a nonzero-price hold in the transactional provisioner. Keep that hold until the accepted evidence source and integrated paid workflow are ready. Do not require a separate human approval merely because a plan is paid.
